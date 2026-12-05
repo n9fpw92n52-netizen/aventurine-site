@@ -173,7 +173,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
       <a class="btn" href="#visit" data-t="heroB2"></a>
     </div>
   </div>
-  <div class="fig gemfig"><canvas id="gem" aria-label="A turning 3D aventurine gem with gold glints"></canvas><span class="gemhint" data-t="gemHint"></span></div>
+  <div class="fig gemfig"><canvas id="gem" aria-label="A turning 3D white bridal gown on a dress form"></canvas><span class="gemhint" data-t="gemHint"></span></div>
 </section>
 
 <section class="band" id="collections">
@@ -279,7 +279,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 const WA="963996551134";
 const T={
 ar:{navCol:"المجموعات",navShop:"تسوّقي",navLook:"لوك بوك",navOrder:"طريقة الطلب",navVisit:"زورينا",
-heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",gemHint:"اسحبي لتدوير الحجر",
+heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",gemHint:"اسحبي لتدوير الفستان",
 colT:"تسوّقي حسب المناسبة",shopT:"وصل حديثاً",color:"اللون",sort:"الترتيب",size:"المقاس",all:"الكل",allC:"كل الألوان",sNew:"الأحدث",sLow:"السعر: من الأقل",sHigh:"السعر: من الأعلى",
 sample:"رسومات الفساتين مؤقتة، تُستبدل بصور وفيديوهات فساتينكم الحقيقية.",ask:"السعر عند الطلب",spin:"360°",new:"جديد",
 lookT:"لوك بوك الموسم",lookP:"اسحبي لتشاهدي إطلالات المجموعة.",
@@ -292,7 +292,7 @@ fabricH:"القماش والعناية",fitH:"المقاس والتعديل",fit
 spinH:"عرض 360° من فيديو",spinP:"صوّري الفستان على مانيكان يدور دورة كاملة ببطء، ثم يصبح الفيديو عرضاً تديره الزبونة بإصبعها. جرّبيه الآن بأحد فيديوهاتك:",spinUp:"اختاري فيديو من جهازك",
 vFront:"أمام",vBack:"خلف",vDetail:"تفاصيل",v360:"360°",hintZoom:"اضغطي للتكبير",hintSpin:"اسحبي لتدوير الفستان",days:["السبت – الخميس","الجمعة"],hrs:["11 صباحاً – 8 مساءً","مغلق"],addr:"العنوان",addrV:"دمشق، سوريا"},
 en:{navCol:"Collections",navShop:"Shop",navLook:"Lookbook",navOrder:"How to order",navVisit:"Visit us",
-heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",gemHint:"Drag to turn the stone",
+heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",gemHint:"Drag to turn the gown",
 colT:"Shop by occasion",shopT:"New in",color:"Colour",sort:"Sort",size:"Size",all:"All",allC:"All colours",sNew:"Newest",sLow:"Price: low to high",sHigh:"Price: high to low",
 sample:"Dress drawings are placeholders, to be replaced with photos and videos of your real dresses.",ask:"Price on request",spin:"360°",new:"New",
 lookT:"This season's lookbook",lookP:"Swipe through the looks of the collection.",
@@ -454,40 +454,56 @@ render();
 const cv=document.getElementById("gem");
 if(window.THREE&&cv){
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,.4,7.2);cam.lookAt(0,0,0);
-// brilliant-cut profile, lathed with few segments for facets
-const prof=[[0,-1.55],[1.42,.12],[1.5,.28],[.92,.86],[0,.92]].map(([x,y])=>new THREE.Vector2(x,y));
-const geo=new THREE.LatheGeometry(prof,10);
-const mat=new THREE.MeshPhysicalMaterial({color:0x1f7a58,emissive:0x041a12,metalness:.25,roughness:.18,clearcoat:1,clearcoatRoughness:.05,flatShading:true,transparent:true,opacity:.8,side:THREE.DoubleSide});
-const gem=new THREE.Group();gem.add(new THREE.Mesh(geo,mat));
-const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo,1),new THREE.LineBasicMaterial({color:0xe3cd96,transparent:true,opacity:.45}));gem.add(edges);
-// gold glints inside the stone
-const N=420,pos=new Float32Array(N*3);let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-for(let i=0;i<N;i++){const y=-1.3+rnd()*2.1,r=(y<.12?(y+1.55)/1.67*1.3:1.3-(y-.12)*.6)*Math.sqrt(rnd()),a=rnd()*6.283;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=y;pos[i*3+2]=Math.sin(a)*r}
+R.outputEncoding=THREE.sRGBEncoding;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);
+// gown profile [radius, height], hem to neckline
+const P=[[0,-2.25],[1.75,-2.25],[1.62,-1.9],[1.35,-1.3],[1.0,-.7],[.68,-.15],[.5,.2],[.37,.42],[.39,.6],[.47,.85],[.49,.98],[.44,1.12],[.0,1.12]];
+const rAt=y=>{for(let i=1;i<P.length-1;i++){const[r0,y0]=P[i],[r1,y1]=P[i+1];if(y>=y0&&y<=y1)return r0+(r1-r0)*(y-y0)/(y1-y0)}return 0};
+const fold=(g,amp,n)=>{const v=g.attributes.position;for(let i=0;i<v.count;i++){const x=v.getX(i),y=v.getY(i),z=v.getZ(i);if(y<.1){const f=Math.min(1,(.1-y)/2.3),th=Math.atan2(z,x),k=1+amp*f*Math.sin(n*th+y*1.6)+amp*.4*f*Math.sin((n*2+3)*th);v.setX(i,x*k);v.setZ(i,z*k)}}g.computeVertexNormals();return g};
+const prof=P.map(([r,y])=>new THREE.Vector2(r,y));
+const satin=new THREE.MeshPhysicalMaterial({color:0xece6dc,roughness:.5,metalness:0,clearcoat:.35,clearcoatRoughness:.4,sheen:new THREE.Color(0xffffff)});
+const gown=new THREE.Mesh(fold(new THREE.LatheGeometry(prof,96),.06,11),satin);
+// tulle overskirt
+const tp=P.filter(([r,y])=>y<=.42).map(([r,y])=>new THREE.Vector2(r*1.06+.01,y-.01));
+const tulle=new THREE.Mesh(fold(new THREE.LatheGeometry(tp,96),.09,7),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.9,transparent:true,opacity:.32,side:THREE.DoubleSide,depthWrite:false}));
+// veil falling down the back
+const vp=[[.16,1.62],[.42,1.1],[.75,.2],[1.15,-.9],[1.6,-2.15]].map(([r,y])=>new THREE.Vector2(r,y));
+const veil=new THREE.Mesh(fold(new THREE.LatheGeometry(vp,64,Math.PI*.15,Math.PI*.7),.05,9),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));
+veil.rotation.y=Math.PI;
+// dress form above the neckline, gold belt, stand
+const formP=[[0,1.1],[.47,1.12],[.5,1.22],[.42,1.36],[.17,1.48],[.13,1.62],[.15,1.7],[0,1.72]].map(([r,y])=>new THREE.Vector2(r,y));
+const form=new THREE.Mesh(new THREE.LatheGeometry(formP,48),new THREE.MeshStandardMaterial({color:0xa89a84,roughness:.85}));
+const gold=new THREE.MeshStandardMaterial({color:0xc4a265,metalness:1,roughness:.28});
+const cap=new THREE.Mesh(new THREE.SphereGeometry(.07,24,16),gold);cap.position.y=1.74;
+const belt=new THREE.Mesh(new THREE.TorusGeometry(.375,.022,12,96),gold);belt.rotation.x=Math.PI/2;belt.position.y=.42;
+const base=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.95,.06,96),new THREE.MeshStandardMaterial({color:0x163b2f,metalness:.3,roughness:.5}));base.position.y=-2.29;
+const rim=new THREE.Mesh(new THREE.TorusGeometry(1.93,.015,8,160),gold);rim.rotation.x=Math.PI/2;rim.position.y=-2.26;
+// beading: pearls on the bodice, glints scattered on the skirt
+let sd=5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const N=900,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){const bod=i<520,y=bod?.44+rnd()*.66:-2.1+rnd()*2.4,r=(bod?rAt(y):rAt(y)*1.06)+.012,th=rnd()*6.283;pos[i*3]=Math.cos(th)*r;pos[i*3+1]=y;pos[i*3+2]=Math.sin(th)*r}
 const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
-const pm=new THREE.PointsMaterial({color:0xf3d98f,size:.06,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false});
-gem.add(new THREE.Points(pg,pm));
-gem.rotation.x=.32;sc.add(gem);
-// thin gold orbit ring
-const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.012,8,160),new THREE.MeshStandardMaterial({color:0xc4a265,metalness:1,roughness:.3}));ring.rotation.x=1.25;sc.add(ring);
-// floating dust
-const D=140,dp=new Float32Array(D*3);for(let i=0;i<D;i++){dp[i*3]=(rnd()-.5)*9;dp[i*3+1]=(rnd()-.5)*6;dp[i*3+2]=(rnd()-.5)*4-1}
+const pm=new THREE.PointsMaterial({color:0xfff3d0,size:.028,transparent:true,opacity:.95});
+const beads=new THREE.Points(pg,pm);
+const dress=new THREE.Group();dress.add(gown,tulle,veil,form,cap,belt,beads,base,rim);sc.add(dress);
+// floating gold dust
+const D=160,dp=new Float32Array(D*3);for(let i=0;i<D;i++){dp[i*3]=(rnd()-.5)*10;dp[i*3+1]=(rnd()-.5)*7;dp[i*3+2]=(rnd()-.5)*4-1.5}
 const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(dp,3));
 const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xe3cd96,size:.03,transparent:true,opacity:.6}));sc.add(dust);
-sc.add(new THREE.AmbientLight(0xbfe8d4,.3));
-const k=new THREE.DirectionalLight(0xffffff,.9);k.position.set(3,4,5);sc.add(k);
-const g1=new THREE.PointLight(0xe8c878,2.2,20);g1.position.set(-3,1,3);sc.add(g1);
-const g2=new THREE.PointLight(0xa8d8bd,.9,20);g2.position.set(3,-2,2);sc.add(g2);
-const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.9?10.5:7.2;cam.updateProjectionMatrix()};
+sc.add(new THREE.HemisphereLight(0xfff6e8,0x1b4a3a,.4));
+const key=new THREE.DirectionalLight(0xfff1dc,.85);key.position.set(3,4,5);sc.add(key);
+const rimL=new THREE.DirectionalLight(0xa8d8bd,.8);rimL.position.set(-4,2,-3);sc.add(rimL);
+const warm=new THREE.PointLight(0xe8c878,.9,20);warm.position.set(-3,0,3);sc.add(warm);
+const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;const d=w/h<.9?13.5:11;cam.position.set(0,.4,d);cam.lookAt(0,-.4,0);cam.updateProjectionMatrix()};
 const ro=new ResizeObserver(fit);ro.observe(cv);fit();
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let vy=still?0:.004,drag=null,t=0;
-cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};gem.rotation.y+=dx*.01;gem.rotation.x=Math.max(-.6,Math.min(1,gem.rotation.x+dy*.006));vy=dx*.0006});
-const up=()=>{drag=null;if(!still)vy=Math.sign(vy||1)*Math.max(.004,Math.min(Math.abs(vy),.03))};
+let vy=still?0:.005,drag=null,t=0;dress.rotation.y=-.5;
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;drag={x:e.clientX};dress.rotation.y+=dx*.01;vy=dx*.0006});
+const up=()=>{drag=null;if(!still)vy=Math.sign(vy||1)*Math.max(.005,Math.min(Math.abs(vy),.03))};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-const loop=()=>{t+=.016;if(!drag){gem.rotation.y+=vy;if(Math.abs(vy)>.004)vy*=.97}
-  if(!still){gem.position.y=Math.sin(t*.8)*.08;ring.rotation.z+=.0015;dust.rotation.y+=.0006;pm.size=.045+Math.sin(t*2.3)*.012;g1.position.x=Math.sin(t*.5)*3.5}
+const loop=()=>{t+=.016;if(!drag){dress.rotation.y+=vy;if(Math.abs(vy)>.005)vy*=.97}
+  if(!still){dust.rotation.y+=.0006;pm.opacity=.75+Math.sin(t*2.2)*.2;warm.position.x=Math.sin(t*.5)*3.5}
   R.render(sc,cam);requestAnimationFrame(loop)};loop();
 }else if(cv){cv.parentElement.style.background="#1b4a3a"}
 }
