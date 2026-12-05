@@ -99,7 +99,7 @@ dialog::backdrop{background:#04120ccc}
 .hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--bg);padding:6px 14px;border-radius:999px;font-size:13px;white-space:nowrap;box-shadow:0 2px 10px #0002}
 .dial{position:absolute;top:12px;inset-inline-end:12px;font-size:13px;background:var(--bg);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
 .thumbs{display:flex;gap:8px;padding:12px;overflow-x:auto}
-.thumbs button{flex:none;width:64px;height:84px;border-radius:8px;border:2px solid transparent;background:var(--bg);padding:4px}
+.thumbs button{flex:none;width:64px;height:84px;border-radius:8px;border:2px solid transparent;background:var(--bg);padding:4px;overflow:hidden}
 .thumbs button[aria-pressed=true]{border-color:var(--gold)}
 .info{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:16px;overflow:auto}
 .info .x{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px;margin-bottom:-36px}
@@ -280,7 +280,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 const WA="963996551134";
 const T={
 ar:{navCol:"المجموعات",navShop:"تسوّقي",navLook:"لوك بوك",navOrder:"طريقة الطلب",navVisit:"زورينا",
-heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",soon:"قطع جديدة قريباً في هذه المجموعة. راسلينا على واتساب لتعرفي المتوفر في المحل.",soon360:"عرض 360° لهذا الفستان قريباً.",gemHint:"اسحبي لتدوير الفستان",
+heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",vPhoto:"صورة",soon:"قطع جديدة قريباً في هذه المجموعة. راسلينا على واتساب لتعرفي المتوفر في المحل.",soon360:"عرض 360° لهذا الفستان قريباً.",gemHint:"اسحبي لتدوير الفستان",
 colT:"تسوّقي حسب المناسبة",shopT:"وصل حديثاً",color:"اللون",sort:"الترتيب",size:"المقاس",all:"الكل",allC:"كل الألوان",sNew:"الأحدث",sLow:"السعر: من الأقل",sHigh:"السعر: من الأعلى",
 sample:"صور الفساتين من بوتيك أفنتورين. اسألينا عن المقاسات والألوان المتوفرة.",ask:"السعر عند الطلب",spin:"360°",new:"جديد",
 lookT:"لوك بوك الموسم",lookP:"اسحبي لتشاهدي إطلالات المجموعة.",
@@ -293,7 +293,7 @@ fabricH:"القماش والعناية",fitH:"المقاس والتعديل",fit
 spinH:"عرض 360° من فيديو",spinP:"صوّري الفستان على مانيكان يدور دورة كاملة ببطء، ثم يصبح الفيديو عرضاً تديره الزبونة بإصبعها. جرّبيه الآن بأحد فيديوهاتك:",spinUp:"اختاري فيديو من جهازك",
 vFront:"أمام",vBack:"خلف",vDetail:"تفاصيل",v360:"360°",hintZoom:"اضغطي للتكبير",hintSpin:"اسحبي لتدوير الفستان",days:["السبت – الخميس","الجمعة"],hrs:["11 صباحاً – 8 مساءً","مغلق"],addr:"العنوان",addrV:"دمشق، سوريا"},
 en:{navCol:"Collections",navShop:"Shop",navLook:"Lookbook",navOrder:"How to order",navVisit:"Visit us",
-heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",soon:"New pieces coming to this collection soon. Message us on WhatsApp to ask what's in store.",soon360:"A 360° view of this dress is coming soon.",gemHint:"Drag to turn the gown",
+heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",vPhoto:"Photo",soon:"New pieces coming to this collection soon. Message us on WhatsApp to ask what's in store.",soon360:"A 360° view of this dress is coming soon.",gemHint:"Drag to turn the gown",
 colT:"Shop by occasion",shopT:"New in",color:"Colour",sort:"Sort",size:"Size",all:"All",allC:"All colours",sNew:"Newest",sLow:"Price: low to high",sHigh:"Price: high to low",
 sample:"Photos of dresses at Aventurine. Ask us about available sizes and colours.",ask:"Price on request",spin:"360°",new:"New",
 lookT:"This season's lookbook",lookP:"Swipe through the looks of the collection.",
@@ -310,10 +310,18 @@ const CATS=[
 {id:"engage",ar:"خطوبة وكتب كتاب",en:"Engagement",dar:"قطع ناعمة بألوان فاتحة",den:"Soft pieces in light tones",c1:"#efe6da",c2:"#d9cbb8",dress:{shape:"mermaid",col:"#f1ece2"}},
 {id:"cocktail",ar:"كوكتيل",en:"Cocktail",dar:"فساتين ميدي وقصيرة",den:"Midi and short dresses",c1:"#5a1f2e",c2:"#3a1220",dress:{shape:"midi",col:"#9b2f45"}},
 {id:"modest",ar:"محتشم عصري",en:"Modern modest",dar:"أكمام طويلة وقصّات واسعة",den:"Long sleeves, flowing cuts",c1:"#2b3550",c2:"#1a2238",dress:{shape:"cape",col:"#4a5f8f",sleeve:1}}];
-const COL={sky:["#7fa3d9","أزرق سماوي","Sky blue"],emerald:["#1d6b52","زمردي","Emerald"],ivory:["#f1ece2","عاجي","Ivory"],wine:["#9b2f45","نبيذي","Wine"],navy:["#2f3f6b","كحلي","Navy"],gold:["#c9a24a","ذهبي","Gold"],black:["#1c1c1f","أسود","Black"],blush:["#e6b8b3","وردي","Blush"],sage:["#9fb8a2","أخضر فاتح","Sage"]};
+const COL={red:["#c8102e","أحمر","Red"],mint:["#a8dcc8","نعناعي","Mint"],aqua:["#a9d6dc","أزرق مائي","Aqua"],silver:["#c9ccd3","فضي","Silver"],sky:["#7fa3d9","أزرق سماوي","Sky blue"],emerald:["#1d6b52","زمردي","Emerald"],ivory:["#f1ece2","عاجي","Ivory"],wine:["#9b2f45","نبيذي","Wine"],navy:["#2f3f6b","كحلي","Navy"],gold:["#c9a24a","ذهبي","Gold"],black:["#1c1c1f","أسود","Black"],blush:["#e6b8b3","وردي","Blush"],sage:["#9fb8a2","أخضر فاتح","Sage"]};
 const P=[
-{id:1,cat:"evening",img:["blue.jpg","blue-d.jpg"],ar:"فستان «لؤلؤ» الأزرق",en:"Lulu Pearl Halter Gown",cols:["sky"],n:1,fab:["تول مطرّز بالكامل بالخرز والكريستال، مع ياقة لؤلؤ.","Tulle fully embroidered with beads and crystals, with a pearl collar."],d:["فستان سهرة طويل بقصة حورية ورقبة هالتر من اللؤلؤ، وصدر شفاف مطرّز وذيل ناعم.","Long mermaid evening gown with a pearl halter collar, sheer beaded yoke and a soft train."]},
-{id:2,cat:"evening",img:["emerald.jpg","emerald-d.jpg"],ar:"فستان «زمرّد» بكتف واحد",en:"Zumurrud One-Shoulder Gown",cols:["emerald"],n:1,fab:["قماش مطرّز بالترتر الزمردي اللامع.","Fabric embroidered all over with emerald sequins."],d:["فستان سهرة طويل بكتف واحد وفتحة عند الكتف، قصة ضيقة وفتحة جانبية وذيل قصير.","Long one-shoulder evening gown with a shoulder cut-out, fitted cut, side slit and a short train."]}];
+{id:1,cat:"evening",img:["d1.jpg"],ar:"فستان «ياقوت»",en:"Yaqout Gown",cols:["red"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["ساتان أحمر بصدر دانتيل مطرّز بالترتر، مع ذيل جانبي منسدل.","Red satin with a sequin-embroidered lace bodice and a flowing side overskirt."]},
+{id:2,cat:"evening",img:["d2.jpg"],ar:"فستان «زمرّد»",en:"Zumurrud Ball Gown",cols:["emerald"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان منفوش من الساتان الزمردي بصدر كورسيه مطرّز بالخرز.","Full emerald satin ball gown with a beaded corset bodice."]},
+{id:3,cat:"engage",img:["d3.jpg"],ar:"فستان «نسمة»",en:"Nasma Halter Dress",cols:["mint"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["صدر دانتيل هالتر مع تنورة شيفون نعناعية وكشكش جانبي.","Lace halter bodice with a mint chiffon skirt and side draping."]},
+{id:4,cat:"engage",img:["d4.jpg"],ar:"فستان «وردة»",en:"Warda Satin Gown",cols:["blush"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["ساتان وردي لامع بقصة حورية وثنيات ملفوفة وصدر على شكل قلب.","Glossy blush satin mermaid gown with wrapped draping and a sweetheart neckline."]},
+{id:5,cat:"evening",img:["d5.jpg"],ar:"فستان «زيتونة»",en:"Zaytouna Beaded Gown",cols:["sage"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["تول أخضر زيتي مطرّز بالكريستال بقصة ضيقة وطبقة شبك لامعة.","Sage tulle embroidered with crystals, fitted, with a shimmering mesh panel."]},
+{id:6,cat:"engage",img:["d6.jpg"],ar:"فستان «لؤلؤة»",en:"Loulwa Lace Gown",cols:["aqua"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["دانتيل أزرق مائي بصدر كورسيه وقصة حورية ناعمة.","Aqua lace with a corset bodice and a soft mermaid cut."]},
+{id:7,cat:"evening",img:["d7.jpg"],ar:"فستان «جوري»",en:"Jouri Puff-Sleeve Gown",cols:["red"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان أحمر مطرّز بالترتر بأكمام منفوخة على الكتفين.","Red sequin-beaded gown with off-shoulder puff sleeves."]},
+{id:8,cat:"evening",img:["d8.jpg", "d11.jpg", "d12.jpg"],ar:"فستان «سماء» بالكاب",en:"Samaa Cape Gown",cols:["sky"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان أزرق فاتح مطرّز بالكامل بالكريستال، بصدر مفتوح وكاب شيفون على الكتف.","Light blue gown fully embroidered with crystals, with a keyhole bodice and a chiffon shoulder cape."]},
+{id:9,cat:"engage",img:["d9.jpg"],ar:"فستان «ذهب»",en:"Dhahab Gown",cols:["gold"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان عاجي مطرّز بالذهبي بأكتاف منسدلة وذيل ساتان.","Ivory gown with gold embroidery, off-shoulder sleeves and a satin overskirt."]},
+{id:10,cat:"engage",img:["d10.jpg"],ar:"فستان «ثلج»",en:"Thalj Tulle Gown",cols:["silver"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان تول فضي منفوش بصدر مطرّز بالكريستال، مثالي للخطوبة وكتب الكتاب.","Silver tulle gown with a crystal-embroidered bodice, made for engagements."]}];
 const L={l:"ar"};try{L.l=localStorage.getItem("av-lang")||"ar"}catch(e){}
 const tr=k=>T[L.l][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -379,7 +387,7 @@ function reel(){
 }
 const dlg=document.getElementById("dlg");
 function openP(p,keep){
-  cur=p;if(!keep){selC=p.cols[0];selS=null;mode="front";angle=0}
+  cur=p;if(!keep){selC=p.cols[0];selS=null;mode=p.img?"p0":"front";angle=0}
   document.getElementById("pdCat").textContent=CATS.find(c=>c.id===p.cat)[L.l];
   document.getElementById("pdName").textContent=p[L.l];
   document.getElementById("pdPrice").textContent=tr("ask");
@@ -387,8 +395,8 @@ function openP(p,keep){
   document.getElementById("pdFabric").textContent=p.fab[L.l==="ar"?0:1];
   document.getElementById("pdColors").innerHTML=p.cols.map(k=>`<button type="button" data-c="${k}" aria-label="${COL[k][L.l==="ar"?1:2]}" aria-pressed="${k===selC}" style="background:${swatchCol(k)}"></button>`).join("");
   document.getElementById("pdSizes").innerHTML=["XS","S","M","L","XL"].map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===selS}">${s}</button>`).join("");
-  const VV=p.img?["front","detail","360"]:["front","back","detail","360"];document.getElementById("views").innerHTML=VV.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===mode}">${tr("v"+(v==="360"?"360":v[0].toUpperCase()+v.slice(1)))}</button>`).join("");
-  document.getElementById("thumbs").innerHTML=VV.filter(v=>v!=="360").map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===mode}" aria-label="${tr("v"+v[0].toUpperCase()+v.slice(1))}">${p.img?`<img src="${p.img[v==="detail"?1:0]}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px">`:dress({shape:p.shape,col:swatchCol(selC),sleeve:p.sleeve,view:v==="back"?"back":"front"})}</button>`).join("");
+  const VV=p.img?[...p.img.map((_,i)=>"p"+i),"detail","360"]:["front","back","detail","360"];const lab=v=>v[0]==="p"?(v==="p0"?tr("vFront"):tr("vPhoto")+" "+(+v.slice(1)+1)):tr("v"+(v==="360"?"360":v[0].toUpperCase()+v.slice(1)));document.getElementById("views").innerHTML=VV.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===mode}">${lab(v)}</button>`).join("");
+  document.getElementById("thumbs").innerHTML=VV.filter(v=>v!=="360").map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===mode}" aria-label="${lab(v)}">${p.img?`<img src="${p.img[v[0]==="p"?+v.slice(1):0]}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px;${v==="detail"?"transform:scale(2);transform-origin:50% 28%":""}">`:dress({shape:p.shape,col:swatchCol(selC),sleeve:p.sleeve,view:v==="back"?"back":"front"})}</button>`).join("");
   view();wa();if(!dlg.open)dlg.showModal();
 }
 function view(){
@@ -400,7 +408,7 @@ function view(){
     const a=((angle%360)+360)%360,sx=Math.max(.18,Math.abs(Math.cos(a*Math.PI/180)));
     v.innerHTML=dress({shape:p.shape,col,sleeve:p.sleeve,view:a>90&&a<270?"back":"front",sx})+`<span class="dial">${Math.round(a)}°</span><span class="hint">${tr("hintSpin")}</span>`;
   }else{
-    if(p.img){v.innerHTML=`<img class="photo" src="${p.img[mode==="detail"?1:0]}" alt="${esc(p[L.l])}"><span class="hint">${tr("hintZoom")}</span>`;return}
+    if(p.img){v.innerHTML=`<img class="photo" src="${p.img[mode[0]==="p"?+mode.slice(1):0]}" alt="${esc(p[L.l])}"><span class="hint">${tr("hintZoom")}</span>`;if(mode==="detail"){v.classList.add("on");v.querySelector("img").style.transformOrigin="50% 28%"}return}
     v.innerHTML=dress({shape:p.shape,col,sleeve:p.sleeve,view:mode==="back"?"back":"front"})+`<span class="hint">${tr("hintZoom")}</span>`;
     if(mode==="detail"){v.classList.add("on");v.querySelector("svg").style.transformOrigin="50% 30%"}
   }
