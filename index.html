@@ -135,6 +135,7 @@ label.up input{position:absolute;opacity:0;width:1px}
 form.book{display:grid;gap:12px;padding:24px;border-radius:16px;background:var(--panel)}
 form.book label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
 form.book input,form.book select,form.book textarea{font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.map{display:block;width:100%;height:320px;border:0;border-radius:14px;margin-top:16px;background:var(--panel)}
 .ok{display:none;padding:12px;border-radius:10px;background:#1f7a4d22;color:var(--ink)}
 .ok.show{display:block}
 footer{background:var(--deep);color:#cfdcd4}
@@ -227,7 +228,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
       <table class="hours" id="hours"></table>
       <a class="btn green" style="margin-top:16px" href="https://maps.app.goo.gl/bd54qsJSkGu4vmxg8" target="_blank" rel="noopener" data-t="map"></a>
       <p class="note" data-t="visNote"></p>
-      <img src="sign.jpg" alt="Aventurine Couture shop sign" style="display:block;width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin-top:16px">
+      <iframe class="map" title="Aventurine on Google Maps" src="https://maps.google.com/maps?q=33.5241258,36.2951935&amp;z=17&amp;hl=ar&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
     <form class="book" id="book" novalidate>
       <h3 data-t="bookT"></h3>
