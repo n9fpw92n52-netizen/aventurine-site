@@ -50,7 +50,7 @@ nav.main a:hover{background:#ffffff14}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap}
 .hero .btn:not(.gold){color:#f6f2e6}
 .hero .fig{position:relative;min-height:440px}
-.hero .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.gemfig{background:radial-gradient(circle at 50% 45%,#2c6b55 0%,#1b4a3a 45%,#12302a 100%)}.gemfig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.gemfig canvas:active{cursor:grabbing}.gemhint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;color:#cfe6d8;opacity:.8;white-space:nowrap}
 /* collections */
 .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 .col{position:relative;border-radius:14px;overflow:hidden;background:var(--panel);text-align:start;border:0;padding:0;display:flex;flex-direction:column}
@@ -173,7 +173,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
       <a class="btn" href="#visit" data-t="heroB2"></a>
     </div>
   </div>
-  <div class="fig"><img src="card.jpg" alt="Aventurine Couture card with the arched AV monogram"></div>
+  <div class="fig gemfig"><canvas id="gem" aria-label="A turning 3D aventurine gem with gold glints"></canvas><span class="gemhint" data-t="gemHint"></span></div>
 </section>
 
 <section class="band" id="collections">
@@ -279,7 +279,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 const WA="963996551134";
 const T={
 ar:{navCol:"المجموعات",navShop:"تسوّقي",navLook:"لوك بوك",navOrder:"طريقة الطلب",navVisit:"زورينا",
-heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",
+heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",gemHint:"اسحبي لتدوير الحجر",
 colT:"تسوّقي حسب المناسبة",shopT:"وصل حديثاً",color:"اللون",sort:"الترتيب",size:"المقاس",all:"الكل",allC:"كل الألوان",sNew:"الأحدث",sLow:"السعر: من الأقل",sHigh:"السعر: من الأعلى",
 sample:"رسومات الفساتين مؤقتة، تُستبدل بصور وفيديوهات فساتينكم الحقيقية.",ask:"السعر عند الطلب",spin:"360°",new:"جديد",
 lookT:"لوك بوك الموسم",lookP:"اسحبي لتشاهدي إطلالات المجموعة.",
@@ -292,7 +292,7 @@ fabricH:"القماش والعناية",fitH:"المقاس والتعديل",fit
 spinH:"عرض 360° من فيديو",spinP:"صوّري الفستان على مانيكان يدور دورة كاملة ببطء، ثم يصبح الفيديو عرضاً تديره الزبونة بإصبعها. جرّبيه الآن بأحد فيديوهاتك:",spinUp:"اختاري فيديو من جهازك",
 vFront:"أمام",vBack:"خلف",vDetail:"تفاصيل",v360:"360°",hintZoom:"اضغطي للتكبير",hintSpin:"اسحبي لتدوير الفستان",days:["السبت – الخميس","الجمعة"],hrs:["11 صباحاً – 8 مساءً","مغلق"],addr:"العنوان",addrV:"دمشق، سوريا"},
 en:{navCol:"Collections",navShop:"Shop",navLook:"Lookbook",navOrder:"How to order",navVisit:"Visit us",
-heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",
+heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",gemHint:"Drag to turn the stone",
 colT:"Shop by occasion",shopT:"New in",color:"Colour",sort:"Sort",size:"Size",all:"All",allC:"All colours",sNew:"Newest",sLow:"Price: low to high",sHigh:"Price: high to low",
 sample:"Dress drawings are placeholders, to be replaced with photos and videos of your real dresses.",ask:"Price on request",spin:"360°",new:"New",
 lookT:"This season's lookbook",lookP:"Swipe through the looks of the collection.",
@@ -446,6 +446,50 @@ document.getElementById("book").addEventListener("submit",e=>{e.preventDefault()
   const m=tr("bookMsg").replace("{n}",n).replace("{ph}",ph).replace("{d}",d).replace("{o}",document.getElementById("bFor").value).replace("{x}",document.getElementById("bNote").value.trim());
   ok.innerHTML=`${esc(tr("okMsg"))} <a class="btn wa" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}">${esc(tr("wa2"))}</a>`;});
 render();
+}
+</script>
+<script src="three.min.js"></script>
+<script>
+{
+const cv=document.getElementById("gem");
+if(window.THREE&&cv){
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,.4,7.2);cam.lookAt(0,0,0);
+// brilliant-cut profile, lathed with few segments for facets
+const prof=[[0,-1.55],[1.42,.12],[1.5,.28],[.92,.86],[0,.92]].map(([x,y])=>new THREE.Vector2(x,y));
+const geo=new THREE.LatheGeometry(prof,10);
+const mat=new THREE.MeshPhysicalMaterial({color:0x1f7a58,emissive:0x041a12,metalness:.25,roughness:.18,clearcoat:1,clearcoatRoughness:.05,flatShading:true,transparent:true,opacity:.8,side:THREE.DoubleSide});
+const gem=new THREE.Group();gem.add(new THREE.Mesh(geo,mat));
+const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo,1),new THREE.LineBasicMaterial({color:0xe3cd96,transparent:true,opacity:.45}));gem.add(edges);
+// gold glints inside the stone
+const N=420,pos=new Float32Array(N*3);let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+for(let i=0;i<N;i++){const y=-1.3+rnd()*2.1,r=(y<.12?(y+1.55)/1.67*1.3:1.3-(y-.12)*.6)*Math.sqrt(rnd()),a=rnd()*6.283;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=y;pos[i*3+2]=Math.sin(a)*r}
+const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+const pm=new THREE.PointsMaterial({color:0xf3d98f,size:.06,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false});
+gem.add(new THREE.Points(pg,pm));
+gem.rotation.x=.32;sc.add(gem);
+// thin gold orbit ring
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.012,8,160),new THREE.MeshStandardMaterial({color:0xc4a265,metalness:1,roughness:.3}));ring.rotation.x=1.25;sc.add(ring);
+// floating dust
+const D=140,dp=new Float32Array(D*3);for(let i=0;i<D;i++){dp[i*3]=(rnd()-.5)*9;dp[i*3+1]=(rnd()-.5)*6;dp[i*3+2]=(rnd()-.5)*4-1}
+const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(dp,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xe3cd96,size:.03,transparent:true,opacity:.6}));sc.add(dust);
+sc.add(new THREE.AmbientLight(0xbfe8d4,.3));
+const k=new THREE.DirectionalLight(0xffffff,.9);k.position.set(3,4,5);sc.add(k);
+const g1=new THREE.PointLight(0xe8c878,2.2,20);g1.position.set(-3,1,3);sc.add(g1);
+const g2=new THREE.PointLight(0xa8d8bd,.9,20);g2.position.set(3,-2,2);sc.add(g2);
+const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.9?10.5:7.2;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(fit);ro.observe(cv);fit();
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let vy=still?0:.004,drag=null,t=0;
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};gem.rotation.y+=dx*.01;gem.rotation.x=Math.max(-.6,Math.min(1,gem.rotation.x+dy*.006));vy=dx*.0006});
+const up=()=>{drag=null;if(!still)vy=Math.sign(vy||1)*Math.max(.004,Math.min(Math.abs(vy),.03))};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+const loop=()=>{t+=.016;if(!drag){gem.rotation.y+=vy;if(Math.abs(vy)>.004)vy*=.97}
+  if(!still){gem.position.y=Math.sin(t*.8)*.08;ring.rotation.z+=.0015;dust.rotation.y+=.0006;pm.size=.045+Math.sin(t*2.3)*.012;g1.position.x=Math.sin(t*.5)*3.5}
+  R.render(sc,cam);requestAnimationFrame(loop)};loop();
+}else if(cv){cv.parentElement.style.background="#1b4a3a"}
 }
 </script>
 </body>
