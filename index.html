@@ -136,7 +136,6 @@ form.book{display:grid;gap:12px;padding:24px;border-radius:16px;background:var(-
 form.book label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
 form.book input,form.book select,form.book textarea{font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 .map{display:block;width:100%;height:320px;border:0;border-radius:14px;margin-top:16px;background:var(--panel)}
-.wordband{position:relative;height:clamp(180px,26vw,320px);background:radial-gradient(ellipse at 50% 60%,#245a47 0%,#14362b 70%)}.wordband canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .ok{display:none;padding:12px;border-radius:10px;background:#1f7a4d22;color:var(--ink)}
 .ok.show{display:block}
 footer{background:var(--deep);color:#cfdcd4}
@@ -243,7 +242,6 @@ footer a{display:block;padding:4px 0;text-decoration:none}
     </form>
   </div>
 </section>
-<section class="wordband" aria-label="Aventurine"><canvas id="word" aria-hidden="true"></canvas></section>
 </main>
 
 <footer class="band">
@@ -505,36 +503,6 @@ const loop=()=>{t+=.016;if(!drag){dress.rotation.y+=vy;if(Math.abs(vy)>.005)vy*=
   if(!still){dust.rotation.y+=.0006;pm.opacity=.75+Math.sin(t*2.2)*.2;warm.position.x=Math.sin(t*.5)*3.5}
   R.render(sc,cam);requestAnimationFrame(loop)};loop();
 }else if(cv){cv.parentElement.style.background="#1b4a3a"}
-}
-</script>
-<script>
-{
-const cv=document.getElementById("word");
-if(window.THREE&&cv){
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,200);
-sc.add(new THREE.HemisphereLight(0xfff6e8,0x14362b,.6));
-const k=new THREE.DirectionalLight(0xffffff,.9);k.position.set(-4,5,8);sc.add(k);
-const g=new THREE.PointLight(0xe8c878,2.2,60);g.position.set(6,-2,6);sc.add(g);
-const grp=new THREE.Group();sc.add(grp);let W=10;
-const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;const fov=cam.fov*Math.PI/180,need=(W*1.15/2)/Math.tan(fov/2)/cam.aspect;cam.position.set(0,0,Math.max(need,7));cam.lookAt(0,0,0);cam.updateProjectionMatrix()};
-const ro=new ResizeObserver(fit);ro.observe(cv);
-fetch("word-font.json").then(r=>r.json()).then(js=>{
-  const font=new THREE.Font(js);
-  const geo=new THREE.TextGeometry("AVENTURINE",{font,size:1,height:.28,curveSegments:10,bevelEnabled:true,bevelThickness:.05,bevelSize:.025,bevelSegments:4});
-  geo.computeBoundingBox();const b=geo.boundingBox;W=b.max.x-b.min.x;geo.translate(-W/2-b.min.x,-(b.max.y+b.min.y)/2,-.14);
-  const face=new THREE.MeshPhysicalMaterial({color:0xbfe6cf,roughness:.25,metalness:.1,clearcoat:1,clearcoatRoughness:.1});
-  const side=new THREE.MeshStandardMaterial({color:0xd9b56e,metalness:.8,roughness:.3});
-  grp.add(new THREE.Mesh(geo,[face,side]));fit();
-}).catch(()=>{cv.parentElement.innerHTML='<p style="margin:0;padding:60px 16px;text-align:center;color:#bfe6cf;font:40px Gilda Display,serif;letter-spacing:.12em">AVENTURINE</p>'});
-fit();
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let tx=0,ty=0,t=0,drag=null;
-cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();if(drag!==null){tx+=(e.clientX-drag)*.01;drag=e.clientX}else{tx=((e.clientX-r.left)/r.width-.5)*.7;ty=((e.clientY-r.top)/r.height-.5)*.4}});
-cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointerup",()=>{drag=null});cv.addEventListener("pointerleave",()=>{if(drag===null){tx=0;ty=0}});
-const loop=()=>{t+=.016;const sw=still?0:Math.sin(t*.6)*.18;grp.rotation.y+=((tx+sw)-grp.rotation.y)*.06;grp.rotation.x+=(ty-grp.rotation.x)*.06;if(!still)g.position.x=Math.sin(t*.7)*8;R.render(sc,cam);requestAnimationFrame(loop)};loop();
-}
 }
 </script>
 </body>
