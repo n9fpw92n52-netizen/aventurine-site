@@ -17,7 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html[lang=en]{--disp:"Gilda Display","Reem Kufi",serif;--text:"Jost","Tajawal",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:140px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip}
 img,svg,video{max-width:100%}
 a{color:inherit}
@@ -35,10 +35,12 @@ button{cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
 /* header */
 header{position:sticky;top:0;z-index:20;background:var(--deep);color:#f3efe2;border-bottom:1px solid #ffffff1a}
-.bar{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:". logo lang" "nav nav nav";align-items:center;row-gap:4px;padding-top:18px}
+.bar .logo{grid-area:logo;flex-direction:column;gap:6px;text-align:center}
+.bar .lang{grid-area:lang;justify-self:end}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Marcellus",serif;font-size:22px;letter-spacing:.08em}
 .wm{display:flex;flex-direction:column;line-height:1;font-family:"Gilda Display",serif;font-size:24px;letter-spacing:.01em}.wm em{font-style:normal;color:var(--mint)}.wm i{font-style:normal;font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;opacity:.8;margin-top:4px;text-align:center}.logo small{font-family:"Reem Kufi",serif;font-size:15px;letter-spacing:0;opacity:.8}
-nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav.main{grid-area:nav;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;border-top:1px solid #ffffff1a;padding-block:4px}
 nav.main a{padding:10px 12px;text-decoration:none;border-radius:8px;font-size:15px}
 nav.main a:hover{background:#ffffff14}
 .lang{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff55;background:none}
@@ -74,7 +76,8 @@ nav.main a:hover{background:#ffffff14}
 .card .tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--bg);font-size:13px;padding:3px 10px;border-radius:999px}
 .card .spin{position:absolute;bottom:10px;inset-inline-end:10px;background:#14362bdd;color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
 .card h3{font-size:18px;margin-top:12px}
-.card .meta{display:flex;justify-content:space-between;gap:8px;color:var(--soft);font-size:15px}
+.card .desc{margin:4px 0 6px;color:var(--soft);font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;color:var(--soft);font-size:15px}
 .price{white-space:nowrap;color:var(--ink);font-weight:500}
 .sws{display:flex;gap:6px;margin-top:6px}
 .sw{width:14px;height:14px;border-radius:50%;border:1px solid #0003}
@@ -143,7 +146,7 @@ footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
 footer h3{color:#f3efe2;font-size:18px;margin-bottom:8px}
 footer a{display:block;padding:4px 0;text-decoration:none}
 @media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.pd{grid-template-columns:1fr}.view{min-height:380px}}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .fig{min-height:340px;order:-1}.steps,.visit,footer .wrap{grid-template-columns:1fr}nav.main{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}nav.main a{flex:none}.lang{margin-inline-start:auto}.reel{grid-auto-columns:78%}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .fig{min-height:340px;order:-1}.steps,.visit,footer .wrap{grid-template-columns:1fr}nav.main{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}nav.main a{flex:none}.reel{grid-auto-columns:78%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
 .tw{animation:tw 3.2s ease-in-out infinite}
@@ -151,8 +154,8 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 </head>
 <body>
 <header>
-  <div class="wrap band bar" style="padding-block:0">
-    <a class="logo" href="#top" aria-label="Aventurine Couture"><svg class="mono" width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M2 37V15a13 13 0 0 1 26 0v22Z" fill="#a8d8bd" stroke="#fff" stroke-width="1.6"/><text x="15" y="30" text-anchor="middle" font-family="Gilda Display,serif" font-size="13" fill="#14362b">AV</text></svg><span class="wm"><b style="font-weight:400">Av<em>en</em>turine</b><i>Couture</i></span></a>
+  <div class="wrap band bar" style="padding-block:14px 0">
+    <a class="logo" href="#top" aria-label="Aventurine Couture"><svg class="mono" width="34" height="43" viewBox="0 0 30 38" aria-hidden="true"><path d="M2 37V15a13 13 0 0 1 26 0v22Z" fill="#a8d8bd" stroke="#fff" stroke-width="1.6"/><text x="15" y="30" text-anchor="middle" font-family="Gilda Display,serif" font-size="13" fill="#14362b">AV</text></svg><span class="wm"><b style="font-weight:400">Av<em>en</em>turine</b><i>Couture</i></span></a>
     <nav class="main" aria-label="Main">
       <a href="#collections" data-t="navCol"></a>
       <a href="#shop" data-t="navShop"></a>
@@ -174,7 +177,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
       <a class="btn" href="#visit" data-t="heroB2"></a>
     </div>
   </div>
-  <div class="fig gemfig"><canvas id="gem" aria-label="A turning 3D white bridal gown on a dress form"></canvas><span class="gemhint" data-t="gemHint"></span></div>
+  <div class="fig gemfig"><canvas id="gem" aria-label="A turning 3D aventurine gem with gold glints"></canvas><span class="gemhint" data-t="gemHint"></span></div>
 </section>
 
 <section class="band" id="collections">
@@ -280,7 +283,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 const WA="963996551134";
 const T={
 ar:{navCol:"المجموعات",navShop:"تسوّقي",navLook:"لوك بوك",navOrder:"طريقة الطلب",navVisit:"زورينا",
-heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",vPhoto:"صورة",soon:"قطع جديدة قريباً في هذه المجموعة. راسلينا على واتساب لتعرفي المتوفر في المحل.",soon360:"عرض 360° لهذا الفستان قريباً.",gemHint:"اسحبي لتدوير الفستان",
+heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",vPhoto:"صورة",soon:"قطع جديدة قريباً في هذه المجموعة. راسلينا على واتساب لتعرفي المتوفر في المحل.",soon360:"عرض 360° لهذا الفستان قريباً.",gemHint:"اسحبي لتدوير الحجر",
 colT:"تسوّقي حسب المناسبة",shopT:"وصل حديثاً",color:"اللون",sort:"الترتيب",size:"المقاس",all:"الكل",allC:"كل الألوان",sNew:"الأحدث",sLow:"السعر: من الأقل",sHigh:"السعر: من الأعلى",
 sample:"صور الفساتين من بوتيك أفنتورين. اسألينا عن المقاسات والألوان المتوفرة.",ask:"السعر عند الطلب",spin:"360°",new:"جديد",
 lookT:"لوك بوك الموسم",lookP:"اسحبي لتشاهدي إطلالات المجموعة.",
@@ -293,7 +296,7 @@ fabricH:"القماش والعناية",fitH:"المقاس والتعديل",fit
 spinH:"عرض 360° من فيديو",spinP:"صوّري الفستان على مانيكان يدور دورة كاملة ببطء، ثم يصبح الفيديو عرضاً تديره الزبونة بإصبعها. جرّبيه الآن بأحد فيديوهاتك:",spinUp:"اختاري فيديو من جهازك",
 vFront:"أمام",vBack:"خلف",vDetail:"تفاصيل",v360:"360°",hintZoom:"اضغطي للتكبير",hintSpin:"اسحبي لتدوير الفستان",days:["السبت – الخميس","الجمعة"],hrs:["11 صباحاً – 8 مساءً","مغلق"],addr:"العنوان",addrV:"دمشق، سوريا"},
 en:{navCol:"Collections",navShop:"Shop",navLook:"Lookbook",navOrder:"How to order",navVisit:"Visit us",
-heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",vPhoto:"Photo",soon:"New pieces coming to this collection soon. Message us on WhatsApp to ask what's in store.",soon360:"A 360° view of this dress is coming soon.",gemHint:"Drag to turn the gown",
+heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",vPhoto:"Photo",soon:"New pieces coming to this collection soon. Message us on WhatsApp to ask what's in store.",soon360:"A 360° view of this dress is coming soon.",gemHint:"Drag to turn the stone",
 colT:"Shop by occasion",shopT:"New in",color:"Colour",sort:"Sort",size:"Size",all:"All",allC:"All colours",sNew:"Newest",sLow:"Price: low to high",sHigh:"Price: high to low",
 sample:"Photos of dresses at Aventurine. Ask us about available sizes and colours.",ask:"Price on request",spin:"360°",new:"New",
 lookT:"This season's lookbook",lookP:"Swipe through the looks of the collection.",
@@ -312,16 +315,16 @@ const CATS=[
 {id:"modest",ar:"محتشم عصري",en:"Modern modest",dar:"أكمام طويلة وقصّات واسعة",den:"Long sleeves, flowing cuts",c1:"#2b3550",c2:"#1a2238",dress:{shape:"cape",col:"#4a5f8f",sleeve:1}}];
 const COL={red:["#c8102e","أحمر","Red"],mint:["#a8dcc8","نعناعي","Mint"],aqua:["#a9d6dc","أزرق مائي","Aqua"],silver:["#c9ccd3","فضي","Silver"],sky:["#7fa3d9","أزرق سماوي","Sky blue"],emerald:["#1d6b52","زمردي","Emerald"],ivory:["#f1ece2","عاجي","Ivory"],wine:["#9b2f45","نبيذي","Wine"],navy:["#2f3f6b","كحلي","Navy"],gold:["#c9a24a","ذهبي","Gold"],black:["#1c1c1f","أسود","Black"],blush:["#e6b8b3","وردي","Blush"],sage:["#9fb8a2","أخضر فاتح","Sage"]};
 const P=[
-{id:1,cat:"evening",img:["d1.jpg"],ar:"فستان «ياقوت»",en:"Yaqout Gown",cols:["red"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["ساتان أحمر بصدر دانتيل مطرّز بالترتر، مع ذيل جانبي منسدل.","Red satin with a sequin-embroidered lace bodice and a flowing side overskirt."]},
-{id:2,cat:"evening",img:["d2.jpg"],ar:"فستان «زمرّد»",en:"Zumurrud Ball Gown",cols:["emerald"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان منفوش من الساتان الزمردي بصدر كورسيه مطرّز بالخرز.","Full emerald satin ball gown with a beaded corset bodice."]},
-{id:3,cat:"engage",img:["d3.jpg"],ar:"فستان «نسمة»",en:"Nasma Halter Dress",cols:["mint"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["صدر دانتيل هالتر مع تنورة شيفون نعناعية وكشكش جانبي.","Lace halter bodice with a mint chiffon skirt and side draping."]},
-{id:4,cat:"engage",img:["d4.jpg"],ar:"فستان «وردة»",en:"Warda Satin Gown",cols:["blush"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["ساتان وردي لامع بقصة حورية وثنيات ملفوفة وصدر على شكل قلب.","Glossy blush satin mermaid gown with wrapped draping and a sweetheart neckline."]},
-{id:5,cat:"evening",img:["d5.jpg"],ar:"فستان «زيتونة»",en:"Zaytouna Beaded Gown",cols:["sage"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["تول أخضر زيتي مطرّز بالكريستال بقصة ضيقة وطبقة شبك لامعة.","Sage tulle embroidered with crystals, fitted, with a shimmering mesh panel."]},
-{id:6,cat:"engage",img:["d6.jpg"],ar:"فستان «لؤلؤة»",en:"Loulwa Lace Gown",cols:["aqua"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["دانتيل أزرق مائي بصدر كورسيه وقصة حورية ناعمة.","Aqua lace with a corset bodice and a soft mermaid cut."]},
-{id:7,cat:"evening",img:["d7.jpg"],ar:"فستان «جوري»",en:"Jouri Puff-Sleeve Gown",cols:["red"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان أحمر مطرّز بالترتر بأكمام منفوخة على الكتفين.","Red sequin-beaded gown with off-shoulder puff sleeves."]},
-{id:8,cat:"evening",img:["d8.jpg", "d11.jpg", "d12.jpg"],ar:"فستان «سماء» بالكاب",en:"Samaa Cape Gown",cols:["sky"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان أزرق فاتح مطرّز بالكامل بالكريستال، بصدر مفتوح وكاب شيفون على الكتف.","Light blue gown fully embroidered with crystals, with a keyhole bodice and a chiffon shoulder cape."]},
-{id:9,cat:"engage",img:["d9.jpg"],ar:"فستان «ذهب»",en:"Dhahab Gown",cols:["gold"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان عاجي مطرّز بالذهبي بأكتاف منسدلة وذيل ساتان.","Ivory gown with gold embroidery, off-shoulder sleeves and a satin overskirt."]},
-{id:10,cat:"engage",img:["d10.jpg"],ar:"فستان «ثلج»",en:"Thalj Tulle Gown",cols:["silver"],n:1,fab:["اسألينا عن القماش والمقاسات المتوفرة.","Ask us about the fabric and available sizes."],d:["فستان تول فضي منفوش بصدر مطرّز بالكريستال، مثالي للخطوبة وكتب الكتاب.","Silver tulle gown with a crystal-embroidered bodice, made for engagements."]}];
+{id:1,cat:"evening",img:["d1.jpg"],ar:"فستان «ياقوت»",en:"Yaqout Gown",cols:["red"],n:1,fab:["ساتان، دانتيل مطرّز بالترتر. تنظيف جاف فقط.", "Satin and sequin-embroidered lace. Dry clean only."],d:["فستان سهرة من الساتان الأحمر الفاخر، بصدر كورسيه من الدانتيل المطرّز بالترتر وقصة ضيقة تنساب حتى الأرض، مع ذيل جانبي طويل يضيف حضوراً ملكياً في كل خطوة.", "An evening gown in rich red satin, with a sequin-embroidered lace corset bodice and a fitted line to the floor, finished with a long side overskirt that moves with every step."]},
+{id:2,cat:"evening",img:["d2.jpg"],ar:"فستان «زمرّد»",en:"Zumurrud Ball Gown",cols:["emerald"],n:1,fab:["ساتان ثقيل، صدر مطرّز بالخرز. تنظيف جاف فقط.", "Heavy satin with a beaded bodice. Dry clean only."],d:["فستان منفوش من الساتان الزمردي اللامع، بصدر كورسيه مطرّز بالخرز وكسرات ناعمة عند الخصر، وتنورة واسعة بذيل طويل لإطلالة أميرية في الأعراس والحفلات.", "A full ball gown in glossy emerald satin, with a beaded corset bodice, soft pleats at the waist and a wide skirt with a long train, made for weddings and galas."]},
+{id:3,cat:"engage",img:["d3.jpg"],ar:"فستان «نسمة»",en:"Nasma Halter Dress",cols:["mint"],n:1,fab:["دانتيل وشيفون. تنظيف جاف.", "Lace and chiffon. Dry clean."],d:["فستان ناعم بلون النعناع، صدره من الدانتيل المطرّز بقصة هالتر عند الرقبة، وتنورة شيفون خفيفة تتدفق بثنيات جانبية. مثالي للخطوبة وكتب الكتاب والسهرات الصيفية.", "A soft mint dress with an embroidered lace halter bodice and a light chiffon skirt gathered at the side. Lovely for engagements, katb kitab and summer evenings."]},
+{id:4,cat:"engage",img:["d4.jpg"],ar:"فستان «وردة»",en:"Warda Satin Gown",cols:["blush"],n:1,fab:["ساتان لامع. تنظيف جاف فقط.", "Glossy satin. Dry clean only."],d:["فستان من الساتان الوردي اللامع بقصة حورية، بصدر على شكل قلب وثنيات ملفوفة تحدد الخصر وتنساب بنعومة حتى الذيل. أنثوي وراقٍ لحفلات الخطوبة والمناسبات.", "A glossy blush satin mermaid gown with a sweetheart neckline and wrapped draping that shapes the waist and falls softly into the train. Feminine and refined for engagements and occasions."]},
+{id:5,cat:"evening",img:["d5.jpg"],ar:"فستان «زيتونة»",en:"Zaytouna Beaded Gown",cols:["sage"],n:1,fab:["تول مطرّز بالكريستال والخرز. تنظيف جاف فقط.", "Tulle with crystal and bead embroidery. Dry clean only."],d:["فستان سهرة بلون أخضر زيتي، مطرّز بالكامل بالكريستال والخرز اللامع، بقصة ضيقة وصدر بتفصيل متموج، ولوحة شبك متلألئة في المنتصف تمنحه بريقاً مع كل حركة.", "A sage evening gown embroidered all over with crystals and beads, with a fitted cut, a scalloped bodice and a shimmering mesh panel down the front that catches the light as you move."]},
+{id:6,cat:"engage",img:["d6.jpg"],ar:"فستان «لؤلؤة»",en:"Loulwa Lace Gown",cols:["aqua"],n:1,fab:["دانتيل وتول مع بطانة. تنظيف جاف.", "Lace and tulle, lined. Dry clean."],d:["فستان من الدانتيل بلون أزرق مائي هادئ، بصدر كورسيه شفاف بأضلاع ظاهرة وثنية ناعمة عند الخصر، وقصة حورية تنتهي بذيل خفيف. رقيق ومميز للخطوبة.", "A calm aqua lace gown with a sheer boned corset bodice, a soft drape at the hip and a mermaid cut ending in a light train. Delicate and special for an engagement."]},
+{id:7,cat:"evening",img:["d7.jpg"],ar:"فستان «جوري»",en:"Jouri Puff-Sleeve Gown",cols:["red"],n:1,fab:["تول مطرّز بالترتر، أكمام ساتان. تنظيف جاف فقط.", "Sequin-beaded tulle with satin sleeves. Dry clean only."],d:["فستان أحمر جريء مطرّز بالترتر بخطوط طولية لامعة، بأكمام منفوخة من الساتان تسقط عن الكتفين وصدر على شكل قلب، وقصة ضيقة تنتهي بذيل خفيف.", "A bold red gown beaded in shimmering vertical lines, with satin puff sleeves worn off the shoulder, a sweetheart neckline and a fitted cut with a light train."]},
+{id:8,cat:"evening",img:["d8.jpg", "d11.jpg", "d12.jpg"],ar:"فستان «سماء» بالكاب",en:"Samaa Cape Gown",cols:["sky"],n:1,fab:["تول مطرّز بالكريستال واللؤلؤ، كاب شيفون. تنظيف جاف فقط.", "Crystal and pearl embroidered tulle, chiffon cape. Dry clean only."],d:["فستان أزرق فاتح مطرّز بالكامل بالكريستال واللؤلؤ، بصدر كورسيه شفاف وفتحة أنيقة عند الصدر، مع كاب من الشيفون ينسدل من الكتف حتى الأرض. قطعة سهرة لا تُنسى.", "A light blue gown embroidered all over with crystals and pearls, with a sheer corset bodice, an elegant keyhole at the neckline and a chiffon cape falling from the shoulder to the floor. An unforgettable evening piece."]},
+{id:9,cat:"engage",img:["d9.jpg"],ar:"فستان «ذهب»",en:"Dhahab Gown",cols:["gold"],n:1,fab:["تطريز ذهبي على تول، ذيل ساتان. تنظيف جاف فقط.", "Gold embroidery on tulle with a satin overskirt. Dry clean only."],d:["فستان عاجي مطرّز بأوراق ذهبية لامعة، بأكمام منسدلة عن الكتفين وقصة ضيقة، مع ذيل من الساتان العاجي ينفتح من الجانب. فخم ودافئ لكتب الكتاب والخطوبة.", "An ivory gown embroidered with shimmering gold leaves, with off-shoulder sleeves, a fitted cut and an ivory satin overskirt opening at the side. Luxurious and warm for katb kitab and engagements."]},
+{id:10,cat:"engage",img:["d10.jpg"],ar:"فستان «ثلج»",en:"Thalj Tulle Gown",cols:["silver"],n:1,fab:["طبقات تول، تطريز كريستال. تنظيف جاف فقط.", "Layered tulle with crystal embroidery. Dry clean only."],d:["فستان من التول الفضي بطبقات منفوشة ناعمة، بصدر على شكل قلب مطرّز بالكريستال والخرز يتلألأ نزولاً على التنورة. إطلالة حالمة للخطوبة وكتب الكتاب.", "A silver tulle gown with soft layered volume and a sweetheart bodice embroidered with crystals and beads that sparkle down into the skirt. A dreamy look for engagements and katb kitab."]}];
 const L={l:"ar"};try{L.l=localStorage.getItem("av-lang")||"ar"}catch(e){}
 const tr=k=>T[L.l][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -379,7 +382,7 @@ function render(){
 function grid(){
   let list=P.filter(p=>(cat==="all"||p.cat===cat)&&(colF==="all"||p.cols.includes(colF)));
   if(sortF==="low")list.sort((a,b)=>a.price-b.price);if(sortF==="high")list.sort((a,b)=>b.price-a.price);if(sortF==="new")list.sort((a,b)=>b.n-a.n);
-  document.getElementById("grid").innerHTML=list.length?list.map(p=>`<button class="card" type="button" data-p="${p.id}"><div class="ph">${(p.img?`<img class="photo" src="${p.img[0]}" alt="${esc(p[L.l])}" loading="lazy">`:dress({shape:p.shape,col:swatchCol(colF!=="all"?colF:p.cols[0]),sleeve:p.sleeve}))}${p.n?`<span class="tag">${tr("new")}</span>`:""}${p.img?"":`<span class="spin">${tr("spin")}</span>`}</div><h3>${p[L.l]}</h3><div class="meta"><span>${CATS.find(c=>c.id===p.cat)[L.l]}</span><span class="price">${tr("ask")}</span></div><div class="sws">${p.cols.map(k=>`<i class="sw" style="background:${swatchCol(k)}"></i>`).join("")}</div></button>`).join(""):`<p class="empty">${tr("soon")}</p>`;
+  document.getElementById("grid").innerHTML=list.length?list.map(p=>`<button class="card" type="button" data-p="${p.id}"><div class="ph">${(p.img?`<img class="photo" src="${p.img[0]}" alt="${esc(p[L.l])}" loading="lazy">`:dress({shape:p.shape,col:swatchCol(colF!=="all"?colF:p.cols[0]),sleeve:p.sleeve}))}${p.n?`<span class="tag">${tr("new")}</span>`:""}${p.img?"":`<span class="spin">${tr("spin")}</span>`}</div><h3>${p[L.l]}</h3><p class="desc">${esc(p.d[L.l==="ar"?0:1])}</p><div class="meta"><span>${CATS.find(c=>c.id===p.cat)[L.l]}</span><span class="price">${tr("ask")}</span></div><div class="sws">${p.cols.map(k=>`<i class="sw" style="background:${swatchCol(k)}"></i>`).join("")}</div></button>`).join(""):`<p class="empty">${tr("soon")}</p>`;
 }
 function reel(){
   const looks=P.flatMap(p=>p.img.map((src,i)=>[p,src,i]));
@@ -459,56 +462,40 @@ render();
 const cv=document.getElementById("gem");
 if(window.THREE&&cv){
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.outputEncoding=THREE.sRGBEncoding;
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);
-// gown profile [radius, height], hem to neckline
-const P=[[0,-2.25],[1.75,-2.25],[1.62,-1.9],[1.35,-1.3],[1.0,-.7],[.68,-.15],[.5,.2],[.37,.42],[.39,.6],[.47,.85],[.49,.98],[.44,1.12],[.0,1.12]];
-const rAt=y=>{for(let i=1;i<P.length-1;i++){const[r0,y0]=P[i],[r1,y1]=P[i+1];if(y>=y0&&y<=y1)return r0+(r1-r0)*(y-y0)/(y1-y0)}return 0};
-const fold=(g,amp,n)=>{const v=g.attributes.position;for(let i=0;i<v.count;i++){const x=v.getX(i),y=v.getY(i),z=v.getZ(i);if(y<.1){const f=Math.min(1,(.1-y)/2.3),th=Math.atan2(z,x),k=1+amp*f*Math.sin(n*th+y*1.6)+amp*.4*f*Math.sin((n*2+3)*th);v.setX(i,x*k);v.setZ(i,z*k)}}g.computeVertexNormals();return g};
-const prof=P.map(([r,y])=>new THREE.Vector2(r,y));
-const satin=new THREE.MeshPhysicalMaterial({color:0xece6dc,roughness:.5,metalness:0,clearcoat:.35,clearcoatRoughness:.4,sheen:new THREE.Color(0xffffff)});
-const gown=new THREE.Mesh(fold(new THREE.LatheGeometry(prof,96),.06,11),satin);
-// tulle overskirt
-const tp=P.filter(([r,y])=>y<=.42).map(([r,y])=>new THREE.Vector2(r*1.06+.01,y-.01));
-const tulle=new THREE.Mesh(fold(new THREE.LatheGeometry(tp,96),.09,7),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.9,transparent:true,opacity:.32,side:THREE.DoubleSide,depthWrite:false}));
-// veil falling down the back
-const vp=[[.16,1.62],[.42,1.1],[.75,.2],[1.15,-.9],[1.6,-2.15]].map(([r,y])=>new THREE.Vector2(r,y));
-const veil=new THREE.Mesh(fold(new THREE.LatheGeometry(vp,64,Math.PI*.15,Math.PI*.7),.05,9),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));
-veil.rotation.y=Math.PI;
-// dress form above the neckline, gold belt, stand
-const formP=[[0,1.1],[.47,1.12],[.5,1.22],[.42,1.36],[.17,1.48],[.13,1.62],[.15,1.7],[0,1.72]].map(([r,y])=>new THREE.Vector2(r,y));
-const form=new THREE.Mesh(new THREE.LatheGeometry(formP,48),new THREE.MeshStandardMaterial({color:0xa89a84,roughness:.85}));
-const gold=new THREE.MeshStandardMaterial({color:0xc4a265,metalness:1,roughness:.28});
-const cap=new THREE.Mesh(new THREE.SphereGeometry(.07,24,16),gold);cap.position.y=1.74;
-const belt=new THREE.Mesh(new THREE.TorusGeometry(.375,.022,12,96),gold);belt.rotation.x=Math.PI/2;belt.position.y=.42;
-const base=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.95,.06,96),new THREE.MeshStandardMaterial({color:0x163b2f,metalness:.3,roughness:.5}));base.position.y=-2.29;
-const rim=new THREE.Mesh(new THREE.TorusGeometry(1.93,.015,8,160),gold);rim.rotation.x=Math.PI/2;rim.position.y=-2.26;
-// beading: pearls on the bodice, glints scattered on the skirt
-let sd=5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-const N=900,pos=new Float32Array(N*3);
-for(let i=0;i<N;i++){const bod=i<520,y=bod?.44+rnd()*.66:-2.1+rnd()*2.4,r=(bod?rAt(y):rAt(y)*1.06)+.012,th=rnd()*6.283;pos[i*3]=Math.cos(th)*r;pos[i*3+1]=y;pos[i*3+2]=Math.sin(th)*r}
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,.4,7.2);cam.lookAt(0,0,0);
+// brilliant-cut profile, lathed with few segments for facets
+const prof=[[0,-1.55],[1.42,.12],[1.5,.28],[.92,.86],[0,.92]].map(([x,y])=>new THREE.Vector2(x,y));
+const geo=new THREE.LatheGeometry(prof,10);
+const mat=new THREE.MeshPhysicalMaterial({color:0x1f7a58,emissive:0x041a12,metalness:.25,roughness:.18,clearcoat:1,clearcoatRoughness:.05,flatShading:true,transparent:true,opacity:.8,side:THREE.DoubleSide});
+const gem=new THREE.Group();gem.add(new THREE.Mesh(geo,mat));
+const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo,1),new THREE.LineBasicMaterial({color:0xe3cd96,transparent:true,opacity:.45}));gem.add(edges);
+// gold glints inside the stone
+const N=420,pos=new Float32Array(N*3);let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+for(let i=0;i<N;i++){const y=-1.3+rnd()*2.1,r=(y<.12?(y+1.55)/1.67*1.3:1.3-(y-.12)*.6)*Math.sqrt(rnd()),a=rnd()*6.283;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=y;pos[i*3+2]=Math.sin(a)*r}
 const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
-const pm=new THREE.PointsMaterial({color:0xfff3d0,size:.028,transparent:true,opacity:.95});
-const beads=new THREE.Points(pg,pm);
-const dress=new THREE.Group();dress.add(gown,tulle,veil,form,cap,belt,beads,base,rim);sc.add(dress);
-// floating gold dust
-const D=160,dp=new Float32Array(D*3);for(let i=0;i<D;i++){dp[i*3]=(rnd()-.5)*10;dp[i*3+1]=(rnd()-.5)*7;dp[i*3+2]=(rnd()-.5)*4-1.5}
+const pm=new THREE.PointsMaterial({color:0xf3d98f,size:.06,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false});
+gem.add(new THREE.Points(pg,pm));
+gem.rotation.x=.32;sc.add(gem);
+// thin gold orbit ring
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.012,8,160),new THREE.MeshStandardMaterial({color:0xc4a265,metalness:1,roughness:.3}));ring.rotation.x=1.25;sc.add(ring);
+// floating dust
+const D=140,dp=new Float32Array(D*3);for(let i=0;i<D;i++){dp[i*3]=(rnd()-.5)*9;dp[i*3+1]=(rnd()-.5)*6;dp[i*3+2]=(rnd()-.5)*4-1}
 const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(dp,3));
 const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xe3cd96,size:.03,transparent:true,opacity:.6}));sc.add(dust);
-sc.add(new THREE.HemisphereLight(0xfff6e8,0x1b4a3a,.4));
-const key=new THREE.DirectionalLight(0xfff1dc,.85);key.position.set(3,4,5);sc.add(key);
-const rimL=new THREE.DirectionalLight(0xa8d8bd,.8);rimL.position.set(-4,2,-3);sc.add(rimL);
-const warm=new THREE.PointLight(0xe8c878,.9,20);warm.position.set(-3,0,3);sc.add(warm);
-const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;const d=w/h<.9?13.5:11;cam.position.set(0,.4,d);cam.lookAt(0,-.4,0);cam.updateProjectionMatrix()};
+sc.add(new THREE.AmbientLight(0xbfe8d4,.3));
+const k=new THREE.DirectionalLight(0xffffff,.9);k.position.set(3,4,5);sc.add(k);
+const g1=new THREE.PointLight(0xe8c878,2.2,20);g1.position.set(-3,1,3);sc.add(g1);
+const g2=new THREE.PointLight(0xa8d8bd,.9,20);g2.position.set(3,-2,2);sc.add(g2);
+const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.9?10.5:7.2;cam.updateProjectionMatrix()};
 const ro=new ResizeObserver(fit);ro.observe(cv);fit();
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let vy=still?0:.005,drag=null,t=0;dress.rotation.y=-.5;
-cv.addEventListener("pointerdown",e=>{drag={x:e.clientX};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;drag={x:e.clientX};dress.rotation.y+=dx*.01;vy=dx*.0006});
-const up=()=>{drag=null;if(!still)vy=Math.sign(vy||1)*Math.max(.005,Math.min(Math.abs(vy),.03))};
+let vy=still?0:.004,drag=null,t=0;
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};gem.rotation.y+=dx*.01;gem.rotation.x=Math.max(-.6,Math.min(1,gem.rotation.x+dy*.006));vy=dx*.0006});
+const up=()=>{drag=null;if(!still)vy=Math.sign(vy||1)*Math.max(.004,Math.min(Math.abs(vy),.03))};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-const loop=()=>{t+=.016;if(!drag){dress.rotation.y+=vy;if(Math.abs(vy)>.005)vy*=.97}
-  if(!still){dust.rotation.y+=.0006;pm.opacity=.75+Math.sin(t*2.2)*.2;warm.position.x=Math.sin(t*.5)*3.5}
+const loop=()=>{t+=.016;if(!drag){gem.rotation.y+=vy;if(Math.abs(vy)>.004)vy*=.97}
+  if(!still){gem.position.y=Math.sin(t*.8)*.08;ring.rotation.z+=.0015;dust.rotation.y+=.0006;pm.size=.045+Math.sin(t*2.3)*.012;g1.position.x=Math.sin(t*.5)*3.5}
   R.render(sc,cam);requestAnimationFrame(loop)};loop();
 }else if(cv){cv.parentElement.style.background="#1b4a3a"}
 }
