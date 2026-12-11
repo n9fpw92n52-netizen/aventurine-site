@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aventurine dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#12201b;--soft:#5b6b64;--line:#dfe6e2;--green:#1b4a3a;--deep:#14362b;--mint:#a8d8bd;--gold:#c4a265;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Jost","Tajawal",system-ui,sans-serif;padding-bottom:96px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header{background:var(--deep);color:#f3efe2;padding:14px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+header h1{font:400 22px "Gilda Display",serif;margin:0}header h1 em{font-style:normal;color:var(--mint)}
+header a{color:#f3efe2;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:20px max(4vw,16px)}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+h2{font:400 24px "Gilda Display",serif;margin:0 0 6px}
+.note{color:var(--soft);font-size:14px;margin:4px 0 12px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.del{color:var(--red);border-color:#e8c4c1}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+[dir=rtl]{font-family:"Tajawal",sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.list{display:grid;gap:10px}
+.dress{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.dress img{width:72px;height:92px;object-fit:cover;border-radius:8px;background:var(--line)}
+.dress b{display:block}.dress small{color:var(--soft)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.star[aria-pressed=true]{background:#f6ecd6;border-color:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);cursor:pointer}
+.chips input{width:auto;min-height:0}
+.chips i{width:14px;height:14px;border-radius:50%;border:1px solid #0003}
+.photos{display:flex;gap:10px;flex-wrap:wrap}
+.photos figure{margin:0;position:relative}
+.photos img{width:90px;height:116px;object-fit:cover;border-radius:8px}
+.photos button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff}
+.up{display:grid;place-items:center;width:90px;height:116px;border:2px dashed var(--line);border-radius:8px;color:var(--soft);font-size:13px;text-align:center;cursor:pointer}
+.up input{display:none}
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,96vw);max-height:92vh}
+dialog::backdrop{background:#04120cb3}
+dialog form{padding:20px;display:grid;gap:14px}
+.qa{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.bar{position:fixed;inset:auto 0 0 0;background:#fffffff2;border-top:1px solid var(--line);padding:12px max(4vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5}
+.bar span{font-size:14px;color:var(--soft)}
+.bar.dirty span{color:#8a5a00}
+.msg{padding:12px 14px;border-radius:10px;background:#e6f3ec;margin-bottom:14px}.msg.err{background:#fbe9e7;color:var(--red)}
+.hide{display:none!important}
+ol{padding-inline-start:20px;margin:6px 0}
+@media(max-width:620px){.two{grid-template-columns:1fr}.dress{grid-template-columns:60px 1fr}.dress img{width:60px;height:78px}.dress .acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header><h1>Av<em>en</em>turine · Dashboard</h1><a href="./" target="_blank" rel="noopener">Open website ↗</a></header>
+<main>
+  <div id="msg" class="msg hide" role="status"></div>
+
+  <section id="login" class="box">
+    <h2>Sign in</h2>
+    <p class="note">The dashboard saves your changes straight to the website. It needs a GitHub key that can edit only the <b>aventurine-site</b> repository. You make it once and it stays on this device.</p>
+    <ol class="note">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › New fine-grained token</a>.</li>
+      <li>Name it "Aventurine dashboard". Under <b>Repository access</b> choose <b>Only select repositories</b> › <b>aventurine-site</b>.</li>
+      <li>Under <b>Permissions › Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>.</li>
+      <li>Click <b>Generate token</b>, copy it, and paste it below.</li>
+    </ol>
+    <label>GitHub key<input id="tok" type="password" autocomplete="off" spellcheck="false"></label>
+    <p style="margin:12px 0 0"><button class="btn pri" id="signin" type="button">Sign in</button></p>
+  </section>
+
+  <div id="app" class="hide">
+    <div class="tabs" role="tablist">
+      <button type="button" data-tab="dresses" aria-pressed="true">Dresses</button>
+      <button type="button" data-tab="faq" aria-pressed="false">Questions</button>
+      <button type="button" data-tab="info" aria-pressed="false">Shop info</button>
+    </div>
+
+    <section data-pane="dresses">
+      <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div><h2>Dresses</h2><p class="note" style="margin:0">The first dress shows first on the site. ★ puts a dress in the Featured gallery (the first ★ is the big one).</p></div>
+        <button class="btn pri" type="button" id="addDress">+ Add dress</button>
+      </div>
+      <div class="list" id="dressList"></div>
+    </section>
+
+    <section data-pane="faq" class="hide">
+      <div class="box">
+        <h2>Questions &amp; answers</h2>
+        <p class="note">Write each question in Arabic and English.</p>
+        <div id="faqList"></div>
+        <p style="margin:14px 0 0"><button class="btn" type="button" id="addQ">+ Add question</button></p>
+      </div>
+    </section>
+
+    <section data-pane="info" class="hide">
+      <div class="box">
+        <h2>Shop info</h2>
+        <div class="two">
+          <label>Address (Arabic)<input id="addrAr" dir="rtl"></label>
+          <label>Address (English)<input id="addrEn"></label>
+        </div>
+        <h2 style="font-size:20px;margin-top:18px">Opening hours</h2>
+        <p class="note">One row per line, for example Saturday – Thursday | 11:00 AM – 8:00 PM</p>
+        <div id="hrsList"></div>
+        <p style="margin:12px 0 0"><button class="btn" type="button" id="addH">+ Add row</button></p>
+      </div>
+      <div class="box"><button class="btn" type="button" id="signout">Sign out on this device</button></div>
+    </section>
+  </div>
+</main>
+
+<div class="bar hide" id="bar"><span id="state">All changes saved</span><button class="btn pri" type="button" id="save">Save &amp; publish</button></div>
+
+<dialog id="dlg"><form id="df" method="dialog">
+  <h2 id="dTitle">Dress</h2>
+  <div class="two">
+    <label>Name (Arabic)<input name="ar" dir="rtl" required></label>
+    <label>Name (English)<input name="en" required></label>
+  </div>
+  <label>Category<select name="cat"></select></label>
+  <div><span class="note">Colours</span><div class="chips" id="cols"></div></div>
+  <div><span class="note">Photos (the first is the main photo)</span><div class="photos" id="photos"></div></div>
+  <div class="two">
+    <label>Description (Arabic)<textarea name="dAr" dir="rtl"></textarea></label>
+    <label>Description (English)<textarea name="dEn"></textarea></label>
+    <label>Fabric &amp; care (Arabic)<input name="fAr" dir="rtl"></label>
+    <label>Fabric &amp; care (English)<input name="fEn"></label>
+  </div>
+  <div class="chips"><label><input type="checkbox" name="n"> Show "New" tag</label><label><input type="checkbox" name="feat"> ★ Featured</label></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+    <button class="btn" type="button" id="dCancel">Cancel</button>
+    <button class="btn pri" type="submit" id="dOk">Done</button>
+  </div>
+</form></dialog>
+
+<script>
+{
+const OWNER="n9fpw92n52-netizen",REPO="aventurine-site",API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const CATS={evening:"Evening · سهرة",engage:"Engagement · خطوبة وكتب كتاب",cocktail:"Cocktail · كوكتيل",modest:"Modern modest · محتشم عصري"};
+const COL={red:["#c8102e","Red"],mint:["#a8dcc8","Mint"],aqua:["#a9d6dc","Aqua"],silver:["#c9ccd3","Silver"],sky:["#7fa3d9","Sky blue"],emerald:["#1d6b52","Emerald"],ivory:["#f1ece2","Ivory"],wine:["#9b2f45","Wine"],navy:["#2f3f6b","Navy"],gold:["#c9a24a","Gold"],black:["#1c1c1f","Black"],blush:["#e6b8b3","Blush"],sage:["#9fb8a2","Sage"]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tok="",D=null,sha=null,dirty=false,editing=null,draftImg=[];const local={};
+try{tok=localStorage.getItem("av-gh")||""}catch(e){}
+const msg=(t,err)=>{const m=$("msg");m.textContent=t;m.className="msg"+(err?" err":"");if(!err)setTimeout(()=>m.classList.add("hide"),6000)};
+const mark=()=>{dirty=true;$("bar").classList.add("dirty");$("state").textContent="You have unsaved changes"};
+const b64=str=>{const u=new TextEncoder().encode(str);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json",...(opt.headers||{})}});
+  if(!r.ok){const j=await r.json().catch(()=>({}));const e=new Error(j.message||r.statusText);e.status=r.status;throw e}
+  return r.json();
+}
+async function load(){
+  try{
+    const f=await gh("data.json?ref=main&t="+Date.now());sha=f.sha;D=JSON.parse(unb64(f.content));
+    $("login").classList.add("hide");$("app").classList.remove("hide");$("bar").classList.remove("hide");
+    draw();
+  }catch(e){
+    if(e.status===401||e.status===403||e.status===404){msg("That key didn't work. Check that it can read and write the aventurine-site repository, then try again.",true);$("login").classList.remove("hide")}
+    else msg("Couldn't load the website data: "+e.message,true);
+  }
+}
+const src=p=>local[p]||p+"?v="+(sha||"");
+function draw(){
+  const F=D.featured||[];
+  $("dressList").innerHTML=D.dresses.map((d,i)=>`<div class="dress"><img src="${esc(src(d.img[0]||""))}" alt=""><div><b>${esc(d.en)}</b><small dir="rtl">${esc(d.ar)}</small><br><small>${esc(CATS[d.cat]||d.cat)} · ${d.img.length} photo${d.img.length===1?"":"s"}</small></div>
+  <div class="acts"><button class="btn sm star" type="button" data-star="${i}" aria-pressed="${F.includes(d.id)}" aria-label="Featured">★</button><button class="btn sm" type="button" data-up="${i}" aria-label="Move up">↑</button><button class="btn sm" type="button" data-down="${i}" aria-label="Move down">↓</button><button class="btn sm" type="button" data-edit="${i}">Edit</button><button class="btn sm del" type="button" data-del="${i}">Delete</button></div></div>`).join("")||`<p class="note">No dresses yet.</p>`;
+  $("faqList").innerHTML=D.faq.ar.map((q,i)=>{const e=D.faq.en[i]||["",""];return `<div class="qa"><div class="two"><label>Question (Arabic)<input dir="rtl" data-fq="ar,${i},0" value="${esc(q[0])}"></label><label>Question (English)<input data-fq="en,${i},0" value="${esc(e[0])}"></label><label>Answer (Arabic)<textarea dir="rtl" data-fq="ar,${i},1">${esc(q[1])}</textarea></label><label>Answer (English)<textarea data-fq="en,${i},1">${esc(e[1])}</textarea></label></div><div><button class="btn sm del" type="button" data-delq="${i}">Delete question</button></div></div>`}).join("");
+  $("addrAr").value=D.info.addr[0];$("addrEn").value=D.info.addr[1];
+  $("hrsList").innerHTML=D.info.days.en.map((_,i)=>`<div class="qa"><div class="two"><label>Days (Arabic)<input dir="rtl" data-h="days,ar,${i}" value="${esc(D.info.days.ar[i])}"></label><label>Hours (Arabic)<input dir="rtl" data-h="hrs,ar,${i}" value="${esc(D.info.hrs.ar[i])}"></label><label>Days (English)<input data-h="days,en,${i}" value="${esc(D.info.days.en[i])}"></label><label>Hours (English)<input data-h="hrs,en,${i}" value="${esc(D.info.hrs.en[i])}"></label></div><div><button class="btn sm del" type="button" data-delh="${i}">Delete row</button></div></div>`).join("");
+}
+// photo resize + upload
+function shrink(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL("image/jpeg",.85))};im.onerror=()=>rej(new Error("That file isn't a photo this browser can read."));im.src=URL.createObjectURL(file)})}
+async function upload(file){
+  const data=await shrink(file);const name=`img/${Date.now()}-${Math.random().toString(36).slice(2,6)}.jpg`;
+  await gh(name,{method:"PUT",body:JSON.stringify({message:"Add dress photo from dashboard",content:data.split(",")[1],branch:"main"})});
+  local[name]=data;return name;
+}
+function photos(){
+  $("photos").innerHTML=draftImg.map((p,i)=>`<figure><img src="${esc(src(p))}" alt=""><button type="button" data-rmimg="${i}" aria-label="Remove photo">×</button></figure>`).join("")+`<label class="up">+ Add photos<input type="file" accept="image/*" multiple id="file"></label>`;
+  $("file").addEventListener("change",async e=>{const fs=[...e.target.files];if(!fs.length)return;$("dOk").disabled=true;msg(`Uploading ${fs.length} photo${fs.length>1?"s":""}…`);
+    try{for(const f of fs)draftImg.push(await upload(f));msg("Photos uploaded.")}catch(err){msg("Upload failed: "+err.message,true)}$("dOk").disabled=false;photos()});
+}
+function openDress(i){
+  editing=i;const d=i==null?{cat:"evening",cols:[],img:[],ar:"",en:"",d:["",""],fab:["",""],n:1}:D.dresses[i];
+  const f=$("df");$("dTitle").textContent=i==null?"Add a dress":"Edit dress";
+  f.cat.innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+  f.ar.value=d.ar;f.en.value=d.en;f.cat.value=d.cat;f.dAr.value=d.d[0];f.dEn.value=d.d[1];f.fAr.value=d.fab[0];f.fEn.value=d.fab[1];f.n.checked=!!d.n;f.feat.checked=i!=null&&(D.featured||[]).includes(d.id);
+  $("cols").innerHTML=Object.entries(COL).map(([k,[h,n]])=>`<label><input type="checkbox" value="${k}" ${d.cols.includes(k)?"checked":""}><i style="background:${h}"></i>${n}</label>`).join("");
+  draftImg=[...d.img];photos();$("dlg").showModal();
+}
+$("df").addEventListener("submit",e=>{
+  const f=$("df");if(!draftImg.length){e.preventDefault();msg("Add at least one photo of the dress.",true);return}
+  const cols=[...$("cols").querySelectorAll("input:checked")].map(x=>x.value);
+  const base=editing==null?{id:Math.max(0,...D.dresses.map(d=>d.id))+1}:D.dresses[editing];
+  const d={...base,cat:f.cat.value,img:draftImg,ar:f.ar.value.trim(),en:f.en.value.trim(),cols:cols.length?cols:["ivory"],n:f.n.checked?1:0,d:[f.dAr.value.trim(),f.dEn.value.trim()],fab:[f.fAr.value.trim(),f.fEn.value.trim()]};
+  if(editing==null)D.dresses.unshift(d);else D.dresses[editing]=d;
+  D.featured=(D.featured||[]).filter(id=>id!==d.id);if(f.feat.checked)D.featured.push(d.id);
+  mark();draw();
+});
+$("dCancel").onclick=()=>$("dlg").close();
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;const ds=t.dataset;
+  if(ds.tab){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b===t));document.querySelectorAll("[data-pane]").forEach(p=>p.classList.toggle("hide",p.dataset.pane!==ds.tab));return}
+  if(ds.edit){openDress(+ds.edit);return}
+  if(ds.del){const d=D.dresses[+ds.del];if(confirm(`Remove "${d.en}" from the website?`)){D.dresses.splice(+ds.del,1);D.featured=(D.featured||[]).filter(id=>id!==d.id);mark();draw()}return}
+  if(ds.up||ds.down){const i=+(ds.up??ds.down),j=ds.up?i-1:i+1;if(j<0||j>=D.dresses.length)return;[D.dresses[i],D.dresses[j]]=[D.dresses[j],D.dresses[i]];mark();draw();return}
+  if(ds.star){const id=D.dresses[+ds.star].id;D.featured=D.featured||[];D.featured=D.featured.includes(id)?D.featured.filter(x=>x!==id):[...D.featured,id];mark();draw();return}
+  if(ds.rmimg){draftImg.splice(+ds.rmimg,1);photos();return}
+  if(ds.delq){D.faq.ar.splice(+ds.delq,1);D.faq.en.splice(+ds.delq,1);mark();draw();return}
+  if(ds.delh){["days","hrs"].forEach(k=>{D.info[k].ar.splice(+ds.delh,1);D.info[k].en.splice(+ds.delh,1)});mark();draw();return}
+});
+$("addDress").onclick=()=>openDress(null);
+$("addQ").onclick=()=>{D.faq.ar.push(["",""]);D.faq.en.push(["",""]);mark();draw()};
+$("addH").onclick=()=>{["days","hrs"].forEach(k=>{D.info[k].ar.push("");D.info[k].en.push("")});mark();draw()};
+document.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.fq){const[l,i,k]=t.dataset.fq.split(",");D.faq[l][+i][+k]=t.value;mark()}
+  if(t.dataset.h){const[k,l,i]=t.dataset.h.split(",");D.info[k][l][+i]=t.value;mark()}
+  if(t.id==="addrAr"){D.info.addr[0]=t.value;mark()}if(t.id==="addrEn"){D.info.addr[1]=t.value;mark()}
+});
+$("save").onclick=async()=>{
+  const b=$("save");b.disabled=true;$("state").textContent="Saving…";
+  try{
+    D.faq.ar=D.faq.ar.filter((q,i)=>q[0]||(D.faq.en[i]||[])[0]);D.faq.en=D.faq.en.slice(0,D.faq.ar.length);
+    const r=await gh("data.json",{method:"PUT",body:JSON.stringify({message:"Update website from dashboard",content:b64(JSON.stringify(D,null,1)),sha,branch:"main"})});
+    sha=r.content.sha;dirty=false;$("bar").classList.remove("dirty");$("state").textContent="Saved. The website updates in about a minute.";draw();
+  }catch(e){
+    $("state").textContent="Not saved";msg(e.status===409?"The website changed somewhere else. Reload this page, then make your change again.":"Saving failed: "+e.message,true);
+  }
+  b.disabled=false;
+};
+$("signin").onclick=()=>{tok=$("tok").value.trim();if(!tok)return;try{localStorage.setItem("av-gh",tok)}catch(e){}$("tok").value="";load()};
+$("signout").onclick=()=>{try{localStorage.removeItem("av-gh")}catch(e){}location.reload()};
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+if(tok)load();
+}
+</script>
+</body>
+</html>

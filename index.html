@@ -409,6 +409,7 @@ const P=[
 {id:8,cat:"evening",img:["d8.jpg", "d11.jpg", "d12.jpg"],ar:"فستان «سماء» بالكاب",en:"Samaa Cape Gown",cols:["sky"],n:1,fab:["تول مطرّز بالكريستال واللؤلؤ، كاب شيفون. تنظيف جاف فقط.", "Crystal and pearl embroidered tulle, chiffon cape. Dry clean only."],d:["فستان أزرق فاتح مطرّز بالكامل بالكريستال واللؤلؤ، بصدر كورسيه شفاف وفتحة أنيقة عند الصدر، مع كاب من الشيفون ينسدل من الكتف حتى الأرض. قطعة سهرة لا تُنسى.", "A light blue gown embroidered all over with crystals and pearls, with a sheer corset bodice, an elegant keyhole at the neckline and a chiffon cape falling from the shoulder to the floor. An unforgettable evening piece."]},
 {id:9,cat:"engage",img:["d9.jpg"],ar:"فستان «ذهب»",en:"Dhahab Gown",cols:["gold"],n:1,fab:["تطريز ذهبي على تول، ذيل ساتان. تنظيف جاف فقط.", "Gold embroidery on tulle with a satin overskirt. Dry clean only."],d:["فستان عاجي مطرّز بأوراق ذهبية لامعة، بأكمام منسدلة عن الكتفين وقصة ضيقة، مع ذيل من الساتان العاجي ينفتح من الجانب. فخم ودافئ لكتب الكتاب والخطوبة.", "An ivory gown embroidered with shimmering gold leaves, with off-shoulder sleeves, a fitted cut and an ivory satin overskirt opening at the side. Luxurious and warm for katb kitab and engagements."]},
 {id:10,cat:"engage",img:["d10.jpg"],ar:"فستان «ثلج»",en:"Thalj Tulle Gown",cols:["silver"],n:1,fab:["طبقات تول، تطريز كريستال. تنظيف جاف فقط.", "Layered tulle with crystal embroidery. Dry clean only."],d:["فستان من التول الفضي بطبقات منفوشة ناعمة، بصدر على شكل قلب مطرّز بالكريستال والخرز يتلألأ نزولاً على التنورة. إطلالة حالمة للخطوبة وكتب الكتاب.", "A silver tulle gown with soft layered volume and a sweetheart bodice embroidered with crystals and beads that sparkle down into the skirt. A dreamy look for engagements and katb kitab."]}];
+let FEAT=[8,2,1,9,5];
 const L={l:"ar"};try{L.l=localStorage.getItem("av-lang")||"ar"}catch(e){}
 const tr=k=>T[L.l][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -464,7 +465,7 @@ function render(){
   grid();reel();feat();faq();rot(true);words();if(cur)openP(cur,true);
 }
 function feat(){
-  const ids=[8,2,1,9,5];
+  const ids=FEAT.filter(id=>P.some(x=>x.id===id&&x.img&&x.img.length));
   document.getElementById("feat").innerHTML=ids.map((id,i)=>{const p=P.find(x=>x.id===id);return `<button class="fc${i===0?" big":""}" type="button" data-p="${p.id}"><img src="${p.img[0]}" alt="${esc(p[L.l])}" loading="lazy"><span class="cap"><span><small>${CATS.find(c=>c.id===p.cat)[L.l]}</small><h3>${esc(p[L.l])}</h3></span><span class="go" aria-hidden="true">→</span></span></button>`}).join("");
 }
 function faq(){
@@ -557,6 +558,15 @@ document.getElementById("book").addEventListener("submit",e=>{e.preventDefault()
   const m=tr("bookMsg").replace("{n}",n).replace("{ph}",ph).replace("{d}",d).replace("{o}",document.getElementById("bFor").value).replace("{x}",document.getElementById("bNote").value.trim());
   ok.innerHTML=`${esc(tr("okMsg"))} <a class="btn wa" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}">${esc(tr("wa2"))}</a>`;});
 render();
+// content edited from the dashboard lives in data.json
+fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(D=>{
+  if(!D||!Array.isArray(D.dresses))return;
+  P.splice(0,P.length,...D.dresses.filter(d=>d.img&&d.img.length).map((d,i)=>({...d,cols:d.cols&&d.cols.length?d.cols:["ivory"],d:d.d||["",""],fab:d.fab||["",""],shape:"gown"})));
+  if(Array.isArray(D.featured))FEAT=D.featured;
+  if(D.faq){T.ar.faq=D.faq.ar||T.ar.faq;T.en.faq=D.faq.en||T.en.faq}
+  if(D.info){const I=D.info;if(I.addr){T.ar.addrV=I.addr[0];T.en.addrV=I.addr[1]}if(I.days){T.ar.days=I.days.ar;T.en.days=I.days.en}if(I.hrs){T.ar.hrs=I.hrs.ar;T.en.hrs=I.hrs.en}}
+  render();
+}).catch(()=>{});
 // header shrinks on scroll
 const hd=document.querySelector("header");const onS=()=>hd.classList.toggle("sm",scrollY>60);addEventListener("scroll",onS,{passive:true});onS();
 // golden light where the visitor clicks

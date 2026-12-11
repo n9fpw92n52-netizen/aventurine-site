@@ -1,0 +1,303 @@
+{
+ "featured": [
+  8,
+  2,
+  1,
+  9,
+  5
+ ],
+ "dresses": [
+  {
+   "id": 1,
+   "cat": "evening",
+   "img": [
+    "d1.jpg"
+   ],
+   "ar": "فستان «ياقوت»",
+   "en": "Yaqout Gown",
+   "cols": [
+    "red"
+   ],
+   "n": 1,
+   "d": [
+    "فستان سهرة من الساتان الأحمر الفاخر، بصدر كورسيه من الدانتيل المطرّز بالترتر وقصة ضيقة تنساب حتى الأرض، مع ذيل جانبي طويل يضيف حضوراً ملكياً في كل خطوة.",
+    "An evening gown in rich red satin, with a sequin-embroidered lace corset bodice and a fitted line to the floor, finished with a long side overskirt that moves with every step."
+   ],
+   "fab": [
+    "ساتان، دانتيل مطرّز بالترتر. تنظيف جاف فقط.",
+    "Satin and sequin-embroidered lace. Dry clean only."
+   ]
+  },
+  {
+   "id": 2,
+   "cat": "evening",
+   "img": [
+    "d2.jpg"
+   ],
+   "ar": "فستان «زمرّد»",
+   "en": "Zumurrud Ball Gown",
+   "cols": [
+    "emerald"
+   ],
+   "n": 1,
+   "d": [
+    "فستان منفوش من الساتان الزمردي اللامع، بصدر كورسيه مطرّز بالخرز وكسرات ناعمة عند الخصر، وتنورة واسعة بذيل طويل لإطلالة أميرية في الأعراس والحفلات.",
+    "A full ball gown in glossy emerald satin, with a beaded corset bodice, soft pleats at the waist and a wide skirt with a long train, made for weddings and galas."
+   ],
+   "fab": [
+    "ساتان ثقيل، صدر مطرّز بالخرز. تنظيف جاف فقط.",
+    "Heavy satin with a beaded bodice. Dry clean only."
+   ]
+  },
+  {
+   "id": 3,
+   "cat": "engage",
+   "img": [
+    "d3.jpg"
+   ],
+   "ar": "فستان «نسمة»",
+   "en": "Nasma Halter Dress",
+   "cols": [
+    "mint"
+   ],
+   "n": 1,
+   "d": [
+    "فستان ناعم بلون النعناع، صدره من الدانتيل المطرّز بقصة هالتر عند الرقبة، وتنورة شيفون خفيفة تتدفق بثنيات جانبية. مثالي للخطوبة وكتب الكتاب والسهرات الصيفية.",
+    "A soft mint dress with an embroidered lace halter bodice and a light chiffon skirt gathered at the side. Lovely for engagements, katb kitab and summer evenings."
+   ],
+   "fab": [
+    "دانتيل وشيفون. تنظيف جاف.",
+    "Lace and chiffon. Dry clean."
+   ]
+  },
+  {
+   "id": 4,
+   "cat": "engage",
+   "img": [
+    "d4.jpg"
+   ],
+   "ar": "فستان «وردة»",
+   "en": "Warda Satin Gown",
+   "cols": [
+    "blush"
+   ],
+   "n": 1,
+   "d": [
+    "فستان من الساتان الوردي اللامع بقصة حورية، بصدر على شكل قلب وثنيات ملفوفة تحدد الخصر وتنساب بنعومة حتى الذيل. أنثوي وراقٍ لحفلات الخطوبة والمناسبات.",
+    "A glossy blush satin mermaid gown with a sweetheart neckline and wrapped draping that shapes the waist and falls softly into the train. Feminine and refined for engagements and occasions."
+   ],
+   "fab": [
+    "ساتان لامع. تنظيف جاف فقط.",
+    "Glossy satin. Dry clean only."
+   ]
+  },
+  {
+   "id": 5,
+   "cat": "evening",
+   "img": [
+    "d5.jpg"
+   ],
+   "ar": "فستان «زيتونة»",
+   "en": "Zaytouna Beaded Gown",
+   "cols": [
+    "sage"
+   ],
+   "n": 1,
+   "d": [
+    "فستان سهرة بلون أخضر زيتي، مطرّز بالكامل بالكريستال والخرز اللامع، بقصة ضيقة وصدر بتفصيل متموج، ولوحة شبك متلألئة في المنتصف تمنحه بريقاً مع كل حركة.",
+    "A sage evening gown embroidered all over with crystals and beads, with a fitted cut, a scalloped bodice and a shimmering mesh panel down the front that catches the light as you move."
+   ],
+   "fab": [
+    "تول مطرّز بالكريستال والخرز. تنظيف جاف فقط.",
+    "Tulle with crystal and bead embroidery. Dry clean only."
+   ]
+  },
+  {
+   "id": 6,
+   "cat": "engage",
+   "img": [
+    "d6.jpg"
+   ],
+   "ar": "فستان «لؤلؤة»",
+   "en": "Loulwa Lace Gown",
+   "cols": [
+    "aqua"
+   ],
+   "n": 1,
+   "d": [
+    "فستان من الدانتيل بلون أزرق مائي هادئ، بصدر كورسيه شفاف بأضلاع ظاهرة وثنية ناعمة عند الخصر، وقصة حورية تنتهي بذيل خفيف. رقيق ومميز للخطوبة.",
+    "A calm aqua lace gown with a sheer boned corset bodice, a soft drape at the hip and a mermaid cut ending in a light train. Delicate and special for an engagement."
+   ],
+   "fab": [
+    "دانتيل وتول مع بطانة. تنظيف جاف.",
+    "Lace and tulle, lined. Dry clean."
+   ]
+  },
+  {
+   "id": 7,
+   "cat": "evening",
+   "img": [
+    "d7.jpg"
+   ],
+   "ar": "فستان «جوري»",
+   "en": "Jouri Puff-Sleeve Gown",
+   "cols": [
+    "red"
+   ],
+   "n": 1,
+   "d": [
+    "فستان أحمر جريء مطرّز بالترتر بخطوط طولية لامعة، بأكمام منفوخة من الساتان تسقط عن الكتفين وصدر على شكل قلب، وقصة ضيقة تنتهي بذيل خفيف.",
+    "A bold red gown beaded in shimmering vertical lines, with satin puff sleeves worn off the shoulder, a sweetheart neckline and a fitted cut with a light train."
+   ],
+   "fab": [
+    "تول مطرّز بالترتر، أكمام ساتان. تنظيف جاف فقط.",
+    "Sequin-beaded tulle with satin sleeves. Dry clean only."
+   ]
+  },
+  {
+   "id": 8,
+   "cat": "evening",
+   "img": [
+    "d8.jpg",
+    "d11.jpg",
+    "d12.jpg"
+   ],
+   "ar": "فستان «سماء» بالكاب",
+   "en": "Samaa Cape Gown",
+   "cols": [
+    "sky"
+   ],
+   "n": 1,
+   "d": [
+    "فستان أزرق فاتح مطرّز بالكامل بالكريستال واللؤلؤ، بصدر كورسيه شفاف وفتحة أنيقة عند الصدر، مع كاب من الشيفون ينسدل من الكتف حتى الأرض. قطعة سهرة لا تُنسى.",
+    "A light blue gown embroidered all over with crystals and pearls, with a sheer corset bodice, an elegant keyhole at the neckline and a chiffon cape falling from the shoulder to the floor. An unforgettable evening piece."
+   ],
+   "fab": [
+    "تول مطرّز بالكريستال واللؤلؤ، كاب شيفون. تنظيف جاف فقط.",
+    "Crystal and pearl embroidered tulle, chiffon cape. Dry clean only."
+   ]
+  },
+  {
+   "id": 9,
+   "cat": "engage",
+   "img": [
+    "d9.jpg"
+   ],
+   "ar": "فستان «ذهب»",
+   "en": "Dhahab Gown",
+   "cols": [
+    "gold"
+   ],
+   "n": 1,
+   "d": [
+    "فستان عاجي مطرّز بأوراق ذهبية لامعة، بأكمام منسدلة عن الكتفين وقصة ضيقة، مع ذيل من الساتان العاجي ينفتح من الجانب. فخم ودافئ لكتب الكتاب والخطوبة.",
+    "An ivory gown embroidered with shimmering gold leaves, with off-shoulder sleeves, a fitted cut and an ivory satin overskirt opening at the side. Luxurious and warm for katb kitab and engagements."
+   ],
+   "fab": [
+    "تطريز ذهبي على تول، ذيل ساتان. تنظيف جاف فقط.",
+    "Gold embroidery on tulle with a satin overskirt. Dry clean only."
+   ]
+  },
+  {
+   "id": 10,
+   "cat": "engage",
+   "img": [
+    "d10.jpg"
+   ],
+   "ar": "فستان «ثلج»",
+   "en": "Thalj Tulle Gown",
+   "cols": [
+    "silver"
+   ],
+   "n": 1,
+   "d": [
+    "فستان من التول الفضي بطبقات منفوشة ناعمة، بصدر على شكل قلب مطرّز بالكريستال والخرز يتلألأ نزولاً على التنورة. إطلالة حالمة للخطوبة وكتب الكتاب.",
+    "A silver tulle gown with soft layered volume and a sweetheart bodice embroidered with crystals and beads that sparkle down into the skirt. A dreamy look for engagements and katb kitab."
+   ],
+   "fab": [
+    "طبقات تول، تطريز كريستال. تنظيف جاف فقط.",
+    "Layered tulle with crystal embroidery. Dry clean only."
+   ]
+  }
+ ],
+ "faq": {
+  "ar": [
+   [
+    "ما المقاسات المتوفرة؟",
+    "المقاسات من XS إلى XL، ونفصّل حسب الطلب إذا احتجتِ مقاساً آخر. راسلينا على واتساب بمقاساتك."
+   ],
+   [
+    "هل تعدّلون الفستان على مقاسي؟",
+    "نعم، التعديلات البسيطة مجانية في المحل. تعالي جرّبي القطعة ونعدّلها لتناسبك تماماً."
+   ],
+   [
+    "كيف أعرف السعر؟",
+    "الأسعار عند الطلب. اضغطي «اطلبي عبر واتساب» على أي فستان فتصلنا رسالة بتفاصيله ونرد عليكِ بالسعر والتوفر."
+   ],
+   [
+    "هل يوجد توصيل؟",
+    "نعم، نوصل داخل دمشق، ويمكنك الاستلام من المحل. للمحافظات الأخرى اسألينا على واتساب."
+   ],
+   [
+    "هل أحتاج موعداً للقياس؟",
+    "لا، تستطيعين الحضور مباشرة من السبت إلى الخميس بين 11 صباحاً و8 مساءً، أو احجزي موعداً من النموذج أسفل الصفحة."
+   ],
+   [
+    "هل يوجد عرض 360° للفساتين؟",
+    "قريباً نضيف فيديو 360° لكل فستان تديرينه بإصبعك. تابعينا على إنستغرام لتري الجديد."
+   ]
+  ],
+  "en": [
+   [
+    "What sizes do you have?",
+    "Sizes XS to XL, and we make to measure if you need another size. Send us your measurements on WhatsApp."
+   ],
+   [
+    "Can you alter a dress to fit me?",
+    "Yes. Small alterations are free in store. Come and try the piece on and we'll fit it to you."
+   ],
+   [
+    "How do I find out the price?",
+    "Prices are on request. Tap \"Order on WhatsApp\" on any dress and a message with its details reaches us; we reply with the price and availability."
+   ],
+   [
+    "Do you deliver?",
+    "Yes, within Damascus, or you can collect from the boutique. For other cities, ask us on WhatsApp."
+   ],
+   [
+    "Do I need an appointment for a fitting?",
+    "No. Walk in Saturday to Thursday, 11 AM to 8 PM, or book a time with the form at the bottom of the page."
+   ],
+   [
+    "Can I see the dresses in 360°?",
+    "Soon: a 360° video you can turn with your finger is coming for each dress. Follow us on Instagram for new pieces."
+   ]
+  ]
+ },
+ "info": {
+  "addr": [
+   "دمشق، سوريا",
+   "Damascus, Syria"
+  ],
+  "days": {
+   "ar": [
+    "السبت – الخميس",
+    "الجمعة"
+   ],
+   "en": [
+    "Saturday – Thursday",
+    "Friday"
+   ]
+  },
+  "hrs": {
+   "ar": [
+    "11 صباحاً – 8 مساءً",
+    "مغلق"
+   ],
+   "en": [
+    "11:00 AM – 8:00 PM",
+    "Closed"
+   ]
+  }
+ }
+}
