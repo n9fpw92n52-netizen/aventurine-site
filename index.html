@@ -148,6 +148,73 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 @media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.pd{grid-template-columns:1fr}.view{min-height:380px}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero .fig{min-height:340px;order:-1}.steps,.visit,footer .wrap{grid-template-columns:1fr}nav.main{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}nav.main a{flex:none}.reel{grid-auto-columns:78%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+/* header, lighter */
+header{background:color-mix(in srgb,var(--deep) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .3s}
+header.sm{box-shadow:0 8px 30px #0003}
+header .mono{transition:width .3s,height .3s}header.sm .mono{width:26px;height:33px}
+header .wm{transition:font-size .3s}header.sm .wm{font-size:20px}header.sm .wm i{display:none}
+.bar{transition:padding .3s}header.sm .bar{padding-top:8px!important}
+nav.main{border-top-color:#ffffff12}
+nav.main a{position:relative;padding:10px 14px;letter-spacing:.02em;opacity:.88}
+nav.main a:hover{background:none;opacity:1}
+nav.main a::after{content:"";position:absolute;inset-inline:14px;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s}
+nav.main a:hover::after{transform:scaleX(1)}
+.lang{border-color:#ffffff33;font-size:14px;transition:background .3s}.lang:hover{background:#ffffff14}
+/* hero rotating word */
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--glint);opacity:.9}
+html[lang=ar] .eyebrow{letter-spacing:.04em;font-size:14px}
+.hero h1 .rotw{display:inline-grid;vertical-align:bottom;overflow:hidden;padding-block:.08em .16em}
+.rotw b{grid-area:1/1;font-weight:inherit;white-space:nowrap;background:linear-gradient(100deg,var(--glint),#fff6dc 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(135%);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.rotw b.on{transform:none;opacity:1}.rotw b.out{transform:translateY(-135%);opacity:0}
+/* word-by-word reveal */
+.rv .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--i)*90ms)}
+.rv.in .w{opacity:1;transform:none;filter:none}
+/* featured gallery */
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(240px,auto);gap:16px;margin-top:28px}
+.fc{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--panel);text-align:start;color:#fff;isolation:isolate;min-height:260px}
+.fc.big{grid-column:span 2;grid-row:span 2}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#06150fd9);z-index:1}
+.fc::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #e3cd9600;z-index:2;transition:border-color .4s}
+.fc:hover img{transform:scale(1.06)}.fc:hover::before{border-color:#e3cd96aa}
+.fc .cap{position:absolute;inset-inline:18px;bottom:16px;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.fc .cap small{display:block;font-size:13px;color:var(--mint);letter-spacing:.04em}
+.fc .cap h3{font-size:clamp(18px,2vw,26px)}
+.fc .go{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s,transform .3s}
+.fc:hover .go{background:var(--mint);color:#14362b;transform:rotate(-45deg)}
+html[dir=rtl] .fc .go{transform:scaleX(-1)}html[dir=rtl] .fc:hover .go{transform:scaleX(-1) rotate(-45deg)}
+/* how to order, with pictures */
+.step{padding:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .4s,box-shadow .4s}
+.step:hover{transform:translateY(-4px);box-shadow:0 14px 34px #14362b1f}
+.step .pic{aspect-ratio:16/10;background:linear-gradient(160deg,#1b4a3a,#14362b);display:grid;place-items:center;overflow:hidden;position:relative}
+.step .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.step .pic svg{height:78%}
+.step .num{position:absolute;top:10px;inset-inline-start:14px;font-family:"Gilda Display",serif;font-size:34px;color:var(--glint);text-shadow:0 2px 12px #0008}
+.step .tx{padding:18px 20px 22px}
+/* faq */
+.faq{max-width:860px;margin:26px auto 0;display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:0 20px;background:var(--bg);transition:background .3s,border-color .3s}
+.faq details[open]{background:var(--panel);border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;font-size:17px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:20px;line-height:1;transition:transform .35s,background .3s,color .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--green);color:#fff;border-color:var(--green)}
+.faq details p{margin:0;padding:0 0 18px;color:var(--soft)}
+.center{text-align:center}
+/* golden light on click */
+.burst{position:fixed;z-index:9999;pointer-events:none;width:0;height:0}
+.burst i{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%)}
+.burst .glow{width:200px;height:200px;background:radial-gradient(circle,#fffbe9 0%,#f0cf7a 14%,#d9b66a99 34%,#c4a26533 55%,transparent 72%);animation:bglow .8s ease-out forwards}
+.burst .ring{width:16px;height:16px;border:2px solid #c99a3a;animation:bring .7s ease-out forwards}
+.burst .sp{width:7px;height:7px;background:#ffe9a8;box-shadow:0 0 12px 4px #d9a93f;animation:bsp .85s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes bglow{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+@keyframes bring{0%{opacity:1}100%{opacity:0;width:120px;height:120px;border-width:1px}}
+@keyframes bsp{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.3)}}
+.cursorglow{position:fixed;z-index:9998;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#f3d98f30,transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+@media(hover:none){.cursorglow{display:none}}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feat{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;grid-auto-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.fc,.fc.big{grid-column:auto;grid-row:auto;aspect-ratio:3/4;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.rv .w{opacity:1;transform:none;filter:none}.burst,.cursorglow{display:none}}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
 .tw{animation:tw 3.2s ease-in-out infinite}
 </style>
@@ -161,6 +228,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
       <a href="#shop" data-t="navShop"></a>
       <a href="#lookbook" data-t="navLook"></a>
       <a href="#order" data-t="navOrder"></a>
+      <a href="#faq" data-t="navFaq"></a>
       <a href="#visit" data-t="navVisit"></a>
     </nav>
     <button class="lang" id="lang" type="button">English</button>
@@ -170,7 +238,8 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 <main id="top">
 <section class="hero">
   <div class="copy">
-    <h1 data-t="heroT"></h1>
+    <span class="eyebrow">Aventurine Couture · <span data-t="city"></span></span>
+    <h1><span data-t="heroA"></span> <span class="rotw" id="rotw"></span></h1>
     <p data-t="heroP"></p>
     <div class="acts">
       <a class="btn gold" href="#shop" data-t="heroB1"></a>
@@ -180,9 +249,16 @@ footer a{display:block;padding:4px 0;text-decoration:none}
   <div class="fig gemfig"><canvas id="gem" aria-label="A turning 3D aventurine gem with gold glints"></canvas><span class="gemhint" data-t="gemHint"></span></div>
 </section>
 
-<section class="band" id="collections">
+<section class="band" id="featured">
   <div class="wrap">
-    <h2 data-t="colT"></h2>
+    <div class="shophead"><h2 class="rv" data-t="featT"></h2><a class="btn" href="#shop" data-t="featB"></a></div>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="band" id="collections" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv" data-t="colT"></h2>
     <div class="cols" id="cols"></div>
   </div>
 </section>
@@ -190,7 +266,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 <section class="band" id="shop" style="padding-top:0">
   <div class="wrap">
     <div class="shophead">
-      <h2 data-t="shopT"></h2>
+      <h2 class="rv" data-t="shopT"></h2>
       <div class="filters">
         <label class="note" for="fColor" data-t="color"></label>
         <select id="fColor"></select>
@@ -205,7 +281,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 <section class="band look" id="lookbook">
   <div class="wrap">
     <div class="shophead">
-      <div><h2 data-t="lookT"></h2><p style="margin:8px 0 0;color:#cfdcd4" data-t="lookP"></p></div>
+      <div><h2 class="rv" data-t="lookT"></h2><p style="margin:8px 0 0;color:#cfdcd4" data-t="lookP"></p></div>
       <div class="reelnav"><button type="button" id="rPrev" aria-label="Previous">‹</button><button type="button" id="rNext" aria-label="Next">›</button></div>
     </div>
     <div class="reel" id="reel" tabindex="0"></div>
@@ -214,19 +290,26 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 
 <section class="band" id="order">
   <div class="wrap">
-    <h2 data-t="ordT"></h2>
+    <h2 class="rv" data-t="ordT"></h2>
     <div class="steps">
-      <div class="step"><b data-t="s1h"></b><span data-t="s1"></span></div>
-      <div class="step"><b data-t="s2h"></b><span data-t="s2"></span></div>
-      <div class="step"><b data-t="s3h"></b><span data-t="s3"></span></div>
+      <div class="step"><div class="pic"><img src="d6.jpg" alt="" loading="lazy"><span class="num">01</span></div><div class="tx"><b data-t="s1h"></b><span data-t="s1"></span></div></div>
+      <div class="step"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="9" fill="#0d261e" stroke="#e3cd96" stroke-width="1.5"/><rect x="40" y="20" width="40" height="80" rx="3" fill="#f3f7f4"/><rect x="44" y="28" width="26" height="10" rx="5" fill="#d7eadf"/><rect x="50" y="44" width="26" height="14" rx="5" fill="#a8d8bd"/><rect x="44" y="64" width="22" height="10" rx="5" fill="#d7eadf"/><rect x="54" y="80" width="22" height="10" rx="5" fill="#a8d8bd"/><circle cx="92" cy="26" r="12" fill="#1f7a4d"/><path d="M87 26l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num">02</span></div><div class="tx"><b data-t="s2h"></b><span data-t="s2"></span></div></div>
+      <div class="step"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M46 38a14 14 0 0 1 28 0" fill="none" stroke="#e3cd96" stroke-width="2.5"/><path d="M28 38h64l-6 72H34Z" fill="#a8d8bd" stroke="#e3cd96" stroke-width="1.5"/><path d="M48 98V72a12 12 0 0 1 24 0v26Z" fill="#1b4a3a"/><text x="60" y="92" text-anchor="middle" font-family="Gilda Display,serif" font-size="11" fill="#e3cd96">AV</text></svg><span class="num">03</span></div><div class="tx"><b data-t="s3h"></b><span data-t="s3"></span></div></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv center" data-t="faqT"></h2>
+    <div class="faq" id="faqList"></div>
   </div>
 </section>
 
 <section class="band" id="visit" style="padding-top:0">
   <div class="wrap visit">
     <div>
-      <h2 data-t="visT"></h2>
+      <h2 class="rv" data-t="visT"></h2>
       <p data-t="visP"></p>
       <table class="hours" id="hours"></table>
       <a class="btn green" style="margin-top:16px" href="https://maps.app.goo.gl/bd54qsJSkGu4vmxg8" target="_blank" rel="noopener" data-t="map"></a>
@@ -282,7 +365,7 @@ footer a{display:block;padding:4px 0;text-decoration:none}
 {
 const WA="963996551134";
 const T={
-ar:{navCol:"المجموعات",navShop:"تسوّقي",navLook:"لوك بوك",navOrder:"طريقة الطلب",navVisit:"زورينا",
+ar:{heroA:"فساتين",rot:["للسهرة","للخطوبة","للأعراس","للكوكتيل","تليق بكِ"],city:"دمشق",featT:"المجموعة المميزة",featB:"كل الفساتين",navFaq:"أسئلة",faqT:"أسئلة تتكرر",faq:[["ما المقاسات المتوفرة؟","المقاسات من XS إلى XL، ونفصّل حسب الطلب إذا احتجتِ مقاساً آخر. راسلينا على واتساب بمقاساتك."],["هل تعدّلون الفستان على مقاسي؟","نعم، التعديلات البسيطة مجانية في المحل. تعالي جرّبي القطعة ونعدّلها لتناسبك تماماً."],["كيف أعرف السعر؟","الأسعار عند الطلب. اضغطي «اطلبي عبر واتساب» على أي فستان فتصلنا رسالة بتفاصيله ونرد عليكِ بالسعر والتوفر."],["هل يوجد توصيل؟","نعم، نوصل داخل دمشق، ويمكنك الاستلام من المحل. للمحافظات الأخرى اسألينا على واتساب."],["هل أحتاج موعداً للقياس؟","لا، تستطيعين الحضور مباشرة من السبت إلى الخميس بين 11 صباحاً و8 مساءً، أو احجزي موعداً من النموذج أسفل الصفحة."],["هل يوجد عرض 360° للفساتين؟","قريباً نضيف فيديو 360° لكل فستان تديرينه بإصبعك. تابعينا على إنستغرام لتري الجديد."]],navCol:"المجموعات",navShop:"تسوّقي",navLook:"لوك بوك",navOrder:"طريقة الطلب",navVisit:"زورينا",
 heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",vPhoto:"صورة",soon:"قطع جديدة قريباً في هذه المجموعة. راسلينا على واتساب لتعرفي المتوفر في المحل.",soon360:"عرض 360° لهذا الفستان قريباً.",gemHint:"اسحبي لتدوير الحجر",
 colT:"تسوّقي حسب المناسبة",shopT:"وصل حديثاً",color:"اللون",sort:"الترتيب",size:"المقاس",all:"الكل",allC:"كل الألوان",sNew:"الأحدث",sLow:"السعر: من الأقل",sHigh:"السعر: من الأعلى",
 sample:"صور الفساتين من بوتيك أفنتورين. اسألينا عن المقاسات والألوان المتوفرة.",ask:"السعر عند الطلب",spin:"360°",new:"جديد",
@@ -295,7 +378,7 @@ wa:"اطلبي عبر واتساب",waMsg:"مرحباً أفنتورين، أر�
 fabricH:"القماش والعناية",fitH:"المقاس والتعديل",fit:"المقاسات من XS إلى XL، والتعديلات البسيطة مجانية في المحل. اسألينا عن التفصيل حسب الطلب.",
 spinH:"عرض 360° من فيديو",spinP:"صوّري الفستان على مانيكان يدور دورة كاملة ببطء، ثم يصبح الفيديو عرضاً تديره الزبونة بإصبعها. جرّبيه الآن بأحد فيديوهاتك:",spinUp:"اختاري فيديو من جهازك",
 vFront:"أمام",vBack:"خلف",vDetail:"تفاصيل",v360:"360°",hintZoom:"اضغطي للتكبير",hintSpin:"اسحبي لتدوير الفستان",days:["السبت – الخميس","الجمعة"],hrs:["11 صباحاً – 8 مساءً","مغلق"],addr:"العنوان",addrV:"دمشق، سوريا"},
-en:{navCol:"Collections",navShop:"Shop",navLook:"Lookbook",navOrder:"How to order",navVisit:"Visit us",
+en:{heroA:"Dresses",rot:["for evenings","for engagements","for weddings","for cocktails","made for you"],city:"Damascus",featT:"Featured collection",featB:"All dresses",navFaq:"FAQ",faqT:"Questions we hear often",faq:[["What sizes do you have?","Sizes XS to XL, and we make to measure if you need another size. Send us your measurements on WhatsApp."],["Can you alter a dress to fit me?","Yes. Small alterations are free in store. Come and try the piece on and we'll fit it to you."],["How do I find out the price?","Prices are on request. Tap \"Order on WhatsApp\" on any dress and a message with its details reaches us; we reply with the price and availability."],["Do you deliver?","Yes, within Damascus, or you can collect from the boutique. For other cities, ask us on WhatsApp."],["Do I need an appointment for a fitting?","No. Walk in Saturday to Thursday, 11 AM to 8 PM, or book a time with the form at the bottom of the page."],["Can I see the dresses in 360°?","Soon: a 360° video you can turn with your finger is coming for each dress. Follow us on Instagram for new pieces."]],navCol:"Collections",navShop:"Shop",navLook:"Lookbook",navOrder:"How to order",navVisit:"Visit us",
 heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",vPhoto:"Photo",soon:"New pieces coming to this collection soon. Message us on WhatsApp to ask what's in store.",soon360:"A 360° view of this dress is coming soon.",gemHint:"Drag to turn the stone",
 colT:"Shop by occasion",shopT:"New in",color:"Colour",sort:"Sort",size:"Size",all:"All",allC:"All colours",sNew:"Newest",sLow:"Price: low to high",sHigh:"Price: high to low",
 sample:"Photos of dresses at Aventurine. Ask us about available sizes and colours.",ask:"Price on request",spin:"360°",new:"New",
@@ -377,7 +460,26 @@ function render(){
   const fc=document.getElementById("fColor");fc.innerHTML=`<option value="all">${tr("allC")}</option>`+Object.keys(COL).map(k=>`<option value="${k}">${COL[k][L.l==="ar"?1:2]}</option>`).join("");fc.value=colF;
   document.getElementById("bFor").innerHTML=CATS.map(c=>`<option>${c[L.l]}</option>`).join("");
   document.getElementById("hours").innerHTML=`<tr><td>${tr("addr")}</td><td>${tr("addrV")}</td></tr>${tr("days").map((d,i)=>`<tr><td>${d}</td><td>${tr("hrs")[i]}</td></tr>`).join("")}<tr><td>WhatsApp</td><td dir="ltr">+963 996 551 134</td></tr>`;
-  grid();reel();if(cur)openP(cur,true);
+  grid();reel();feat();faq();rot(true);words();if(cur)openP(cur,true);
+}
+function feat(){
+  const ids=[8,2,1,9,5];
+  document.getElementById("feat").innerHTML=ids.map((id,i)=>{const p=P.find(x=>x.id===id);return `<button class="fc${i===0?" big":""}" type="button" data-p="${p.id}"><img src="${p.img[0]}" alt="${esc(p[L.l])}" loading="lazy"><span class="cap"><span><small>${CATS.find(c=>c.id===p.cat)[L.l]}</small><h3>${esc(p[L.l])}</h3></span><span class="go" aria-hidden="true">→</span></span></button>`}).join("");
+}
+function faq(){
+  document.getElementById("faqList").innerHTML=tr("faq").map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+}
+let rotI=0,rotT=null;
+function rot(reset){
+  const box=document.getElementById("rotw"),W=tr("rot");
+  if(reset){rotI=0;box.innerHTML=W.map((w,i)=>`<b class="${i===0?"on":""}">${esc(w)}</b>`).join("");clearInterval(rotT);
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)rotT=setInterval(()=>rot(),2600);return}
+  const b=box.children,old=b[rotI];old.className="out";setTimeout(()=>{if(old.className==="out")old.className=""},700);
+  rotI=(rotI+1)%b.length;b[rotI].className="on";
+}
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.3}):null;
+function words(){
+  document.querySelectorAll("h2.rv").forEach(h=>{const t=h.textContent;h.setAttribute("aria-label",t);h.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(" ");if(io&&!h.classList.contains("in"))io.observe(h);else h.classList.add("in")});
 }
 function grid(){
   let list=P.filter(p=>(cat==="all"||p.cat===cat)&&(colF==="all"||p.cols.includes(colF)));
@@ -454,6 +556,23 @@ document.getElementById("book").addEventListener("submit",e=>{e.preventDefault()
   const m=tr("bookMsg").replace("{n}",n).replace("{ph}",ph).replace("{d}",d).replace("{o}",document.getElementById("bFor").value).replace("{x}",document.getElementById("bNote").value.trim());
   ok.innerHTML=`${esc(tr("okMsg"))} <a class="btn wa" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}">${esc(tr("wa2"))}</a>`;});
 render();
+// header shrinks on scroll
+const hd=document.querySelector("header");const onS=()=>hd.classList.toggle("sm",scrollY>60);addEventListener("scroll",onS,{passive:true});onS();
+// golden light where the visitor clicks
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  addEventListener("pointerdown",e=>{
+    const b=document.createElement("div");b.className="burst";b.style.left=e.clientX+"px";b.style.top=e.clientY+"px";
+    let h='<i class="glow"></i><i class="ring"></i>';
+    for(let i=0;i<10;i++){const a=i/10*6.283+Math.random()*.5,r=40+Math.random()*45;h+=`<i class="sp" style="--x:${(Math.cos(a)*r).toFixed(1)}px;--y:${(Math.sin(a)*r).toFixed(1)}px;animation-delay:${(Math.random()*.08).toFixed(2)}s"></i>`}
+    b.innerHTML=h;(dlg.open?dlg:document.body).appendChild(b);setTimeout(()=>b.remove(),950);
+    dispatchEvent(new CustomEvent("avflash"));
+  },{passive:true});
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+    const cg=document.createElement("div");cg.className="cursorglow";document.body.appendChild(cg);
+    addEventListener("pointermove",e=>{cg.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cg.style.opacity=1},{passive:true});
+    document.addEventListener("pointerleave",()=>{cg.style.opacity=0});
+  }
+}
 }
 </script>
 <script src="three.min.js"></script>
@@ -494,7 +613,8 @@ cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};cv.setPoint
 cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};gem.rotation.y+=dx*.01;gem.rotation.x=Math.max(-.6,Math.min(1,gem.rotation.x+dy*.006));vy=dx*.0006});
 const up=()=>{drag=null;if(!still)vy=Math.sign(vy||1)*Math.max(.004,Math.min(Math.abs(vy),.03))};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-const loop=()=>{t+=.016;if(!drag){gem.rotation.y+=vy;if(Math.abs(vy)>.004)vy*=.97}
+let flash=0;addEventListener("avflash",()=>{flash=1});
+const loop=()=>{t+=.016;if(flash>0)flash=Math.max(0,flash-.025);g1.intensity=2.2+flash*4;edges.material.opacity=.45+flash*.5;if(!drag){gem.rotation.y+=vy;if(Math.abs(vy)>.004)vy*=.97}
   if(!still){gem.position.y=Math.sin(t*.8)*.08;ring.rotation.z+=.0015;dust.rotation.y+=.0006;pm.size=.045+Math.sin(t*2.3)*.012;g1.position.x=Math.sin(t*.5)*3.5}
   R.render(sc,cam);requestAnimationFrame(loop)};loop();
 }else if(cv){cv.parentElement.style.background="#1b4a3a"}
