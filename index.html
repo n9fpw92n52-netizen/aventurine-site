@@ -205,13 +205,13 @@ html[dir=rtl] .fc .go{transform:scaleX(-1)}html[dir=rtl] .fc:hover .go{transform
 /* golden light on click */
 .burst{position:fixed;z-index:9999;pointer-events:none;width:0;height:0}
 .burst i{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%)}
-.burst .glow{width:200px;height:200px;background:radial-gradient(circle,#fffbe9 0%,#f0cf7a 14%,#d9b66a99 34%,#c4a26533 55%,transparent 72%);animation:bglow .8s ease-out forwards}
-.burst .ring{width:16px;height:16px;border:2px solid #c99a3a;animation:bring .7s ease-out forwards}
-.burst .sp{width:7px;height:7px;background:#ffe9a8;box-shadow:0 0 12px 4px #d9a93f;animation:bsp .85s cubic-bezier(.1,.7,.3,1) forwards}
+.burst .glow{width:90px;height:90px;background:radial-gradient(circle,#fffbe9 0%,#f0cf7a 14%,#d9b66a99 34%,#c4a26533 55%,transparent 72%);animation:bglow .8s ease-out forwards}
+.burst .ring{width:10px;height:10px;border:1.5px solid #c99a3a;animation:bring .7s ease-out forwards}
+.burst .sp{width:4px;height:4px;background:#ffe9a8;box-shadow:0 0 6px 2px #d9a93f;animation:bsp .85s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes bglow{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
-@keyframes bring{0%{opacity:1}100%{opacity:0;width:120px;height:120px;border-width:1px}}
+@keyframes bring{0%{opacity:1}100%{opacity:0;width:56px;height:56px;border-width:1px}}
 @keyframes bsp{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.3)}}
-.cursorglow{position:fixed;z-index:9998;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#f3d98f30,transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+.cursorglow{position:fixed;z-index:9998;left:0;top:0;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#f3d98f30,transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
 @media(hover:none){.cursorglow{display:none}}
 @media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.feat{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;grid-auto-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.fc,.fc.big{grid-column:auto;grid-row:auto;aspect-ratio:3/4;scroll-snap-align:start}}
@@ -564,7 +564,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   addEventListener("pointerdown",e=>{
     const b=document.createElement("div");b.className="burst";b.style.left=e.clientX+"px";b.style.top=e.clientY+"px";
     let h='<i class="glow"></i><i class="ring"></i>';
-    for(let i=0;i<10;i++){const a=i/10*6.283+Math.random()*.5,r=40+Math.random()*45;h+=`<i class="sp" style="--x:${(Math.cos(a)*r).toFixed(1)}px;--y:${(Math.sin(a)*r).toFixed(1)}px;animation-delay:${(Math.random()*.08).toFixed(2)}s"></i>`}
+    for(let i=0;i<8;i++){const a=i/8*6.283+Math.random()*.5,r=18+Math.random()*20;h+=`<i class="sp" style="--x:${(Math.cos(a)*r).toFixed(1)}px;--y:${(Math.sin(a)*r).toFixed(1)}px;animation-delay:${(Math.random()*.08).toFixed(2)}s"></i>`}
     b.innerHTML=h;(dlg.open?dlg:document.body).appendChild(b);setTimeout(()=>b.remove(),950);
     dispatchEvent(new CustomEvent("avflash"));
   },{passive:true});
