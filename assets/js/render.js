@@ -7,6 +7,8 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;'
 const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '#';
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const paras = s => String(s || '').split(/\n\s*\n/).filter(x => x.trim()).map(p => p.startsWith('## ') ? `<h2>${esc(p.slice(3))}</h2>` : `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+// Social accounts shown on the links page, in this order. Empty ones stay hidden.
+export const SOCIALS = [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['snapchat', 'Snapchat'], ['telegram', 'Telegram']];
 export const dressPath = x => `dress/${x.ref.toLowerCase()}/`;
 
 const ICON = {
@@ -86,7 +88,7 @@ class Page {
   looks() { return this.d.lookbook.filter(c => c.published && (c.looks.some(l => this.d.media[l.media]) || this.d.media[c.video])); }
   posts() { return this.d.journal.filter(a => a.published).sort((a, b) => String(b.date).localeCompare(String(a.date))); }
 
-  html({ title, desc, body, og, ld = [], js = [], noindex = false, cls = '' }) {
+  html({ title, desc, body, og, ld = [], js = [], noindex = false, cls = '', bare = false }) {
     const s = this.d.site, t = this.t, url = p => s.baseUrl + p, seoT = title ? `${title} | ${t.brand}` : this.b(s.seo.title);
     const m = this.d.media[og] || this.d.media[s.seo.image], self = url(this.file);
     const cfg = { lang: this.lang, root: this.root, base: this.base, wa: s.whatsapp, site: s.baseUrl, api: s.backend.url && s.backend.key ? { url: s.backend.url, key: s.backend.key } : null, hours: s.hours, path: this.path };
@@ -113,11 +115,11 @@ ${font.map(f => `<link rel="preload" as="font" type="font/woff2" crossorigin hre
 <script type="application/ld+json">${json({ '@context': 'https://schema.org', ...o })}</script>`).join('')}
 </head>
 <body${cls ? ` class="${cls}"` : ''}>
-${this.nav()}
+${bare ? '' : this.nav()}
 <main id="main">
 ${body}
 </main>
-${this.footer()}
+${bare ? '' : this.footer()}
 </body>
 </html>
 `;
@@ -270,6 +272,19 @@ ${rel.length ? `<section class="related"><h2>${esc(t.related)}</h2><div class="g
 ${this.d.site.backend.url && this.d.site.backend.key ? `<section class="band"><div class="wrap two"><div><h2>${esc(t.reviewTitle)}</h2><p>${esc(t.reviewText)}</p></div><div><form class="form" id="review" novalidate data-form="review"><p class="f"><label for="rv-name">${esc(t.name)}</label><input id="rv-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="rv-name-e"><span class="err" id="rv-name-e"></span></p><p class="f"><label for="rv-text">${esc(t.review)}</label><textarea id="rv-text" name="message" rows="4" maxlength="800" required aria-describedby="rv-text-e"></textarea><span class="err" id="rv-text-e"></span></p><p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p><button class="btn line" type="submit">${esc(t.reviewSend)}</button></form><div class="done" id="review-done" tabindex="-1" hidden></div></div></div></section>` : ''}`
     });
   }
+  // The page behind the printed QR code. Its address, links/, must never change.
+  linksPage() {
+    const t = this.t, s = this.d.site, other = this.lang === 'ar' ? 'en/' : '';
+    const L = [
+      [this.link(''), t.linkSite, t.linkSiteText], [this.link('collections/'), t.linkDresses], [this.wa(t.waHello), t.whatsapp, s.phoneText, 'whatsapp'],
+      ...SOCIALS.filter(([k]) => /^https:\/\//i.test(s[k] || '')).map(([k, n]) => [s[k], n]),
+      [this.link('appointment/'), t.appointment], [safeUrl(s.mapUrl), t.linkMap, this.b(s.address)]
+    ];
+    return this.html({
+      title: t.linksTitle, desc: t.linksText, cls: 'dark hub', bare: true,
+      body: `<div class="hubin"><header><img src="${this.asset('assets/img/logo-dark.svg')}" width="1612" height="1078" alt="Aventurine Couture"><h1>${esc(t.linksHead)}</h1></header><ul>${L.map(([u, a, b, k]) => `<li><a href="${esc(u)}"${/^https:/.test(u) ? ' target="_blank" rel="noopener"' : ''}${k ? ` data-track="${k}"` : ''}><span><strong>${esc(a)}</strong>${b ? `<small><bdi${/^\+/.test(b) ? ' dir="ltr"' : ''}>${esc(b)}</bdi></small>` : ''}</span>${ICON.arrow}</a></li>`).join('')}</ul>${s.english ? `<p><a class="lang" href="${this.root}${other}links/" data-lang="${this.lang === 'ar' ? 'en' : 'ar'}" lang="${this.lang === 'ar' ? 'en' : 'ar'}">${this.lang === 'ar' ? 'English' : 'العربية'}</a></p>` : ''}</div>`
+    });
+  }
   appointmentPage() { const t = this.t; return this.html({ title: t.apTitle, desc: t.bookText, js: ['booking.js'], body: `<section class="book solo"><div class="wrap"><div class="btext"><h1>${esc(t.apTitle)}</h1><p>${esc(t.bookText)}</p><dl class="mini">${hoursRows(this.d.site.hours, this.lang).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div><div>${this.bookingForm()}</div></div></section>` }); }
   wishlistPage() {
     const t = this.t;
@@ -298,7 +313,7 @@ function catalog(d) {
 }
 
 // Folders this generator owns. Anything inside them that is not produced again gets removed on publish.
-export const OWNED = /^(en\/)?((collections|dress|lookbook|story|journal|finder|wishlist|appointment|contact|faq)\/([a-z0-9-]+\/)?)?index\.html$/;
+export const OWNED = /^(en\/)?((collections|dress|lookbook|story|journal|finder|wishlist|appointment|contact|faq|links)\/([a-z0-9-]+\/)?)?index\.html$/;
 
 export function renderSite(d) {
   const files = {}, urls = [];
@@ -308,7 +323,7 @@ export function renderSite(d) {
   live(d).forEach(x => put(dressPath(x), p => p.dress(x)));
   const probe = new Page(d, 'ar', '');
   if (probe.hasLook()) put('lookbook/', p => p.lookbookPage());
-  put('story/', p => p.storyPage()); put('finder/', p => p.finderPage()); put('appointment/', p => p.appointmentPage()); put('contact/', p => p.contactPage()); put('faq/', p => p.faqPage());
+  put('story/', p => p.storyPage()); put('finder/', p => p.finderPage()); put('appointment/', p => p.appointmentPage()); put('contact/', p => p.contactPage()); put('faq/', p => p.faqPage()); put('links/', p => p.linksPage());
   put('wishlist/', p => p.wishlistPage(), false);
   if (probe.posts().length) { put('journal/', p => p.journalPage()); probe.posts().forEach(a => put(`journal/${a.id}/`, p => p.article(a))); }
   files['catalog.json'] = catalog(d);
