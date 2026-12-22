@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://n9fpw92n52-netizen.github.io/aventurine-site/sitemap.xml
