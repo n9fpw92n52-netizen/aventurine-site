@@ -29,7 +29,7 @@ paint(); addEventListener('storage', e => { if (e.key === 'av-wish') paint(); })
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-wish]'); if (b) { wish.toggle(b.dataset.wish); dispatchEvent(new CustomEvent('wish')); return; }
   const l = e.target.closest('[data-lang]'); if (l) { store('av-lang', l.dataset.lang); if (location.search) l.href = l.href.split('?')[0] + location.search; return; }
-  if (e.target.closest('[data-track=whatsapp]')) track('whatsapp', $('[data-dress]')?.dataset.dress || '');
+  if (e.target.closest('[data-track=whatsapp]')) track('whatsapp', e.target.closest('[data-track=whatsapp]').dataset.ref || $('[data-dress]')?.dataset.dress || '');
   const c = e.target.closest('[data-close]'); if (c) c.closest('dialog').close();
 });
 
