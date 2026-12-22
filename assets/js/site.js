@@ -43,7 +43,7 @@ if (menu) {
 }
 /* header steps aside while reading down */
 const top = $('.top'); let last = 0;
-addEventListener('scroll', () => { const y = scrollY; top.classList.toggle('up', y > 260 && y > last); last = y; }, { passive: true });
+if (top) addEventListener('scroll', () => { const y = scrollY; top.classList.toggle('up', y > 260 && y > last); last = y; }, { passive: true });
 
 /* headings arrive as they come into view */
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' }); $$('.rv').forEach(h => io.observe(h)); } else $$('.rv').forEach(h => h.classList.add('in'));

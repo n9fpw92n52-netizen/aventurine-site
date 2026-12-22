@@ -11,6 +11,7 @@ Open `https://n9fpw92n52-netizen.github.io/aventurine-site/admin.html` and sign 
 - **Questions:** some answers about sizes, alterations and delivery are hidden until you confirm them under Website content, Questions.
 - **Journal and testimonials** stay off the website until you publish the first one. Only use real customers' words, with their permission.
 - **360° view:** upload a video of the dress making one slow full turn, up to 20 MB.
+- **Links page:** the code printed on dress tags opens `/links/`, which lists the website, WhatsApp and your social accounts. Add TikTok, Snapchat or Telegram under Settings, Social media. Never change this address, because printed codes point to it.
 - **Undo a mistake:** Settings, Backup and history, Load this version, then Publish.
 
 ## Turning on appointments in the dashboard (once, free)
