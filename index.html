@@ -3,633 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aventurine Boutique</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Marcellus&family=Jost:wght@400;500&family=Reem+Kufi:wght@500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: a Damascus dress boutique, elegant and hushed, few hues and air
-   IDEA the aventurine stone itself: deep green with gold glints, set like a jewel case
-   PICTURE a lit window with one gown on a form, flecked with gold; every dress drawn, and a drag-to-turn 360 viewer
-   COLOUR aventurine green fields, pure white, gold glint accent; night is the same stone in shadow
-   TYPE Marcellus + Jost for English, Reem Kufi + Tajawal for Arabic
-   CLICK golden light burst; headings reveal word by word
-   LAYOUT full-bleed green window with title in its quiet corner; collections, shop grid, product view, visit, footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08130f);--ink:light-dark(#12201b,#e8efe9);--soft:light-dark(#53645d,#a9b8b0);--line:light-dark(#dfe6e2,#1f3129);--panel:light-dark(#f1f6f3,#0f1f19);--green:#1b4a3a;--deep:#14362b;--mint:#a8d8bd;--gold:#c4a265;--glint:#e3cd96;--disp:"Reem Kufi","Marcellus",serif;--text:"Tajawal","Jost",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-html[lang=en]{--disp:"Gilda Display","Reem Kufi",serif;--text:"Jost","Tajawal",system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:140px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip}
-img,svg,video{max-width:100%}
-a{color:inherit}
-h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,40px)}
-h3{font-size:20px}
-.wrap{max-width:1240px;margin-inline:auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
-button,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;background:none;text-decoration:none;font-weight:500}
-.btn.gold{background:var(--mint);border-color:var(--mint);color:#14362b}
-.btn.green{background:var(--green);border-color:var(--green);color:#fff}
-.btn:hover{filter:brightness(1.08)}
-/* header */
-header{position:sticky;top:0;z-index:20;background:var(--deep);color:#f3efe2;border-bottom:1px solid #ffffff1a}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:". logo lang" "nav nav nav";align-items:center;row-gap:4px;padding-top:18px}
-.bar .logo{grid-area:logo;flex-direction:column;gap:6px;text-align:center}
-.bar .lang{grid-area:lang;justify-self:end}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Marcellus",serif;font-size:22px;letter-spacing:.08em}
-.wm{display:flex;flex-direction:column;line-height:1;font-family:"Gilda Display",serif;font-size:24px;letter-spacing:.01em}.wm em{font-style:normal;color:var(--mint)}.wm i{font-style:normal;font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;opacity:.8;margin-top:4px;text-align:center}.logo small{font-family:"Reem Kufi",serif;font-size:15px;letter-spacing:0;opacity:.8}
-nav.main{grid-area:nav;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;border-top:1px solid #ffffff1a;padding-block:4px}
-nav.main a{padding:10px 12px;text-decoration:none;border-radius:8px;font-size:15px}
-nav.main a:hover{background:#ffffff14}
-.lang{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff55;background:none}
-/* hero */
-.hero{background:var(--green);color:#f6f2e6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
-.hero .copy{padding:clamp(36px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
-.hero h1{font-size:clamp(40px,5.6vw,68px)}
-.hero p{font-size:17px;max-width:34em;color:#dbe7df;margin:0}
-.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn:not(.gold){color:#f6f2e6}
-.hero .fig{position:relative;min-height:440px}
-.gemfig{background:radial-gradient(circle at 50% 45%,#2c6b55 0%,#1b4a3a 45%,#12302a 100%)}.gemfig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.gemfig canvas:active{cursor:grabbing}.gemhint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;color:#cfe6d8;opacity:.8;white-space:nowrap}
-/* collections */
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-.col{position:relative;border-radius:14px;overflow:hidden;background:var(--panel);text-align:start;border:0;padding:0;display:flex;flex-direction:column}
-.col .art{aspect-ratio:3/4;display:grid;place-items:center;background:linear-gradient(160deg,var(--c1),var(--c2))}
-.col .art svg{height:88%}
-.col .t{padding:14px 16px}
-.col .t span{display:block;color:var(--soft);font-size:14px}
-.col:hover .art svg{transform:translateY(-4px);transition:transform .4s}
-/* shop */
-.shophead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none}
-.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.filters select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,44%),1fr));gap:24px 18px;margin-top:26px}
-.card{background:none;border:0;padding:0;text-align:start}
-.card .ph{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--panel);display:grid;place-items:center}
-.card .ph svg{height:90%;transition:transform .5s}
-.card:hover .ph svg{transform:scale(1.04)}
-.card .tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--bg);font-size:13px;padding:3px 10px;border-radius:999px}
-.card .spin{position:absolute;bottom:10px;inset-inline-end:10px;background:#14362bdd;color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
-.card h3{font-size:18px;margin-top:12px}
-.card .desc{margin:4px 0 6px;color:var(--soft);font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;color:var(--soft);font-size:15px}
-.price{white-space:nowrap;color:var(--ink);font-weight:500}
-.sws{display:flex;gap:6px;margin-top:6px}
-.sw{width:14px;height:14px;border-radius:50%;border:1px solid #0003}
-.empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
-.note{font-size:13px;color:var(--soft)}
-/* product dialog */
-dialog{border:0;padding:0;width:min(1100px,96vw);max-height:94vh;border-radius:18px;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#04120ccc}
-.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.stage{background:var(--panel);display:flex;flex-direction:column}
-.views{display:flex;gap:6px;padding:12px;flex-wrap:wrap}
-.views button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
-.views button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
-.view{position:relative;flex:1;min-height:460px;overflow:hidden;display:grid;place-items:center;touch-action:pan-y}
-.view svg.dress{height:92%;max-height:560px}
-.zoom{cursor:zoom-in}
-.zoom svg,.zoom img.photo{transition:transform .2s}.view img.photo{width:100%;height:100%;object-fit:contain;max-height:620px}.card .ph img.photo,.reel .lk img{width:100%;height:100%;object-fit:cover}.reel .lk{display:block;aspect-ratio:4/5;overflow:hidden;cursor:pointer}
-.zoom.on svg,.zoom.on img.photo{transform:scale(2.2)}
-.spinv{cursor:grab}
-.spinv:active{cursor:grabbing}
-.spinv video{width:100%;height:100%;object-fit:contain;pointer-events:none}
-.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--bg);padding:6px 14px;border-radius:999px;font-size:13px;white-space:nowrap;box-shadow:0 2px 10px #0002}
-.dial{position:absolute;top:12px;inset-inline-end:12px;font-size:13px;background:var(--bg);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
-.thumbs{display:flex;gap:8px;padding:12px;overflow-x:auto}
-.thumbs button{flex:none;width:64px;height:84px;border-radius:8px;border:2px solid transparent;background:var(--bg);padding:4px;overflow:hidden}
-.thumbs button[aria-pressed=true]{border-color:var(--gold)}
-.info{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:16px;overflow:auto}
-.info .x{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px;margin-bottom:-36px}
-.info h2{font-size:clamp(28px,3vw,36px)}
-.sizes{display:flex;gap:8px;flex-wrap:wrap}
-.sizes button{min-width:52px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none}
-.sizes button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:#fff}
-.colorsel{display:flex;gap:10px}
-.colorsel button{width:36px;height:36px;border-radius:50%;border:2px solid var(--bg);outline:1px solid var(--line)}
-.colorsel button[aria-pressed=true]{outline:2px solid var(--gold)}
-details{border-top:1px solid var(--line);padding-block:10px}
-summary{cursor:pointer;font-weight:500;min-height:32px}
-.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
-label.up{font-size:14px;color:var(--soft);text-decoration:underline;cursor:pointer}
-label.up input{position:absolute;opacity:0;width:1px}
-/* lookbook strip */
-.look{background:var(--deep);color:#f3efe2}
-.reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,30%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:8px}
-.reel figure{margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#ffffff10}
-.reel .art{aspect-ratio:4/5;display:grid;place-items:center}
-.reel .art svg{height:86%}
-.reel figcaption{padding:12px 16px;color:#cfdcd4;font-size:15px}
-.reelnav{display:flex;gap:8px}
-.reelnav button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:none;color:#fff;font-size:18px}
-/* how to order + visit */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
-.step{padding:22px;border-radius:14px;background:var(--panel)}
-.step b{display:block;font-family:var(--disp);font-size:22px;color:var(--gold);margin-bottom:6px}
-.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.hours{width:100%;border-collapse:collapse;margin-top:14px}
-.hours td{padding:8px 0;border-bottom:1px solid var(--line)}
-.hours td:last-child{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
-form.book{display:grid;gap:12px;padding:24px;border-radius:16px;background:var(--panel)}
-form.book label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
-form.book input,form.book select,form.book textarea{font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
-.map{display:block;width:100%;height:320px;border:0;border-radius:14px;margin-top:16px;background:var(--panel)}
-.ok{display:none;padding:12px;border-radius:10px;background:#1f7a4d22;color:var(--ink)}
-.ok.show{display:block}
-footer{background:var(--deep);color:#cfdcd4}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
-footer h3{color:#f3efe2;font-size:18px;margin-bottom:8px}
-footer a{display:block;padding:4px 0;text-decoration:none}
-@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.pd{grid-template-columns:1fr}.view{min-height:380px}}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .fig{min-height:340px;order:-1}.steps,.visit,footer .wrap{grid-template-columns:1fr}nav.main{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}nav.main a{flex:none}.reel{grid-auto-columns:78%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-/* header, lighter */
-header{background:color-mix(in srgb,var(--deep) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .3s}
-header.sm{box-shadow:0 8px 30px #0003}
-header .mono{transition:width .3s,height .3s}header.sm .mono{width:26px;height:33px}
-header .wm{transition:font-size .3s}header.sm .wm{font-size:20px}header.sm .wm i{display:none}
-.bar{transition:padding .3s}header.sm .bar{padding-top:8px!important}
-nav.main{border-top-color:#ffffff12}
-nav.main a{position:relative;padding:10px 14px;letter-spacing:.02em;opacity:.88}
-nav.main a:hover{background:none;opacity:1}
-nav.main a::after{content:"";position:absolute;inset-inline:14px;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s}
-nav.main a:hover::after{transform:scaleX(1)}
-.lang{border-color:#ffffff33;font-size:14px;transition:background .3s}.lang:hover{background:#ffffff14}
-/* hero rotating word */
-.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--glint);opacity:.9}
-html[lang=ar] .eyebrow{letter-spacing:.04em;font-size:14px}
-.hero h1 .rotw{display:inline-grid;vertical-align:bottom;overflow:hidden;padding-block:.08em .16em}
-.rotw b{grid-area:1/1;font-weight:inherit;white-space:nowrap;background:linear-gradient(100deg,var(--glint),#fff6dc 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(135%);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
-.rotw b.on{transform:none;opacity:1}.rotw b.out{transform:translateY(-135%);opacity:0}
-/* word-by-word reveal */
-.rv .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--i)*90ms)}
-.rv.in .w{opacity:1;transform:none;filter:none}
-/* featured gallery */
-.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(240px,auto);gap:16px;margin-top:28px}
-.fc{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--panel);text-align:start;color:#fff;isolation:isolate;min-height:260px}
-.fc.big{grid-column:span 2;grid-row:span 2}
-.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#06150fd9);z-index:1}
-.fc::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #e3cd9600;z-index:2;transition:border-color .4s}
-.fc:hover img{transform:scale(1.06)}.fc:hover::before{border-color:#e3cd96aa}
-.fc .cap{position:absolute;inset-inline:18px;bottom:16px;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:10px}
-.fc .cap small{display:block;font-size:13px;color:var(--mint);letter-spacing:.04em}
-.fc .cap h3{font-size:clamp(18px,2vw,26px)}
-.fc .go{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s,transform .3s}
-.fc:hover .go{background:var(--mint);color:#14362b;transform:rotate(-45deg)}
-html[dir=rtl] .fc .go{transform:scaleX(-1)}html[dir=rtl] .fc:hover .go{transform:scaleX(-1) rotate(-45deg)}
-/* how to order, with pictures */
-.step{padding:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .4s,box-shadow .4s}
-.step:hover{transform:translateY(-4px);box-shadow:0 14px 34px #14362b1f}
-.step .pic{aspect-ratio:16/10;background:linear-gradient(160deg,#1b4a3a,#14362b);display:grid;place-items:center;overflow:hidden;position:relative}
-.step .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.step .pic svg{height:78%}
-.step .num{position:absolute;top:10px;inset-inline-start:14px;font-family:"Gilda Display",serif;font-size:34px;color:var(--glint);text-shadow:0 2px 12px #0008}
-.step .tx{padding:18px 20px 22px}
-/* faq */
-.faq{max-width:860px;margin:26px auto 0;display:grid;gap:10px}
-.faq details{border:1px solid var(--line);border-radius:14px;padding:0 20px;background:var(--bg);transition:background .3s,border-color .3s}
-.faq details[open]{background:var(--panel);border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
-.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;font-size:17px;min-height:44px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:20px;line-height:1;transition:transform .35s,background .3s,color .3s}
-.faq details[open] summary::after{transform:rotate(45deg);background:var(--green);color:#fff;border-color:var(--green)}
-.faq details p{margin:0;padding:0 0 18px;color:var(--soft)}
-.center{text-align:center}
-/* golden light on click */
-.burst{position:fixed;z-index:9999;pointer-events:none;width:0;height:0}
-.burst i{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%)}
-.burst .glow{width:90px;height:90px;background:radial-gradient(circle,#fffbe9 0%,#f0cf7a 14%,#d9b66a99 34%,#c4a26533 55%,transparent 72%);animation:bglow .8s ease-out forwards}
-.burst .ring{width:10px;height:10px;border:1.5px solid #c99a3a;animation:bring .7s ease-out forwards}
-.burst .sp{width:4px;height:4px;background:#ffe9a8;box-shadow:0 0 6px 2px #d9a93f;animation:bsp .85s cubic-bezier(.1,.7,.3,1) forwards}
-@keyframes bglow{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
-@keyframes bring{0%{opacity:1}100%{opacity:0;width:56px;height:56px;border-width:1px}}
-@keyframes bsp{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.3)}}
-.cursorglow{position:fixed;z-index:9998;left:0;top:0;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#f3d98f30,transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
-@media(hover:none){.cursorglow{display:none}}
-@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feat{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;grid-auto-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.fc,.fc.big{grid-column:auto;grid-row:auto;aspect-ratio:3/4;scroll-snap-align:start}}
-@media(prefers-reduced-motion:reduce){.rv .w{opacity:1;transform:none;filter:none}.burst,.cursorglow{display:none}}
-@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
-.tw{animation:tw 3.2s ease-in-out infinite}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>أفنتورين كوتور | فساتين سهرة وخطوبة في دمشق</title>
+<meta name="description" content="بوتيك أفنتورين في دمشق: فساتين سهرة وخطوبة عصرية. تصفّحي المجموعة واحجزي موعداً أو راسلينا على واتساب.">
+<link rel="canonical" href="https://n9fpw92n52-netizen.github.io/aventurine-site/">
+<link rel="alternate" hreflang="ar" href="https://n9fpw92n52-netizen.github.io/aventurine-site/"><link rel="alternate" hreflang="en" href="https://n9fpw92n52-netizen.github.io/aventurine-site/en/"><link rel="alternate" hreflang="x-default" href="https://n9fpw92n52-netizen.github.io/aventurine-site/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aventurine Couture"><meta property="og:title" content="أفنتورين كوتور | فساتين سهرة وخطوبة في دمشق"><meta property="og:description" content="بوتيك أفنتورين في دمشق: فساتين سهرة وخطوبة عصرية. تصفّحي المجموعة واحجزي موعداً أو راسلينا على واتساب."><meta property="og:url" content="https://n9fpw92n52-netizen.github.io/aventurine-site/"><meta property="og:image" content="https://n9fpw92n52-netizen.github.io/aventurine-site/d2.jpg"><meta property="og:image:width" content="497"><meta property="og:image:height" content="879"><meta property="og:locale" content="ar_SY"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14362b">
+<link rel="icon" type="image/svg+xml" href="./assets/img/icon.svg"><link rel="apple-touch-icon" href="./assets/img/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/markazi-ar.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/plex-ar-400.woff2">
+<link rel="stylesheet" href="./assets/css/site.css">
+<script src="./assets/js/boot.js"></script>
+<script type="module" src="./assets/js/site.js"></script>
+<script type="module" src="./assets/js/booking.js"></script>
+<script type="application/json" id="cfg">{"lang":"ar","root":"./","base":"./","wa":"963996551134","site":"https://n9fpw92n52-netizen.github.io/aventurine-site/","api":null,"hours":{"0":["11:00","20:00"],"1":["11:00","20:00"],"2":["11:00","20:00"],"3":["11:00","20:00"],"4":["11:00","20:00"],"5":null,"6":["11:00","20:00"]},"path":""}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Aventurine Couture","alternateName":"أفنتورين كوتور","url":"https://n9fpw92n52-netizen.github.io/aventurine-site/","telephone":"+963996551134","image":"https://n9fpw92n52-netizen.github.io/aventurine-site/d2.jpg","address":{"@type":"PostalAddress","addressLocality":"Damascus","addressCountry":"SY"},"geo":{"@type":"GeoCoordinates","latitude":33.5241258,"longitude":36.2951935},"hasMap":"https://maps.app.goo.gl/bd54qsJSkGu4vmxg8","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"11:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"11:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/aventurine.sy/","https://www.facebook.com/profile.php?id=61590476734794"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aventurine Couture","url":"https://n9fpw92n52-netizen.github.io/aventurine-site/","inLanguage":["ar","en"]}</script>
 </head>
-<body>
-<header>
-  <div class="wrap band bar" style="padding-block:14px 0">
-    <a class="logo" href="#top" aria-label="Aventurine Couture"><svg class="mono" width="34" height="43" viewBox="0 0 30 38" aria-hidden="true"><path d="M2 37V15a13 13 0 0 1 26 0v22Z" fill="#a8d8bd" stroke="#fff" stroke-width="1.6"/><text x="15" y="30" text-anchor="middle" font-family="Gilda Display,serif" font-size="13" fill="#14362b">AV</text></svg><span class="wm"><b style="font-weight:400">Av<em>en</em>turine</b><i>Couture</i></span></a>
-    <nav class="main" aria-label="Main">
-      <a href="#collections" data-t="navCol"></a>
-      <a href="#shop" data-t="navShop"></a>
-      <a href="#lookbook" data-t="navLook"></a>
-      <a href="#order" data-t="navOrder"></a>
-      <a href="#faq" data-t="navFaq"></a>
-      <a href="#visit" data-t="navVisit"></a>
-    </nav>
-    <button class="lang" id="lang" type="button">English</button>
-  </div>
-</header>
+<body class="home">
+<a class="skip" href="#main">انتقلي إلى المحتوى</a>
+<header class="top over"><div class="bar">
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b>القائمة</b></button>
+<a class="logo" href="./" aria-label="أفنتورين كوتور"><svg class="mono" viewBox="0 0 30 38" aria-hidden="true"><path d="M2 37V15a13 13 0 0 1 26 0v22Z" fill="#a8d8bd" stroke="#fff" stroke-width="1.6"/><text x="15" y="30" text-anchor="middle" font-family="Gilda Display,serif" font-size="13" fill="#14362b">AV</text></svg><span class="wm" dir="ltr"><b>Av<em>en</em>turine</b><i>Couture</i></span></a>
+<div class="tools"><a class="lang" href="./en/" lang="en" hreflang="en" data-lang="en">English</a><a class="ico" href="./collections/#search" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.200"/><path d="m16 16 4.200 4.200"/></svg></a><a class="ico" href="./wishlist/" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg><span class="n" data-wish-count hidden></span></a></div>
+</div><nav class="main" aria-label="القائمة"><ul><li><a href="./collections/">المجموعات</a></li><li><a href="./lookbook/">لوك بوك</a></li><li><a href="./finder/">اختاري فستانك</a></li><li><a href="./story/">قصتنا</a></li><li><a href="./contact/">تواصلي معنا</a></li><li><a href="./appointment/">احجزي موعداً</a></li></ul></nav></header>
+<dialog class="menu" id="menu" aria-label="القائمة"><button class="x" type="button" data-close aria-label="إغلاق">×</button><ul><li><a href="./collections/">المجموعات</a></li><li><a href="./lookbook/">لوك بوك</a></li><li><a href="./finder/">اختاري فستانك</a></li><li><a href="./story/">قصتنا</a></li><li><a href="./contact/">تواصلي معنا</a></li><li><a href="./faq/">أسئلة متكررة</a></li></ul><a class="btn mint" href="./appointment/">احجزي موعداً</a></dialog>
+<main id="main">
+<section class="hero"><div class="copy"><h1>فساتين <span class="rot" data-rot="[&quot;للسهرة&quot;,&quot;للخطوبة&quot;,&quot;للأعراس&quot;]"><b>للسهرة</b></span></h1><p>بوتيك في دمشق لفساتين السهرة والخطوبة العصرية. شاهديها هنا، ثم تعالي وجرّبيها.</p><div class="acts"><a class="btn mint" href="./collections/">شاهدي المجموعة</a><a class="btn line" href="./appointment/">احجزي موعداً</a></div></div>
+<div class="stage"><canvas id="gem" role="img" aria-label="حجر أفنتورين ثلاثي الأبعاد. اسحبيه ليدور."></canvas><img class="gown" src="./assets/img/cut1.webp" srcset="./assets/img/cut1-s.webp 284w, ./assets/img/cut1.webp 474w" sizes="(max-width:860px) 78vw, 40vw" width="474" height="811" alt="فستان «ياقوت»" fetchpriority="high"><a class="tagline" href="./dress/av-001/">فستان «ياقوت»<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">لأي مناسبة تبحثين؟</h2></div><div class="panels n2"><a class="panel p0 cut" href="./collections/evening/"><span class="pt"><strong>سهرة</strong><span>فساتين طويلة للحفلات والأعراس</span><em>5 فساتين<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></em></span><img src="./assets/img/cut7.webp" srcset="./assets/img/cut7-s.webp 182w, ./assets/img/cut7.webp 304w" sizes="(max-width:700px) 70vw, 34vw" width="304" height="829" alt="" loading="lazy" decoding="async"></a><a class="panel p1 cut" href="./collections/engagement/"><span class="pt"><strong>خطوبة وكتب كتاب</strong><span>قطع ناعمة بألوان فاتحة</span><em>5 فساتين<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></em></span><img src="./assets/img/cut4.webp" srcset="./assets/img/cut4-s.webp 166w, ./assets/img/cut4.webp 278w" sizes="(max-width:700px) 70vw, 34vw" width="278" height="827" alt="" loading="lazy" decoding="async"></a></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2 class="rv">اختياراتنا</h2><a class="more" href="./collections/">كل الفساتين<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div><div class="sig n5"><article class="card" data-ref="AV-008" data-c="evening" data-color="sky" data-size="" data-style="embellished" data-occasion="evening" data-silhouette="fitted" data-text="فستان «سماء» بالكاب فستان «سماء» بالكاب samaa cape gown av-008 أزرق سماوي sky blue" data-name="فستان «سماء» بالكاب" data-new="1" data-id="8">
+<a class="ph" href="./dress/av-008/" style="--tone:#7fa3d9" tabindex="-1" aria-hidden="true"><img src="./assets/img/d8-497.webp" srcset="./assets/img/d8-300.webp 300w, ./assets/img/d8-497.webp 497w" sizes="(max-width:700px) 92vw, 44vw" width="497" height="879" alt="" loading="lazy" decoding="async"><img class="alt" src="./assets/img/d11-497.webp" srcset="./assets/img/d11-300.webp 300w, ./assets/img/d11-497.webp 497w" sizes="(max-width:700px) 92vw, 44vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-008/">فستان «سماء» بالكاب</a></h3><p>أزرق سماوي</p></div><button class="heart" type="button" data-wish="AV-008" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «سماء» بالكاب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article><article class="card" data-ref="AV-002" data-c="evening" data-color="emerald" data-size="" data-style="draped" data-occasion="evening guest" data-silhouette="ball" data-text="فستان «زمرّد» فستان «زمرّد» zumurrud ball gown av-002 زمردي emerald" data-name="فستان «زمرّد»" data-new="1" data-id="2">
+<a class="ph" href="./dress/av-002/" style="--tone:#1d6b52" tabindex="-1" aria-hidden="true"><img src="./assets/img/d2-497.webp" srcset="./assets/img/d2-300.webp 300w, ./assets/img/d2-497.webp 497w" sizes="(max-width:700px) 46vw, 23vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-002/">فستان «زمرّد»</a></h3><p>زمردي</p></div><button class="heart" type="button" data-wish="AV-002" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «زمرّد»"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article><article class="card" data-ref="AV-001" data-c="evening" data-color="red" data-size="" data-style="draped embellished" data-occasion="evening" data-silhouette="fitted" data-text="فستان «ياقوت» فستان «ياقوت» yaqout gown av-001 أحمر red" data-name="فستان «ياقوت»" data-new="1" data-id="1">
+<a class="ph" href="./dress/av-001/" style="--tone:#c8102e" tabindex="-1" aria-hidden="true"><img src="./assets/img/d1-497.webp" srcset="./assets/img/d1-300.webp 300w, ./assets/img/d1-497.webp 497w" sizes="(max-width:700px) 46vw, 23vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-001/">فستان «ياقوت»</a></h3><p>أحمر</p></div><button class="heart" type="button" data-wish="AV-001" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «ياقوت»"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article><article class="card" data-ref="AV-009" data-c="engagement" data-color="gold" data-size="" data-style="embellished" data-occasion="engagement katb" data-silhouette="fitted" data-text="فستان «ذهب» فستان «ذهب» dhahab gown av-009 ذهبي gold" data-name="فستان «ذهب»" data-new="1" data-id="9">
+<a class="ph" href="./dress/av-009/" style="--tone:#c9a24a" tabindex="-1" aria-hidden="true"><img src="./assets/img/d9-497.webp" srcset="./assets/img/d9-300.webp 300w, ./assets/img/d9-497.webp 497w" sizes="(max-width:700px) 46vw, 23vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-009/">فستان «ذهب»</a></h3><p>ذهبي</p></div><button class="heart" type="button" data-wish="AV-009" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «ذهب»"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article><article class="card" data-ref="AV-005" data-c="evening" data-color="sage" data-size="" data-style="embellished" data-occasion="evening" data-silhouette="fitted" data-text="فستان «زيتونة» فستان «زيتونة» zaytouna beaded gown av-005 أخضر هادئ sage" data-name="فستان «زيتونة»" data-new="1" data-id="5">
+<a class="ph" href="./dress/av-005/" style="--tone:#6f9a8b" tabindex="-1" aria-hidden="true"><img src="./assets/img/d5-497.webp" srcset="./assets/img/d5-300.webp 300w, ./assets/img/d5-497.webp 497w" sizes="(max-width:700px) 46vw, 23vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-005/">فستان «زيتونة»</a></h3><p>أخضر هادئ</p></div><button class="heart" type="button" data-wish="AV-005" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «زيتونة»"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article></div></div></section>
+<section class="tale"><div class="wrap"><div class="ttext"><h2 class="rv">على اسم حجر يحمل ضوءه في داخله</h2><p>الأفنتورين حجر أخضر تلمع في داخله ذرّات صغيرة كلما تحرّك. منه أخذ البوتيك اسمه وألوانه.</p><a class="more" href="./story/">اقرئي قصتنا<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div><img src="./assets/img/d12-497.webp" srcset="./assets/img/d12-300.webp 300w, ./assets/img/d12-497.webp 497w" sizes="(max-width:860px) 92vw, 42vw" width="497" height="879" alt="" loading="lazy" decoding="async"></div></section>
+<section class="line-up"><div class="wrap head"><h2 class="rv">المجموعة كما نحب أن نراها</h2><a class="more" href="./lookbook/">افتحي اللوك بوك<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div><div class="gowns"><a href="./dress/av-007/" aria-label="فستان «جوري»"><img src="./assets/img/cut7.webp" srcset="./assets/img/cut7-s.webp 182w, ./assets/img/cut7.webp 304w" sizes="(max-width:700px) 52vw, 20vw" width="304" height="829" alt="" loading="lazy" decoding="async"><span>فستان «جوري»</span></a><a href="./dress/av-001/" aria-label="فستان «ياقوت»"><img src="./assets/img/cut1.webp" srcset="./assets/img/cut1-s.webp 284w, ./assets/img/cut1.webp 474w" sizes="(max-width:700px) 52vw, 20vw" width="474" height="811" alt="" loading="lazy" decoding="async"><span>فستان «ياقوت»</span></a><a href="./dress/av-004/" aria-label="فستان «وردة»"><img src="./assets/img/cut4.webp" srcset="./assets/img/cut4-s.webp 166w, ./assets/img/cut4.webp 278w" sizes="(max-width:700px) 52vw, 20vw" width="278" height="827" alt="" loading="lazy" decoding="async"><span>فستان «وردة»</span></a><a href="./dress/av-006/" aria-label="فستان «لؤلؤة»"><img src="./assets/img/cut6.webp" srcset="./assets/img/cut6-s.webp 152w, ./assets/img/cut6.webp 254w" sizes="(max-width:700px) 52vw, 20vw" width="254" height="796" alt="" loading="lazy" decoding="async"><span>فستان «لؤلؤة»</span></a></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2 class="rv">وصل حديثاً</h2><a class="more" href="./collections/new-arrivals/">كل الفساتين<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div><div class="rail" tabindex="0" role="region" aria-label="وصل حديثاً"><article class="card" data-ref="AV-003" data-c="engagement" data-color="mint" data-size="" data-style="lace draped" data-occasion="engagement katb evening" data-silhouette="aline" data-text="فستان «نسمة» فستان «نسمة» nasma halter dress av-003 نعناعي mint" data-name="فستان «نسمة»" data-new="1" data-id="3">
+<a class="ph" href="./dress/av-003/" style="--tone:#a8dcc8" tabindex="-1" aria-hidden="true"><img src="./assets/img/d3-497.webp" srcset="./assets/img/d3-300.webp 300w, ./assets/img/d3-497.webp 497w" sizes="(max-width:700px) 62vw, 22vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-003/">فستان «نسمة»</a></h3><p>نعناعي</p></div><button class="heart" type="button" data-wish="AV-003" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «نسمة»"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article><article class="card" data-ref="AV-004" data-c="engagement" data-color="blush" data-size="" data-style="draped" data-occasion="engagement evening" data-silhouette="mermaid" data-text="فستان «وردة» فستان «وردة» warda satin gown av-004 وردي blush" data-name="فستان «وردة»" data-new="1" data-id="4">
+<a class="ph" href="./dress/av-004/" style="--tone:#e6b8b3" tabindex="-1" aria-hidden="true"><img src="./assets/img/d4-497.webp" srcset="./assets/img/d4-300.webp 300w, ./assets/img/d4-497.webp 497w" sizes="(max-width:700px) 62vw, 22vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-004/">فستان «وردة»</a></h3><p>وردي</p></div><button class="heart" type="button" data-wish="AV-004" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «وردة»"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article><article class="card" data-ref="AV-006" data-c="engagement" data-color="aqua" data-size="" data-style="lace" data-occasion="engagement" data-silhouette="mermaid" data-text="فستان «لؤلؤة» فستان «لؤلؤة» loulwa lace gown av-006 أزرق مائي aqua" data-name="فستان «لؤلؤة»" data-new="1" data-id="6">
+<a class="ph" href="./dress/av-006/" style="--tone:#a9d6dc" tabindex="-1" aria-hidden="true"><img src="./assets/img/d6-497.webp" srcset="./assets/img/d6-300.webp 300w, ./assets/img/d6-497.webp 497w" sizes="(max-width:700px) 62vw, 22vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-006/">فستان «لؤلؤة»</a></h3><p>أزرق مائي</p></div><button class="heart" type="button" data-wish="AV-006" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «لؤلؤة»"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article><article class="card" data-ref="AV-007" data-c="evening" data-color="red" data-size="" data-style="embellished" data-occasion="evening" data-silhouette="fitted" data-text="فستان «جوري» فستان «جوري» jouri puff-sleeve gown av-007 أحمر red" data-name="فستان «جوري»" data-new="1" data-id="7">
+<a class="ph" href="./dress/av-007/" style="--tone:#c8102e" tabindex="-1" aria-hidden="true"><img src="./assets/img/d7-497.webp" srcset="./assets/img/d7-300.webp 300w, ./assets/img/d7-497.webp 497w" sizes="(max-width:700px) 62vw, 22vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-007/">فستان «جوري»</a></h3><p>أحمر</p></div><button class="heart" type="button" data-wish="AV-007" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «جوري»"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article><article class="card" data-ref="AV-010" data-c="engagement" data-color="silver" data-size="" data-style="embellished" data-occasion="engagement katb" data-silhouette="ball" data-text="فستان «ثلج» فستان «ثلج» thalj tulle gown av-010 فضي silver" data-name="فستان «ثلج»" data-new="1" data-id="10">
+<a class="ph" href="./dress/av-010/" style="--tone:#c9ccd3" tabindex="-1" aria-hidden="true"><img src="./assets/img/d10-497.webp" srcset="./assets/img/d10-300.webp 300w, ./assets/img/d10-497.webp 497w" sizes="(max-width:700px) 62vw, 22vw" width="497" height="879" alt="" loading="lazy" decoding="async"></a>
+<div class="cap"><h3><a href="./dress/av-010/">فستان «ثلج»</a></h3><p>فضي</p></div><button class="heart" type="button" data-wish="AV-010" aria-pressed="false" aria-label="أضيفي إلى المفضلة: فستان «ثلج»"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20Z"/></svg></button></article></div></section>
+<section class="book"><div class="wrap"><div class="btext"><h2 class="rv">تعالي وجرّبيها</h2><p>اختاري اليوم والوقت المناسبين لك وأخبرينا بالفساتين التي أعجبتك. نراجع الطلب ثم نؤكده معك على واتساب.</p></div><div><form class="form" id="booking" novalidate data-form="booking">
+<div class="row"><p class="f"><label for="bk-date">اليوم</label><input id="bk-date" name="date" type="date" required aria-describedby="bk-date-e"><span class="err" id="bk-date-e"></span></p>
+<fieldset class="f times"><legend>الوقت</legend><div class="opts" id="bk-times" aria-live="polite"><span class="hint">اختاري اليوم أولاً لتظهر الأوقات.</span></div><span class="err" id="bk-time-e"></span></fieldset></div>
+<div class="row"><p class="f"><label for="bk-name">الاسم</label><input id="bk-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="bk-name-e"><span class="err" id="bk-name-e"></span></p>
+<p class="f"><label for="bk-phone">رقم الهاتف</label><input id="bk-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="20" required aria-describedby="bk-phone-e"><span class="err" id="bk-phone-e"></span></p></div>
+<fieldset class="f"><legend>فساتين تودّين تجربتها <small>(اختياري)</small></legend><div class="picks"><label class="pick"><input type="checkbox" name="dress" value="AV-001" data-name="فستان «ياقوت»"><img src="./assets/img/d1-497.webp" srcset="./assets/img/d1-300.webp 300w, ./assets/img/d1-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «ياقوت»</span></label><label class="pick"><input type="checkbox" name="dress" value="AV-002" data-name="فستان «زمرّد»"><img src="./assets/img/d2-497.webp" srcset="./assets/img/d2-300.webp 300w, ./assets/img/d2-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «زمرّد»</span></label><label class="pick"><input type="checkbox" name="dress" value="AV-003" data-name="فستان «نسمة»"><img src="./assets/img/d3-497.webp" srcset="./assets/img/d3-300.webp 300w, ./assets/img/d3-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «نسمة»</span></label><label class="pick"><input type="checkbox" name="dress" value="AV-004" data-name="فستان «وردة»"><img src="./assets/img/d4-497.webp" srcset="./assets/img/d4-300.webp 300w, ./assets/img/d4-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «وردة»</span></label><label class="pick"><input type="checkbox" name="dress" value="AV-005" data-name="فستان «زيتونة»"><img src="./assets/img/d5-497.webp" srcset="./assets/img/d5-300.webp 300w, ./assets/img/d5-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «زيتونة»</span></label><label class="pick"><input type="checkbox" name="dress" value="AV-006" data-name="فستان «لؤلؤة»"><img src="./assets/img/d6-497.webp" srcset="./assets/img/d6-300.webp 300w, ./assets/img/d6-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «لؤلؤة»</span></label><label class="pick"><input type="checkbox" name="dress" value="AV-007" data-name="فستان «جوري»"><img src="./assets/img/d7-497.webp" srcset="./assets/img/d7-300.webp 300w, ./assets/img/d7-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «جوري»</span></label><label class="pick"><input type="checkbox" name="dress" value="AV-008" data-name="فستان «سماء» بالكاب"><img src="./assets/img/d8-497.webp" srcset="./assets/img/d8-300.webp 300w, ./assets/img/d8-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «سماء» بالكاب</span></label><label class="pick"><input type="checkbox" name="dress" value="AV-009" data-name="فستان «ذهب»"><img src="./assets/img/d9-497.webp" srcset="./assets/img/d9-300.webp 300w, ./assets/img/d9-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «ذهب»</span></label><label class="pick"><input type="checkbox" name="dress" value="AV-010" data-name="فستان «ثلج»"><img src="./assets/img/d10-497.webp" srcset="./assets/img/d10-300.webp 300w, ./assets/img/d10-497.webp 497w" sizes="64px" width="497" height="879" alt="" loading="lazy" decoding="async"><span>فستان «ثلج»</span></label></div></fieldset>
+<p class="f"><label for="bk-note">طلبات خاصة <small>(اختياري)</small></label><textarea id="bk-note" name="note" rows="3" maxlength="600"></textarea></p>
+<p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<button class="btn green" type="submit">أرسلي الطلب</button><p class="hint">هذا طلب موعد وليس تأكيداً. نراجعه ثم نؤكده معك على واتساب.</p></form>
+<div class="done" id="booking-done" tabindex="-1" hidden></div></div></div></section>
 
-<main id="top">
-<section class="hero">
-  <div class="copy">
-    <span class="eyebrow">Aventurine Couture · <span data-t="city"></span></span>
-    <h1><span data-t="heroA"></span> <span class="rotw" id="rotw"></span></h1>
-    <p data-t="heroP"></p>
-    <div class="acts">
-      <a class="btn gold" href="#shop" data-t="heroB1"></a>
-      <a class="btn" href="#visit" data-t="heroB2"></a>
-    </div>
-  </div>
-  <div class="fig gemfig"><canvas id="gem" aria-label="A turning 3D aventurine gem with gold glints"></canvas><span class="gemhint" data-t="gemHint"></span></div>
-</section>
-
-<section class="band" id="featured">
-  <div class="wrap">
-    <div class="shophead"><h2 class="rv" data-t="featT"></h2><a class="btn" href="#shop" data-t="featB"></a></div>
-    <div class="feat" id="feat"></div>
-  </div>
-</section>
-
-<section class="band" id="collections" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="rv" data-t="colT"></h2>
-    <div class="cols" id="cols"></div>
-  </div>
-</section>
-
-<section class="band" id="shop" style="padding-top:0">
-  <div class="wrap">
-    <div class="shophead">
-      <h2 class="rv" data-t="shopT"></h2>
-      <div class="filters">
-        <label class="note" for="fColor" data-t="color"></label>
-        <select id="fColor"></select>
-      </div>
-    </div>
-    <div class="chips" id="chips"></div>
-    <div class="grid" id="grid"></div>
-    <p class="note" data-t="sample"></p>
-  </div>
-</section>
-
-<section class="band look" id="lookbook">
-  <div class="wrap">
-    <div class="shophead">
-      <div><h2 class="rv" data-t="lookT"></h2><p style="margin:8px 0 0;color:#cfdcd4" data-t="lookP"></p></div>
-      <div class="reelnav"><button type="button" id="rPrev" aria-label="Previous">‹</button><button type="button" id="rNext" aria-label="Next">›</button></div>
-    </div>
-    <div class="reel" id="reel" tabindex="0"></div>
-  </div>
-</section>
-
-<section class="band" id="order">
-  <div class="wrap">
-    <h2 class="rv" data-t="ordT"></h2>
-    <div class="steps">
-      <div class="step"><div class="pic"><img src="d6.jpg" alt="" loading="lazy"><span class="num">01</span></div><div class="tx"><b data-t="s1h"></b><span data-t="s1"></span></div></div>
-      <div class="step"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="9" fill="#0d261e" stroke="#e3cd96" stroke-width="1.5"/><rect x="40" y="20" width="40" height="80" rx="3" fill="#f3f7f4"/><rect x="44" y="28" width="26" height="10" rx="5" fill="#d7eadf"/><rect x="50" y="44" width="26" height="14" rx="5" fill="#a8d8bd"/><rect x="44" y="64" width="22" height="10" rx="5" fill="#d7eadf"/><rect x="54" y="80" width="22" height="10" rx="5" fill="#a8d8bd"/><circle cx="92" cy="26" r="12" fill="#1f7a4d"/><path d="M87 26l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num">02</span></div><div class="tx"><b data-t="s2h"></b><span data-t="s2"></span></div></div>
-      <div class="step"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M46 38a14 14 0 0 1 28 0" fill="none" stroke="#e3cd96" stroke-width="2.5"/><path d="M28 38h64l-6 72H34Z" fill="#a8d8bd" stroke="#e3cd96" stroke-width="1.5"/><path d="M48 98V72a12 12 0 0 1 24 0v26Z" fill="#1b4a3a"/><text x="60" y="92" text-anchor="middle" font-family="Gilda Display,serif" font-size="11" fill="#e3cd96">AV</text></svg><span class="num">03</span></div><div class="tx"><b data-t="s3h"></b><span data-t="s3"></span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="rv center" data-t="faqT"></h2>
-    <div class="faq" id="faqList"></div>
-  </div>
-</section>
-
-<section class="band" id="visit" style="padding-top:0">
-  <div class="wrap visit">
-    <div>
-      <h2 class="rv" data-t="visT"></h2>
-      <p data-t="visP"></p>
-      <table class="hours" id="hours"></table>
-      <a class="btn green" style="margin-top:16px" href="https://maps.app.goo.gl/bd54qsJSkGu4vmxg8" target="_blank" rel="noopener" data-t="map"></a>
-      <p class="note" data-t="visNote"></p>
-      <iframe class="map" title="Aventurine on Google Maps" src="https://maps.google.com/maps?q=33.5241258,36.2951935&amp;z=17&amp;hl=ar&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    </div>
-    <form class="book" id="book" novalidate>
-      <h3 data-t="bookT"></h3>
-      <label><span data-t="fName"></span><input id="bName" required autocomplete="name"></label>
-      <label><span data-t="fPhone"></span><input id="bPhone" type="tel" required autocomplete="tel" dir="ltr"></label>
-      <label><span data-t="fDay"></span><input id="bDay" type="date" required></label>
-      <label><span data-t="fFor"></span><select id="bFor"></select></label>
-      <label><span data-t="fNote"></span><textarea id="bNote" rows="2"></textarea></label>
-      <button class="btn green" type="submit" data-t="bookB"></button>
-      <div class="ok" id="ok" role="status"></div>
-    </form>
-  </div>
-</section>
+<section class="visit wrap"><div class="vtext"><h2>زورينا في دمشق</h2><dl><dt>العنوان</dt><dd>دمشق، سوريا</dd><dt>السبت – الخميس</dt><dd>11 صباحاً – 8 مساءً</dd><dt>الجمعة</dt><dd>مغلق</dd><dt>واتساب</dt><dd><a href="https://wa.me/963996551134?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D9%81%D9%86%D8%AA%D9%88%D8%B1%D9%8A%D9%86%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84." target="_blank" rel="noopener" data-track="whatsapp"><bdi dir="ltr">+963 996 551 134</bdi></a></dd></dl>
+<a class="btn line" href="https://maps.app.goo.gl/bd54qsJSkGu4vmxg8" target="_blank" rel="noopener">الاتجاهات على خرائط Google</a></div>
+<iframe class="map" title="موقع أفنتورين على خرائط Google" src="https://maps.google.com/maps?q=33.5241258,36.2951935&amp;z=17&amp;hl=ar&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
 </main>
-
-<footer class="band">
-  <div class="wrap">
-    <div><a class="logo" href="#top" style="color:#f3efe2"><span class="wm"><b style="font-weight:400">Av<em>en</em>turine</b><i>Couture</i></span></a><p data-t="footP"></p></div>
-    <div><h3 data-t="navCol"></h3><div id="fcols"></div></div>
-    <div><h3 data-t="follow"></h3><a href="https://www.instagram.com/aventurine.sy/" target="_blank" rel="noopener">Instagram · @aventurine.sy</a><a href="https://www.facebook.com/profile.php?id=61590476734794" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/963996551134" target="_blank" rel="noopener">WhatsApp</a><p class="note" style="color:#9fb3a8" data-t="footNote"></p></div>
-  </div>
-</footer>
-
-<dialog id="dlg" aria-labelledby="pdName">
-  <div class="pd">
-    <div class="stage">
-      <div class="views" id="views"></div>
-      <div class="view" id="view"></div>
-      <div class="thumbs" id="thumbs"></div>
-    </div>
-    <div class="info">
-      <button class="x" id="close" type="button" aria-label="Close">×</button>
-      <div><p class="note" id="pdCat" style="margin:0"></p><h2 id="pdName"></h2></div>
-      <div class="price" id="pdPrice" style="font-size:20px"></div>
-      <p id="pdDesc" style="margin:0"></p>
-      <div><p class="note" style="margin:0 0 8px" data-t="color"></p><div class="colorsel" id="pdColors"></div></div>
-      <div><p class="note" style="margin:0 0 8px" data-t="size"></p><div class="sizes" id="pdSizes"></div></div>
-      <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener" data-t="wa"></a>
-      <p class="note" id="waText" style="margin:-8px 0 0"></p>
-      <details><summary data-t="fabricH"></summary><p id="pdFabric"></p></details>
-      <details><summary data-t="fitH"></summary><p data-t="fit"></p></details>
-      <details><summary data-t="spinH"></summary><p data-t="spinP"></p><label class="up"><span data-t="spinUp"></span><input type="file" id="vid" accept="video/*"></label></details>
-    </div>
-  </div>
-</dialog>
-
-<script>
-{
-const WA="963996551134";
-const T={
-ar:{heroA:"فساتين",rot:["للسهرة","للخطوبة","للأعراس","للكوكتيل","تليق بكِ"],city:"دمشق",featT:"المجموعة المميزة",featB:"كل الفساتين",navFaq:"أسئلة",faqT:"أسئلة تتكرر",faq:[["ما المقاسات المتوفرة؟","المقاسات من XS إلى XL، ونفصّل حسب الطلب إذا احتجتِ مقاساً آخر. راسلينا على واتساب بمقاساتك."],["هل تعدّلون الفستان على مقاسي؟","نعم، التعديلات البسيطة مجانية في المحل. تعالي جرّبي القطعة ونعدّلها لتناسبك تماماً."],["كيف أعرف السعر؟","الأسعار عند الطلب. اضغطي «اطلبي عبر واتساب» على أي فستان فتصلنا رسالة بتفاصيله ونرد عليكِ بالسعر والتوفر."],["هل يوجد توصيل؟","نعم، نوصل داخل دمشق، ويمكنك الاستلام من المحل. للمحافظات الأخرى اسألينا على واتساب."],["هل أحتاج موعداً للقياس؟","لا، تستطيعين الحضور مباشرة من السبت إلى الخميس بين 11 صباحاً و8 مساءً، أو احجزي موعداً من النموذج أسفل الصفحة."],["هل يوجد عرض 360° للفساتين؟","قريباً نضيف فيديو 360° لكل فستان تديرينه بإصبعك. تابعينا على إنستغرام لتري الجديد."]],navCol:"المجموعات",navShop:"تسوّقي",navLook:"لوك بوك",navOrder:"طريقة الطلب",navVisit:"زورينا",
-heroT:"أفنتورين كوتور، فساتين عصرية من دمشق",heroP:"بوتيك في قلب دمشق. قطع سهرة وخطوبة وكوكتيل مختارة بعناية، مع قياسات وتعديلات في المحل.",heroB1:"تسوّقي المجموعة",heroB2:"احجزي موعد قياس",vPhoto:"صورة",soon:"قطع جديدة قريباً في هذه المجموعة. راسلينا على واتساب لتعرفي المتوفر في المحل.",soon360:"عرض 360° لهذا الفستان قريباً.",gemHint:"اسحبي لتدوير الحجر",
-colT:"تسوّقي حسب المناسبة",shopT:"وصل حديثاً",color:"اللون",sort:"الترتيب",size:"المقاس",all:"الكل",allC:"كل الألوان",sNew:"الأحدث",sLow:"السعر: من الأقل",sHigh:"السعر: من الأعلى",
-sample:"صور الفساتين من بوتيك أفنتورين. اسألينا عن المقاسات والألوان المتوفرة.",ask:"السعر عند الطلب",spin:"360°",new:"جديد",
-lookT:"لوك بوك الموسم",lookP:"اسحبي لتشاهدي إطلالات المجموعة.",
-ordT:"كيف تطلبين",s1h:"اختاري",s1:"اختاري الفستان واللون والمقاس من الموقع.",s2h:"راسلينا",s2:"اضغطي «اطلبي عبر واتساب» فتصلنا رسالة جاهزة بتفاصيل القطعة.",s3h:"استلمي",s3:"نرسل لك السعر ونؤكد التوفر، ثم الاستلام من المحل أو التوصيل داخل دمشق.",
-visT:"زورينا في دمشق",visP:"تعالي جرّبي القطع ونعدّلها على مقاسك. نستقبلك بموعد أو بدون موعد.",visNote:"",map:"افتحي الموقع على خرائط Google",hrsL:"ساعات العمل",hrsV:"اسألينا على واتساب",
-bookT:"احجزي موعد قياس",fName:"الاسم",fPhone:"رقم الهاتف",fDay:"اليوم المفضل",fFor:"المناسبة",fNote:"ملاحظات (اختياري)",bookB:"أرسلي الطلب",okMsg:"جاهز. اضغطي الزر لإرسال طلب الموعد إلينا عبر واتساب.",wa2:"أرسلي عبر واتساب",bookMsg:"طلب موعد قياس: {n} | {ph} | {d} | {o} | {x}",err:"الرجاء كتابة الاسم والهاتف واليوم.",
-footP:"بوتيك أفنتورين، دمشق. فساتين عصرية لكل مناسبة.",follow:"تابعينا",ig:"إنستغرام",footNote:"واتساب: ‎+963 996 551 134",
-wa:"اطلبي عبر واتساب",waMsg:"مرحباً أفنتورين، أريد الاستفسار عن: {p} | اللون: {c} | المقاس: {s}",chooseSize:"اختاري المقاس",
-fabricH:"القماش والعناية",fitH:"المقاس والتعديل",fit:"المقاسات من XS إلى XL، والتعديلات البسيطة مجانية في المحل. اسألينا عن التفصيل حسب الطلب.",
-spinH:"عرض 360° من فيديو",spinP:"صوّري الفستان على مانيكان يدور دورة كاملة ببطء، ثم يصبح الفيديو عرضاً تديره الزبونة بإصبعها. جرّبيه الآن بأحد فيديوهاتك:",spinUp:"اختاري فيديو من جهازك",
-vFront:"أمام",vBack:"خلف",vDetail:"تفاصيل",v360:"360°",hintZoom:"اضغطي للتكبير",hintSpin:"اسحبي لتدوير الفستان",days:["السبت – الخميس","الجمعة"],hrs:["11 صباحاً – 8 مساءً","مغلق"],addr:"العنوان",addrV:"دمشق، سوريا"},
-en:{heroA:"Dresses",rot:["for evenings","for engagements","for weddings","for cocktails","made for you"],city:"Damascus",featT:"Featured collection",featB:"All dresses",navFaq:"FAQ",faqT:"Questions we hear often",faq:[["What sizes do you have?","Sizes XS to XL, and we make to measure if you need another size. Send us your measurements on WhatsApp."],["Can you alter a dress to fit me?","Yes. Small alterations are free in store. Come and try the piece on and we'll fit it to you."],["How do I find out the price?","Prices are on request. Tap \"Order on WhatsApp\" on any dress and a message with its details reaches us; we reply with the price and availability."],["Do you deliver?","Yes, within Damascus, or you can collect from the boutique. For other cities, ask us on WhatsApp."],["Do I need an appointment for a fitting?","No. Walk in Saturday to Thursday, 11 AM to 8 PM, or book a time with the form at the bottom of the page."],["Can I see the dresses in 360°?","Soon: a 360° video you can turn with your finger is coming for each dress. Follow us on Instagram for new pieces."]],navCol:"Collections",navShop:"Shop",navLook:"Lookbook",navOrder:"How to order",navVisit:"Visit us",
-heroT:"Aventurine Couture, modern dresses from Damascus",heroP:"A boutique in the heart of Damascus. Evening, engagement and cocktail pieces, chosen with care, fitted and altered in store.",heroB1:"Shop the collection",heroB2:"Book a fitting",vPhoto:"Photo",soon:"New pieces coming to this collection soon. Message us on WhatsApp to ask what's in store.",soon360:"A 360° view of this dress is coming soon.",gemHint:"Drag to turn the stone",
-colT:"Shop by occasion",shopT:"New in",color:"Colour",sort:"Sort",size:"Size",all:"All",allC:"All colours",sNew:"Newest",sLow:"Price: low to high",sHigh:"Price: high to low",
-sample:"Photos of dresses at Aventurine. Ask us about available sizes and colours.",ask:"Price on request",spin:"360°",new:"New",
-lookT:"This season's lookbook",lookP:"Swipe through the looks of the collection.",
-ordT:"How to order",s1h:"Choose",s1:"Pick the dress, colour and size on the site.",s2h:"Message us",s2:"Tap \"Order on WhatsApp\" and a ready message with the details reaches us.",s3h:"Receive",s3:"We send the price and confirm stock, then you collect in store or we deliver within Damascus.",
-visT:"Visit us in Damascus",visP:"Try pieces on and we'll alter them to fit. Walk in, or book a time.",visNote:"",map:"Open in Google Maps",hrsL:"Opening hours",hrsV:"Ask us on WhatsApp",
-bookT:"Book a fitting",fName:"Name",fPhone:"Phone",fDay:"Preferred day",fFor:"Occasion",fNote:"Notes (optional)",bookB:"Send request",okMsg:"Ready. Tap the button to send your fitting request to us on WhatsApp.",wa2:"Send on WhatsApp",bookMsg:"Fitting request: {n} | {ph} | {d} | {o} | {x}",err:"Please fill in name, phone and day.",
-footP:"Aventurine boutique, Damascus. Modern dresses for every occasion.",follow:"Follow us",ig:"Instagram",footNote:"WhatsApp: +963 996 551 134",
-wa:"Order on WhatsApp",waMsg:"Hello Aventurine, I'd like to ask about: {p} | Colour: {c} | Size: {s}",chooseSize:"choose a size",
-fabricH:"Fabric and care",fitH:"Size and alterations",fit:"Sizes XS to XL; small alterations are free in store. Ask us about made-to-measure.",
-spinH:"360° view from a video",spinP:"Film the dress on a mannequin turning one full, slow circle; the video becomes a view the customer turns with a finger. Try it now with one of your videos:",spinUp:"Choose a video from your device",
-vFront:"Front",vBack:"Back",vDetail:"Detail",v360:"360°",hintZoom:"Tap to zoom",hintSpin:"Drag to turn the dress",days:["Saturday – Thursday","Friday"],hrs:["11:00 AM – 8:00 PM","Closed"],addr:"Address",addrV:"Damascus, Syria"}};
-const CATS=[
-{id:"evening",ar:"سهرة",en:"Evening",dar:"فساتين طويلة للحفلات والأعراس",den:"Long gowns for weddings and galas",c1:"#1b4a3a",c2:"#14362b",dress:{shape:"gown",col:"#1d6b52"}},
-{id:"engage",ar:"خطوبة وكتب كتاب",en:"Engagement",dar:"قطع ناعمة بألوان فاتحة",den:"Soft pieces in light tones",c1:"#efe6da",c2:"#d9cbb8",dress:{shape:"mermaid",col:"#f1ece2"}},
-{id:"cocktail",ar:"كوكتيل",en:"Cocktail",dar:"فساتين ميدي وقصيرة",den:"Midi and short dresses",c1:"#5a1f2e",c2:"#3a1220",dress:{shape:"midi",col:"#9b2f45"}},
-{id:"modest",ar:"محتشم عصري",en:"Modern modest",dar:"أكمام طويلة وقصّات واسعة",den:"Long sleeves, flowing cuts",c1:"#2b3550",c2:"#1a2238",dress:{shape:"cape",col:"#4a5f8f",sleeve:1}}];
-const COL={red:["#c8102e","أحمر","Red"],mint:["#a8dcc8","نعناعي","Mint"],aqua:["#a9d6dc","أزرق مائي","Aqua"],silver:["#c9ccd3","فضي","Silver"],sky:["#7fa3d9","أزرق سماوي","Sky blue"],emerald:["#1d6b52","زمردي","Emerald"],ivory:["#f1ece2","عاجي","Ivory"],wine:["#9b2f45","نبيذي","Wine"],navy:["#2f3f6b","كحلي","Navy"],gold:["#c9a24a","ذهبي","Gold"],black:["#1c1c1f","أسود","Black"],blush:["#e6b8b3","وردي","Blush"],sage:["#9fb8a2","أخضر فاتح","Sage"]};
-const P=[
-{id:1,cat:"evening",img:["d1.jpg"],ar:"فستان «ياقوت»",en:"Yaqout Gown",cols:["red"],n:1,fab:["ساتان، دانتيل مطرّز بالترتر. تنظيف جاف فقط.", "Satin and sequin-embroidered lace. Dry clean only."],d:["فستان سهرة من الساتان الأحمر الفاخر، بصدر كورسيه من الدانتيل المطرّز بالترتر وقصة ضيقة تنساب حتى الأرض، مع ذيل جانبي طويل يضيف حضوراً ملكياً في كل خطوة.", "An evening gown in rich red satin, with a sequin-embroidered lace corset bodice and a fitted line to the floor, finished with a long side overskirt that moves with every step."]},
-{id:2,cat:"evening",img:["d2.jpg"],ar:"فستان «زمرّد»",en:"Zumurrud Ball Gown",cols:["emerald"],n:1,fab:["ساتان ثقيل، صدر مطرّز بالخرز. تنظيف جاف فقط.", "Heavy satin with a beaded bodice. Dry clean only."],d:["فستان منفوش من الساتان الزمردي اللامع، بصدر كورسيه مطرّز بالخرز وكسرات ناعمة عند الخصر، وتنورة واسعة بذيل طويل لإطلالة أميرية في الأعراس والحفلات.", "A full ball gown in glossy emerald satin, with a beaded corset bodice, soft pleats at the waist and a wide skirt with a long train, made for weddings and galas."]},
-{id:3,cat:"engage",img:["d3.jpg"],ar:"فستان «نسمة»",en:"Nasma Halter Dress",cols:["mint"],n:1,fab:["دانتيل وشيفون. تنظيف جاف.", "Lace and chiffon. Dry clean."],d:["فستان ناعم بلون النعناع، صدره من الدانتيل المطرّز بقصة هالتر عند الرقبة، وتنورة شيفون خفيفة تتدفق بثنيات جانبية. مثالي للخطوبة وكتب الكتاب والسهرات الصيفية.", "A soft mint dress with an embroidered lace halter bodice and a light chiffon skirt gathered at the side. Lovely for engagements, katb kitab and summer evenings."]},
-{id:4,cat:"engage",img:["d4.jpg"],ar:"فستان «وردة»",en:"Warda Satin Gown",cols:["blush"],n:1,fab:["ساتان لامع. تنظيف جاف فقط.", "Glossy satin. Dry clean only."],d:["فستان من الساتان الوردي اللامع بقصة حورية، بصدر على شكل قلب وثنيات ملفوفة تحدد الخصر وتنساب بنعومة حتى الذيل. أنثوي وراقٍ لحفلات الخطوبة والمناسبات.", "A glossy blush satin mermaid gown with a sweetheart neckline and wrapped draping that shapes the waist and falls softly into the train. Feminine and refined for engagements and occasions."]},
-{id:5,cat:"evening",img:["d5.jpg"],ar:"فستان «زيتونة»",en:"Zaytouna Beaded Gown",cols:["sage"],n:1,fab:["تول مطرّز بالكريستال والخرز. تنظيف جاف فقط.", "Tulle with crystal and bead embroidery. Dry clean only."],d:["فستان سهرة بلون أخضر زيتي، مطرّز بالكامل بالكريستال والخرز اللامع، بقصة ضيقة وصدر بتفصيل متموج، ولوحة شبك متلألئة في المنتصف تمنحه بريقاً مع كل حركة.", "A sage evening gown embroidered all over with crystals and beads, with a fitted cut, a scalloped bodice and a shimmering mesh panel down the front that catches the light as you move."]},
-{id:6,cat:"engage",img:["d6.jpg"],ar:"فستان «لؤلؤة»",en:"Loulwa Lace Gown",cols:["aqua"],n:1,fab:["دانتيل وتول مع بطانة. تنظيف جاف.", "Lace and tulle, lined. Dry clean."],d:["فستان من الدانتيل بلون أزرق مائي هادئ، بصدر كورسيه شفاف بأضلاع ظاهرة وثنية ناعمة عند الخصر، وقصة حورية تنتهي بذيل خفيف. رقيق ومميز للخطوبة.", "A calm aqua lace gown with a sheer boned corset bodice, a soft drape at the hip and a mermaid cut ending in a light train. Delicate and special for an engagement."]},
-{id:7,cat:"evening",img:["d7.jpg"],ar:"فستان «جوري»",en:"Jouri Puff-Sleeve Gown",cols:["red"],n:1,fab:["تول مطرّز بالترتر، أكمام ساتان. تنظيف جاف فقط.", "Sequin-beaded tulle with satin sleeves. Dry clean only."],d:["فستان أحمر جريء مطرّز بالترتر بخطوط طولية لامعة، بأكمام منفوخة من الساتان تسقط عن الكتفين وصدر على شكل قلب، وقصة ضيقة تنتهي بذيل خفيف.", "A bold red gown beaded in shimmering vertical lines, with satin puff sleeves worn off the shoulder, a sweetheart neckline and a fitted cut with a light train."]},
-{id:8,cat:"evening",img:["d8.jpg", "d11.jpg", "d12.jpg"],ar:"فستان «سماء» بالكاب",en:"Samaa Cape Gown",cols:["sky"],n:1,fab:["تول مطرّز بالكريستال واللؤلؤ، كاب شيفون. تنظيف جاف فقط.", "Crystal and pearl embroidered tulle, chiffon cape. Dry clean only."],d:["فستان أزرق فاتح مطرّز بالكامل بالكريستال واللؤلؤ، بصدر كورسيه شفاف وفتحة أنيقة عند الصدر، مع كاب من الشيفون ينسدل من الكتف حتى الأرض. قطعة سهرة لا تُنسى.", "A light blue gown embroidered all over with crystals and pearls, with a sheer corset bodice, an elegant keyhole at the neckline and a chiffon cape falling from the shoulder to the floor. An unforgettable evening piece."]},
-{id:9,cat:"engage",img:["d9.jpg"],ar:"فستان «ذهب»",en:"Dhahab Gown",cols:["gold"],n:1,fab:["تطريز ذهبي على تول، ذيل ساتان. تنظيف جاف فقط.", "Gold embroidery on tulle with a satin overskirt. Dry clean only."],d:["فستان عاجي مطرّز بأوراق ذهبية لامعة، بأكمام منسدلة عن الكتفين وقصة ضيقة، مع ذيل من الساتان العاجي ينفتح من الجانب. فخم ودافئ لكتب الكتاب والخطوبة.", "An ivory gown embroidered with shimmering gold leaves, with off-shoulder sleeves, a fitted cut and an ivory satin overskirt opening at the side. Luxurious and warm for katb kitab and engagements."]},
-{id:10,cat:"engage",img:["d10.jpg"],ar:"فستان «ثلج»",en:"Thalj Tulle Gown",cols:["silver"],n:1,fab:["طبقات تول، تطريز كريستال. تنظيف جاف فقط.", "Layered tulle with crystal embroidery. Dry clean only."],d:["فستان من التول الفضي بطبقات منفوشة ناعمة، بصدر على شكل قلب مطرّز بالكريستال والخرز يتلألأ نزولاً على التنورة. إطلالة حالمة للخطوبة وكتب الكتاب.", "A silver tulle gown with soft layered volume and a sweetheart bodice embroidered with crystals and beads that sparkle down into the skirt. A dreamy look for engagements and katb kitab."]}];
-let FEAT=[8,2,1,9,5];
-const L={l:"ar"};try{L.l=localStorage.getItem("av-lang")||"ar"}catch(e){}
-const tr=k=>T[L.l][k];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let uid=0;
-// draw a dress: shape, colour, view (front/back), squeeze for 360
-function dress(o){
-  const c=o.col,id="g"+(uid++),back=o.view==="back",sx=o.sx??1;
-  const skirt={gown:"M70 150 C60 220 30 320 18 392 L182 392 C170 320 140 220 130 150Z",
-    mermaid:"M74 150 C70 220 78 290 84 320 C70 350 40 380 26 394 L174 394 C160 380 130 350 116 320 C122 290 130 220 126 150Z",
-    midi:"M72 150 C64 200 50 250 42 290 L158 290 C150 250 136 200 128 150Z",
-    cape:"M70 150 C58 220 34 320 22 392 L178 392 C166 320 142 220 130 150Z",
-    slip:"M74 150 C72 230 64 320 58 394 L142 394 C136 320 128 230 126 150Z"}[o.shape];
-  const neck=back?"M78 62 L100 120 L122 62":(o.shape==="midi"&&!o.sleeve?"M76 70 L124 58":"M80 60 Q100 84 120 60");
-  const sleeve=o.sleeve?`<path d="M74 64 C58 70 50 110 44 170 L56 172 C62 128 68 100 76 92Z M126 64 C142 70 150 110 156 170 L144 172 C138 128 132 100 124 92Z" fill="url(#${id})" opacity="${o.shape==="cape"?.7:.92}"/>`:(o.shape==="slip"?`<path d="M80 62 L84 30 M120 62 L116 30" stroke="${c}" stroke-width="1.6"/>`:"");
-  const sparkle=o.shape==="mermaid"||o.shape==="gown"?Array.from({length:14},(_,i)=>{let s=(i+3)*16807%2147483647;const x=50+(s%100),y=200+((s>>3)%170);return `<circle cx="${x}" cy="${y}" r="1" fill="#fff" opacity=".55"/>`}).join(""):"";
-  return `<svg class="dress" viewBox="0 0 200 420" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${c}" style="filter:brightness(1.2)"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="#000" stop-opacity=".0"/></linearGradient><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
-  <ellipse cx="100" cy="404" rx="70" ry="7" fill="#000" opacity=".18"/>
-  <g transform="translate(100 0) scale(${sx} 1) translate(-100 0)">
-  <path d="M96 4 h8 v22 h-8Z" fill="#8a7a5a"/><path d="M86 26 h28 l-4 10 h-20Z" fill="#b5a27a"/>
-  ${sleeve}
-  <path d="M76 60 C74 90 72 120 70 150 L130 150 C128 120 126 90 124 60 C116 56 84 56 76 60Z" fill="${c}"/>
-  <path d="${skirt}" fill="${c}"/>
-  <path d="M76 60 C74 90 72 120 70 150 L130 150 C128 120 126 90 124 60 C116 56 84 56 76 60Z M${skirt.slice(1)}" fill="url(#${id}s)"/>
-  <path d="${neck}" fill="none" stroke="#00000044" stroke-width="1.4"/>
-  <path d="M70 150 H130" stroke="#00000030" stroke-width="2"/>
-  ${back?`<path d="M100 120 V150" stroke="#00000040"/><circle cx="100" cy="128" r="1.4" fill="#0006"/><circle cx="100" cy="138" r="1.4" fill="#0006"/>`:""}
-  ${sparkle}
-  </g></svg>`;
-}
-const swatchCol=k=>COL[k][0];
-// hero scene
-function hero(){
-  const s=document.getElementById("heroFig");let g="";let seed=7;
-  for(let i=0;i<70;i++){seed=seed*16807%2147483647;const x=seed%600;seed=seed*16807%2147483647;const y=seed%520;const r=(seed%3)+.6;g+=`<circle class="${i%3?"":"tw"}" style="animation-delay:${(i%9)*.35}s" cx="${x}" cy="${y}" r="${r}" fill="#e8cf8a" opacity=".55"/>`}
-  s.innerHTML=`<svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="hl" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#2f8a68"/><stop offset="1" stop-color="#0f4d3a"/></radialGradient><linearGradient id="fl" y1="0" y2="1"><stop offset="0" stop-color="#0a3528"/><stop offset="1" stop-color="#062419"/></linearGradient></defs>
-  <rect width="600" height="520" fill="url(#hl)"/>${g}
-  <path d="M120 520 V150 Q300 10 480 150 V520" fill="none" stroke="#e8cf8a" stroke-width="2" opacity=".6"/>
-  <path d="M140 520 V160 Q300 34 460 160 V520" fill="#ffffff0c"/>
-  <rect y="440" width="600" height="80" fill="url(#fl)"/><ellipse cx="300" cy="446" rx="120" ry="14" fill="#0b2a20"/><ellipse cx="300" cy="440" rx="112" ry="10" fill="#c9a24a" opacity=".7"/>
-  <g transform="translate(219 96) scale(.81)">${dress({shape:"mermaid",col:"#1d7a5a"}).replace(/<svg[^>]*>|<\/svg>/g,"")}</g></svg>`;
-}
-let cat="all",colF="all",sortF="new",cur=null,mode="front",selC=null,selS=null,angle=0,vidURL=null;
-function render(){
-  document.documentElement.lang=L.l;document.documentElement.dir=L.l==="ar"?"rtl":"ltr";
-  document.getElementById("lang").textContent=L.l==="ar"?"English":"العربية";
-  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=tr(e.dataset.t)});
-  document.getElementById("cols").innerHTML=CATS.map(c=>`<button class="col" type="button" data-cat="${c.id}" style="--c1:${c.c1};--c2:${c.c2}"><div class="art">${dress({...c.dress})}</div><div class="t"><h3>${c[L.l]}</h3><span>${L.l==="ar"?c.dar:c.den}</span></div></button>`).join("");
-  document.getElementById("fcols").innerHTML=CATS.map(c=>`<a href="#shop" data-cat="${c.id}">${c[L.l]}</a>`).join("");
-  document.getElementById("chips").innerHTML=[{id:"all",[L.l]:tr("all")},...CATS].map(c=>`<button class="chip" type="button" data-chip="${c.id}" aria-pressed="${cat===c.id}">${c[L.l]}</button>`).join("");
-  const fc=document.getElementById("fColor");fc.innerHTML=`<option value="all">${tr("allC")}</option>`+Object.keys(COL).map(k=>`<option value="${k}">${COL[k][L.l==="ar"?1:2]}</option>`).join("");fc.value=colF;
-  document.getElementById("bFor").innerHTML=CATS.map(c=>`<option>${c[L.l]}</option>`).join("");
-  document.getElementById("hours").innerHTML=`<tr><td>${tr("addr")}</td><td>${tr("addrV")}</td></tr>${tr("days").map((d,i)=>`<tr><td>${d}</td><td>${tr("hrs")[i]}</td></tr>`).join("")}<tr><td>WhatsApp</td><td dir="ltr">+963 996 551 134</td></tr>`;
-  grid();reel();feat();faq();rot(true);words();if(cur)openP(cur,true);
-}
-function feat(){
-  const ids=FEAT.filter(id=>P.some(x=>x.id===id&&x.img&&x.img.length));
-  document.getElementById("feat").innerHTML=ids.map((id,i)=>{const p=P.find(x=>x.id===id);return `<button class="fc${i===0?" big":""}" type="button" data-p="${p.id}"><img src="${p.img[0]}" alt="${esc(p[L.l])}" loading="lazy"><span class="cap"><span><small>${CATS.find(c=>c.id===p.cat)[L.l]}</small><h3>${esc(p[L.l])}</h3></span><span class="go" aria-hidden="true">→</span></span></button>`}).join("");
-}
-function faq(){
-  document.getElementById("faqList").innerHTML=tr("faq").map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-}
-let rotI=0,rotT=null;
-function rot(reset){
-  const box=document.getElementById("rotw"),W=tr("rot");
-  if(reset){rotI=0;box.innerHTML=W.map((w,i)=>`<b class="${i===0?"on":""}">${esc(w)}</b>`).join("");clearInterval(rotT);
-    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)rotT=setInterval(()=>rot(),2600);return}
-  const b=box.children,old=b[rotI];old.className="out";setTimeout(()=>{if(old.className==="out")old.className=""},700);
-  rotI=(rotI+1)%b.length;b[rotI].className="on";
-}
-const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.3}):null;
-function words(){
-  document.querySelectorAll("h2.rv").forEach(h=>{const t=h.textContent;h.setAttribute("aria-label",t);h.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(" ");if(io&&!h.classList.contains("in"))io.observe(h);else h.classList.add("in")});
-}
-function grid(){
-  let list=P.filter(p=>(cat==="all"||p.cat===cat)&&(colF==="all"||p.cols.includes(colF)));
-  if(sortF==="low")list.sort((a,b)=>a.price-b.price);if(sortF==="high")list.sort((a,b)=>b.price-a.price);if(sortF==="new")list.sort((a,b)=>b.n-a.n);
-  document.getElementById("grid").innerHTML=list.length?list.map(p=>`<button class="card" type="button" data-p="${p.id}"><div class="ph">${(p.img?`<img class="photo" src="${p.img[0]}" alt="${esc(p[L.l])}" loading="lazy">`:dress({shape:p.shape,col:swatchCol(colF!=="all"?colF:p.cols[0]),sleeve:p.sleeve}))}${p.n?`<span class="tag">${tr("new")}</span>`:""}${p.img?"":`<span class="spin">${tr("spin")}</span>`}</div><h3>${p[L.l]}</h3><p class="desc">${esc(p.d[L.l==="ar"?0:1])}</p><div class="meta"><span>${CATS.find(c=>c.id===p.cat)[L.l]}</span><span class="price">${tr("ask")}</span></div><div class="sws">${p.cols.map(k=>`<i class="sw" style="background:${swatchCol(k)}"></i>`).join("")}</div></button>`).join(""):`<p class="empty">${tr("soon")}</p>`;
-}
-function reel(){
-  const looks=P.flatMap(p=>p.img.map((src,i)=>[p,src,i]));
-  document.getElementById("reel").innerHTML=looks.map(([p,src,i])=>`<figure><button class="art lk" type="button" data-p="${p.id}" style="padding:0;border:0;width:100%;background:#0002"><img src="${src}" alt="${esc(p[L.l])}" loading="lazy"></button><figcaption>${esc(p[L.l])}</figcaption></figure>`).join("");
-}
-const dlg=document.getElementById("dlg");
-function openP(p,keep){
-  cur=p;if(!keep){selC=p.cols[0];selS=null;mode=p.img?"p0":"front";angle=0}
-  document.getElementById("pdCat").textContent=CATS.find(c=>c.id===p.cat)[L.l];
-  document.getElementById("pdName").textContent=p[L.l];
-  document.getElementById("pdPrice").textContent=tr("ask");
-  document.getElementById("pdDesc").textContent=p.d[L.l==="ar"?0:1];
-  document.getElementById("pdFabric").textContent=p.fab[L.l==="ar"?0:1];
-  document.getElementById("pdColors").innerHTML=p.cols.map(k=>`<button type="button" data-c="${k}" aria-label="${COL[k][L.l==="ar"?1:2]}" aria-pressed="${k===selC}" style="background:${swatchCol(k)}"></button>`).join("");
-  document.getElementById("pdSizes").innerHTML=["XS","S","M","L","XL"].map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===selS}">${s}</button>`).join("");
-  const VV=p.img?[...p.img.map((_,i)=>"p"+i),"detail","360"]:["front","back","detail","360"];const lab=v=>v[0]==="p"?(v==="p0"?tr("vFront"):tr("vPhoto")+" "+(+v.slice(1)+1)):tr("v"+(v==="360"?"360":v[0].toUpperCase()+v.slice(1)));document.getElementById("views").innerHTML=VV.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===mode}">${lab(v)}</button>`).join("");
-  document.getElementById("thumbs").innerHTML=VV.filter(v=>v!=="360").map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===mode}" aria-label="${lab(v)}">${p.img?`<img src="${p.img[v[0]==="p"?+v.slice(1):0]}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px;${v==="detail"?"transform:scale(2);transform-origin:50% 28%":""}">`:dress({shape:p.shape,col:swatchCol(selC),sleeve:p.sleeve,view:v==="back"?"back":"front"})}</button>`).join("");
-  view();wa();if(!dlg.open)dlg.showModal();
-}
-function view(){
-  const v=document.getElementById("view"),p=cur,col=swatchCol(selC);
-  v.className="view"+(mode==="360"?" spinv":" zoom");
-  if(mode==="360"){
-    if(vidURL){v.innerHTML=`<video id="sv" src="${vidURL}" muted playsinline preload="auto"></video><span class="hint">${tr("hintSpin")}</span>`;return}
-    if(p.img){v.innerHTML=`<img class="photo" src="${p.img[0]}" alt="" style="opacity:.35"><span class="hint" style="white-space:normal;text-align:center;width:min(90%,340px)">${tr("soon360")}</span>`;return}
-    const a=((angle%360)+360)%360,sx=Math.max(.18,Math.abs(Math.cos(a*Math.PI/180)));
-    v.innerHTML=dress({shape:p.shape,col,sleeve:p.sleeve,view:a>90&&a<270?"back":"front",sx})+`<span class="dial">${Math.round(a)}°</span><span class="hint">${tr("hintSpin")}</span>`;
-  }else{
-    if(p.img){v.innerHTML=`<img class="photo" src="${p.img[mode[0]==="p"?+mode.slice(1):0]}" alt="${esc(p[L.l])}"><span class="hint">${tr("hintZoom")}</span>`;if(mode==="detail"){v.classList.add("on");v.querySelector("img").style.transformOrigin="50% 28%"}return}
-    v.innerHTML=dress({shape:p.shape,col,sleeve:p.sleeve,view:mode==="back"?"back":"front"})+`<span class="hint">${tr("hintZoom")}</span>`;
-    if(mode==="detail"){v.classList.add("on");v.querySelector("svg").style.transformOrigin="50% 30%"}
-  }
-}
-function wa(){
-  const msg=tr("waMsg").replace("{p}",cur[L.l]).replace("{c}",COL[selC][L.l==="ar"?1:2]).replace("{s}",selS||tr("chooseSize"));
-  document.getElementById("waBtn").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
-  document.getElementById("waText").textContent="WhatsApp: +963 996 551 134";
-}
-document.addEventListener("click",e=>{
-  const t=e.target.closest("button,a");if(!t)return;
-  if(t.id==="lang"){L.l=L.l==="ar"?"en":"ar";try{localStorage.setItem("av-lang",L.l)}catch(_){}render();return}
-  if(t.dataset.cat){cat=t.dataset.cat;render();if(t.tagName==="BUTTON")document.getElementById("shop").scrollIntoView();return}
-  if(t.dataset.chip){cat=t.dataset.chip;render();return}
-  if(t.dataset.p){openP(P.find(p=>p.id==t.dataset.p));return}
-  if(t.dataset.v){mode=t.dataset.v;openP(cur,true);return}
-  if(t.dataset.c){selC=t.dataset.c;openP(cur,true);return}
-  if(t.dataset.s){selS=t.dataset.s;openP(cur,true);return}
-  if(t.id==="close"){dlg.close();return}
-  if(t.id==="rPrev"||t.id==="rNext"){const r=document.getElementById("reel");const d=(t.id==="rNext"?1:-1)*(L.l==="ar"?-1:1);r.scrollBy({left:d*r.clientWidth*.8,behavior:"smooth"})}
-});
-dlg.addEventListener("close",()=>{cur=null});
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-document.getElementById("fColor").addEventListener("change",e=>{colF=e.target.value;grid()});
-
-// zoom + drag-to-spin
-const vw=document.getElementById("view");let drag=null;
-vw.addEventListener("click",e=>{if(mode==="360"||(mode==="detail"&&!cur.img))return;const s=vw.querySelector("svg.dress,img.photo");if(!s)return;const r=vw.getBoundingClientRect();s.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;vw.classList.toggle("on")});
-vw.addEventListener("pointermove",e=>{if(mode!=="360"&&vw.classList.contains("on")){const s=vw.querySelector("svg.dress,img.photo"),r=vw.getBoundingClientRect();s.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`}});
-vw.addEventListener("pointerdown",e=>{if(mode!=="360")return;drag={x:e.clientX,a:angle};vw.setPointerCapture(e.pointerId)});
-vw.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;angle=drag.a+dx*.9;
-  const v=document.getElementById("sv");if(v&&v.duration){const f=(((angle%360)+360)%360)/360;v.currentTime=f*v.duration}else view()});
-vw.addEventListener("pointerup",()=>{drag=null});vw.addEventListener("pointercancel",()=>{drag=null});
-document.addEventListener("keydown",e=>{if(dlg.open&&mode==="360"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){angle+=e.key==="ArrowRight"?15:-15;const v=document.getElementById("sv");if(v&&v.duration)v.currentTime=((((angle%360)+360)%360)/360)*v.duration;else view()}});
-document.getElementById("vid").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(vidURL)URL.revokeObjectURL(vidURL);vidURL=URL.createObjectURL(f);mode="360";openP(cur,true)});
-// booking form
-const td=new Date();document.getElementById("bDay").min=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,"0")}-${String(td.getDate()).padStart(2,"0")}`;
-document.getElementById("book").addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("bName").value.trim(),ph=document.getElementById("bPhone").value.trim(),d=document.getElementById("bDay").value;const ok=document.getElementById("ok");
-  ok.classList.add("show");if(!n||!ph||!d){ok.textContent=tr("err");return}
-  const m=tr("bookMsg").replace("{n}",n).replace("{ph}",ph).replace("{d}",d).replace("{o}",document.getElementById("bFor").value).replace("{x}",document.getElementById("bNote").value.trim());
-  ok.innerHTML=`${esc(tr("okMsg"))} <a class="btn wa" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}">${esc(tr("wa2"))}</a>`;});
-render();
-// content edited from the dashboard lives in data.json
-fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(D=>{
-  if(!D||!Array.isArray(D.dresses))return;
-  P.splice(0,P.length,...D.dresses.filter(d=>d.img&&d.img.length).map((d,i)=>({...d,cols:d.cols&&d.cols.length?d.cols:["ivory"],d:d.d||["",""],fab:d.fab||["",""],shape:"gown"})));
-  if(Array.isArray(D.featured))FEAT=D.featured;
-  if(D.faq){T.ar.faq=D.faq.ar||T.ar.faq;T.en.faq=D.faq.en||T.en.faq}
-  if(D.info){const I=D.info;if(I.addr){T.ar.addrV=I.addr[0];T.en.addrV=I.addr[1]}if(I.days){T.ar.days=I.days.ar;T.en.days=I.days.en}if(I.hrs){T.ar.hrs=I.hrs.ar;T.en.hrs=I.hrs.en}}
-  render();
-}).catch(()=>{});
-// header shrinks on scroll
-const hd=document.querySelector("header");const onS=()=>hd.classList.toggle("sm",scrollY>60);addEventListener("scroll",onS,{passive:true});onS();
-// golden light where the visitor clicks
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  addEventListener("pointerdown",e=>{
-    const b=document.createElement("div");b.className="burst";b.style.left=e.clientX+"px";b.style.top=e.clientY+"px";
-    let h='<i class="glow"></i><i class="ring"></i>';
-    for(let i=0;i<8;i++){const a=i/8*6.283+Math.random()*.5,r=18+Math.random()*20;h+=`<i class="sp" style="--x:${(Math.cos(a)*r).toFixed(1)}px;--y:${(Math.sin(a)*r).toFixed(1)}px;animation-delay:${(Math.random()*.08).toFixed(2)}s"></i>`}
-    b.innerHTML=h;(dlg.open?dlg:document.body).appendChild(b);setTimeout(()=>b.remove(),950);
-    dispatchEvent(new CustomEvent("avflash"));
-  },{passive:true});
-  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
-    const cg=document.createElement("div");cg.className="cursorglow";document.body.appendChild(cg);
-    addEventListener("pointermove",e=>{cg.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cg.style.opacity=1},{passive:true});
-    document.addEventListener("pointerleave",()=>{cg.style.opacity=0});
-  }
-}
-}
-</script>
-<script src="three.min.js"></script>
-<script>
-{
-const cv=document.getElementById("gem");
-if(window.THREE&&cv){
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,.4,7.2);cam.lookAt(0,0,0);
-// brilliant-cut profile, lathed with few segments for facets
-const prof=[[0,-1.55],[1.42,.12],[1.5,.28],[.92,.86],[0,.92]].map(([x,y])=>new THREE.Vector2(x,y));
-const geo=new THREE.LatheGeometry(prof,10);
-const mat=new THREE.MeshPhysicalMaterial({color:0x1f7a58,emissive:0x041a12,metalness:.25,roughness:.18,clearcoat:1,clearcoatRoughness:.05,flatShading:true,transparent:true,opacity:.8,side:THREE.DoubleSide});
-const gem=new THREE.Group();gem.add(new THREE.Mesh(geo,mat));
-const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo,1),new THREE.LineBasicMaterial({color:0xe3cd96,transparent:true,opacity:.45}));gem.add(edges);
-// gold glints inside the stone
-const N=420,pos=new Float32Array(N*3);let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-for(let i=0;i<N;i++){const y=-1.3+rnd()*2.1,r=(y<.12?(y+1.55)/1.67*1.3:1.3-(y-.12)*.6)*Math.sqrt(rnd()),a=rnd()*6.283;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=y;pos[i*3+2]=Math.sin(a)*r}
-const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
-const pm=new THREE.PointsMaterial({color:0xf3d98f,size:.06,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false});
-gem.add(new THREE.Points(pg,pm));
-gem.rotation.x=.32;sc.add(gem);
-// thin gold orbit ring
-const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.012,8,160),new THREE.MeshStandardMaterial({color:0xc4a265,metalness:1,roughness:.3}));ring.rotation.x=1.25;sc.add(ring);
-// floating dust
-const D=140,dp=new Float32Array(D*3);for(let i=0;i<D;i++){dp[i*3]=(rnd()-.5)*9;dp[i*3+1]=(rnd()-.5)*6;dp[i*3+2]=(rnd()-.5)*4-1}
-const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(dp,3));
-const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xe3cd96,size:.03,transparent:true,opacity:.6}));sc.add(dust);
-sc.add(new THREE.AmbientLight(0xbfe8d4,.3));
-const k=new THREE.DirectionalLight(0xffffff,.9);k.position.set(3,4,5);sc.add(k);
-const g1=new THREE.PointLight(0xe8c878,2.2,20);g1.position.set(-3,1,3);sc.add(g1);
-const g2=new THREE.PointLight(0xa8d8bd,.9,20);g2.position.set(3,-2,2);sc.add(g2);
-const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.9?10.5:7.2;cam.updateProjectionMatrix()};
-const ro=new ResizeObserver(fit);ro.observe(cv);fit();
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let vy=still?0:.004,drag=null,t=0;
-cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};gem.rotation.y+=dx*.01;gem.rotation.x=Math.max(-.6,Math.min(1,gem.rotation.x+dy*.006));vy=dx*.0006});
-const up=()=>{drag=null;if(!still)vy=Math.sign(vy||1)*Math.max(.004,Math.min(Math.abs(vy),.03))};
-cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-let flash=0;addEventListener("avflash",()=>{flash=1});
-const loop=()=>{t+=.016;if(flash>0)flash=Math.max(0,flash-.025);g1.intensity=2.2+flash*4;edges.material.opacity=.45+flash*.5;if(!drag){gem.rotation.y+=vy;if(Math.abs(vy)>.004)vy*=.97}
-  if(!still){gem.position.y=Math.sin(t*.8)*.08;ring.rotation.z+=.0015;dust.rotation.y+=.0006;pm.size=.045+Math.sin(t*2.3)*.012;g1.position.x=Math.sin(t*.5)*3.5}
-  R.render(sc,cam);requestAnimationFrame(loop)};loop();
-}else if(cv){cv.parentElement.style.background="#1b4a3a"}
-}
-</script>
+<footer><div class="wrap foot"><div class="fbrand"><svg class="mono" viewBox="0 0 30 38" aria-hidden="true"><path d="M2 37V15a13 13 0 0 1 26 0v22Z" fill="#a8d8bd" stroke="#fff" stroke-width="1.6"/><text x="15" y="30" text-anchor="middle" font-family="Gilda Display,serif" font-size="13" fill="#14362b">AV</text></svg><span class="wm" dir="ltr"><b>Av<em>en</em>turine</b><i>Couture</i></span><p>دمشق، سوريا</p></div>
+<div><h2>تصفّحي</h2><ul><li><a href="./collections/evening/">سهرة</a></li><li><a href="./collections/engagement/">خطوبة وكتب كتاب</a></li><li><a href="./collections/signature/">المجموعة المميزة</a></li><li><a href="./collections/new-arrivals/">وصل حديثاً</a></li><li><a href="./lookbook/">لوك بوك</a></li><li><a href="./finder/">اختاري فستانك</a></li></ul></div>
+<div><h2>مساعدة</h2><ul><li><a href="./appointment/">احجزي موعداً</a></li><li><a href="./faq/">أسئلة متكررة</a></li><li><a href="./contact/">تواصلي معنا</a></li><li><a href="./story/">قصتنا</a></li></ul></div>
+<div><h2>تابعينا</h2><ul><li><a href="https://www.instagram.com/aventurine.sy/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61590476734794" rel="noopener" target="_blank">Facebook</a></li><li><a href="https://wa.me/963996551134?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D9%81%D9%86%D8%AA%D9%88%D8%B1%D9%8A%D9%86%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84." rel="noopener" target="_blank" data-track="whatsapp">واتساب <bdi dir="ltr">+963 996 551 134</bdi></a></li></ul></div></div></footer>
 </body>
 </html>

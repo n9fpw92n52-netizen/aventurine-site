@@ -1,4 +1,656 @@
 {
+ "version": 2,
+ "site": {
+  "baseUrl": "https://n9fpw92n52-netizen.github.io/aventurine-site/",
+  "english": true,
+  "whatsapp": "963996551134",
+  "phoneText": "+963 996 551 134",
+  "instagram": "https://www.instagram.com/aventurine.sy/",
+  "facebook": "https://www.facebook.com/profile.php?id=61590476734794",
+  "address": {
+   "ar": "دمشق، سوريا",
+   "en": "Damascus, Syria"
+  },
+  "mapUrl": "https://maps.app.goo.gl/bd54qsJSkGu4vmxg8",
+  "lat": 33.5241258,
+  "lng": 36.2951935,
+  "hours": {
+   "0": [
+    "11:00",
+    "20:00"
+   ],
+   "1": [
+    "11:00",
+    "20:00"
+   ],
+   "2": [
+    "11:00",
+    "20:00"
+   ],
+   "3": [
+    "11:00",
+    "20:00"
+   ],
+   "4": [
+    "11:00",
+    "20:00"
+   ],
+   "5": null,
+   "6": [
+    "11:00",
+    "20:00"
+   ]
+  },
+  "seo": {
+   "title": {
+    "ar": "أفنتورين كوتور | فساتين سهرة وخطوبة في دمشق",
+    "en": "Aventurine Couture | Evening and engagement dresses in Damascus"
+   },
+   "description": {
+    "ar": "بوتيك أفنتورين في دمشق: فساتين سهرة وخطوبة عصرية. تصفّحي المجموعة واحجزي موعداً أو راسلينا على واتساب.",
+    "en": "Aventurine is a dress boutique in Damascus with modern evening and engagement dresses. Browse the collection, book an appointment or message us on WhatsApp."
+   },
+   "image": "d2"
+  },
+  "backend": {
+   "url": "",
+   "key": ""
+  }
+ },
+ "home": {
+  "headline": {
+   "ar": "فساتين",
+   "en": "Dresses"
+  },
+  "words": {
+   "ar": [
+    "للسهرة",
+    "للخطوبة",
+    "للأعراس"
+   ],
+   "en": [
+    "for evenings",
+    "for engagements",
+    "for weddings"
+   ]
+  },
+  "intro": {
+   "ar": "بوتيك في دمشق لفساتين السهرة والخطوبة العصرية. شاهديها هنا، ثم تعالي وجرّبيها.",
+   "en": "A Damascus boutique for modern evening and engagement dresses. See them here, then come and try them on."
+  },
+  "heroImage": "cut1",
+  "heroDress": 1,
+  "gem": true,
+  "banner": {
+   "on": false,
+   "text": {
+    "ar": "",
+    "en": ""
+   },
+   "link": ""
+  },
+  "featured": [
+   "evening",
+   "engagement"
+  ],
+  "sections": {
+   "collections": true,
+   "signature": true,
+   "story": true,
+   "lookbook": true,
+   "arrivals": true,
+   "appointment": true,
+   "testimonials": true,
+   "visit": true
+  }
+ },
+ "collections": [
+  {
+   "id": "evening",
+   "name": {
+    "ar": "سهرة",
+    "en": "Evening"
+   },
+   "text": {
+    "ar": "فساتين طويلة للحفلات والأعراس",
+    "en": "Long gowns for weddings and galas"
+   },
+   "cover": "cut7",
+   "visible": true
+  },
+  {
+   "id": "engagement",
+   "name": {
+    "ar": "خطوبة وكتب كتاب",
+    "en": "Engagement"
+   },
+   "text": {
+    "ar": "قطع ناعمة بألوان فاتحة",
+    "en": "Soft pieces in light tones"
+   },
+   "cover": "cut4",
+   "visible": true
+  },
+  {
+   "id": "bridal",
+   "name": {
+    "ar": "عرائس",
+    "en": "Bridal"
+   },
+   "text": {
+    "ar": "",
+    "en": ""
+   },
+   "cover": "",
+   "visible": true
+  },
+  {
+   "id": "cocktail",
+   "name": {
+    "ar": "كوكتيل",
+    "en": "Cocktail"
+   },
+   "text": {
+    "ar": "فساتين ميدي وقصيرة",
+    "en": "Midi and short dresses"
+   },
+   "cover": "",
+   "visible": true
+  },
+  {
+   "id": "modern-modest",
+   "name": {
+    "ar": "محتشم عصري",
+    "en": "Modern modest"
+   },
+   "text": {
+    "ar": "أكمام طويلة وقصّات واسعة",
+    "en": "Long sleeves, flowing cuts"
+   },
+   "cover": "",
+   "visible": true
+  },
+  {
+   "id": "signature",
+   "name": {
+    "ar": "المجموعة المميزة",
+    "en": "Signature"
+   },
+   "text": {
+    "ar": "اختياراتنا من البوتيك",
+    "en": "Our own picks from the boutique"
+   },
+   "cover": "",
+   "visible": true,
+   "rule": "featured"
+  },
+  {
+   "id": "new-arrivals",
+   "name": {
+    "ar": "وصل حديثاً",
+    "en": "New arrivals"
+   },
+   "text": {
+    "ar": "أحدث ما وصل إلى البوتيك",
+    "en": "The latest pieces in the boutique"
+   },
+   "cover": "",
+   "visible": true,
+   "rule": "new"
+  }
+ ],
+ "dresses": [
+  {
+   "id": 1,
+   "ref": "AV-001",
+   "name": {
+    "ar": "فستان «ياقوت»",
+    "en": "Yaqout Gown"
+   },
+   "collections": [
+    "evening"
+   ],
+   "images": [
+    "d1"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان سهرة من الساتان الأحمر الفاخر، بصدر كورسيه من الدانتيل المطرّز بالترتر وقصة ضيقة تنساب حتى الأرض، مع ذيل جانبي طويل يضيف حضوراً ملكياً في كل خطوة.",
+    "en": "An evening gown in rich red satin, with a sequin-embroidered lace corset bodice and a fitted line to the floor, finished with a long side overskirt that moves with every step."
+   },
+   "fabric": {
+    "ar": "ساتان، دانتيل مطرّز بالترتر. تنظيف جاف فقط.",
+    "en": "Satin and sequin-embroidered lace. Dry clean only."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "red"
+   ],
+   "sizes": [],
+   "styles": [
+    "draped",
+    "embellished"
+   ],
+   "silhouette": "fitted",
+   "occasions": [
+    "evening"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  },
+  {
+   "id": 2,
+   "ref": "AV-002",
+   "name": {
+    "ar": "فستان «زمرّد»",
+    "en": "Zumurrud Ball Gown"
+   },
+   "collections": [
+    "evening"
+   ],
+   "images": [
+    "d2"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان منفوش من الساتان الزمردي اللامع، بصدر كورسيه مطرّز بالخرز وكسرات ناعمة عند الخصر، وتنورة واسعة بذيل طويل لإطلالة أميرية في الأعراس والحفلات.",
+    "en": "A full ball gown in glossy emerald satin, with a beaded corset bodice, soft pleats at the waist and a wide skirt with a long train, made for weddings and galas."
+   },
+   "fabric": {
+    "ar": "ساتان ثقيل، صدر مطرّز بالخرز. تنظيف جاف فقط.",
+    "en": "Heavy satin with a beaded bodice. Dry clean only."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "emerald"
+   ],
+   "sizes": [],
+   "styles": [
+    "draped"
+   ],
+   "silhouette": "ball",
+   "occasions": [
+    "evening",
+    "guest"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  },
+  {
+   "id": 3,
+   "ref": "AV-003",
+   "name": {
+    "ar": "فستان «نسمة»",
+    "en": "Nasma Halter Dress"
+   },
+   "collections": [
+    "engagement"
+   ],
+   "images": [
+    "d3"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان ناعم بلون النعناع، صدره من الدانتيل المطرّز بقصة هالتر عند الرقبة، وتنورة شيفون خفيفة تتدفق بثنيات جانبية. مثالي للخطوبة وكتب الكتاب والسهرات الصيفية.",
+    "en": "A soft mint dress with an embroidered lace halter bodice and a light chiffon skirt gathered at the side. Lovely for engagements, katb kitab and summer evenings."
+   },
+   "fabric": {
+    "ar": "دانتيل وشيفون. تنظيف جاف.",
+    "en": "Lace and chiffon. Dry clean."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "mint"
+   ],
+   "sizes": [],
+   "styles": [
+    "lace",
+    "draped"
+   ],
+   "silhouette": "aline",
+   "occasions": [
+    "engagement",
+    "katb",
+    "evening"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  },
+  {
+   "id": 4,
+   "ref": "AV-004",
+   "name": {
+    "ar": "فستان «وردة»",
+    "en": "Warda Satin Gown"
+   },
+   "collections": [
+    "engagement"
+   ],
+   "images": [
+    "d4"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان من الساتان الوردي اللامع بقصة حورية، بصدر على شكل قلب وثنيات ملفوفة تحدد الخصر وتنساب بنعومة حتى الذيل. أنثوي وراقٍ لحفلات الخطوبة والمناسبات.",
+    "en": "A glossy blush satin mermaid gown with a sweetheart neckline and wrapped draping that shapes the waist and falls softly into the train. Feminine and refined for engagements and occasions."
+   },
+   "fabric": {
+    "ar": "ساتان لامع. تنظيف جاف فقط.",
+    "en": "Glossy satin. Dry clean only."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "blush"
+   ],
+   "sizes": [],
+   "styles": [
+    "draped"
+   ],
+   "silhouette": "mermaid",
+   "occasions": [
+    "engagement",
+    "evening"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  },
+  {
+   "id": 5,
+   "ref": "AV-005",
+   "name": {
+    "ar": "فستان «زيتونة»",
+    "en": "Zaytouna Beaded Gown"
+   },
+   "collections": [
+    "evening"
+   ],
+   "images": [
+    "d5"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان سهرة بلون أخضر زيتي، مطرّز بالكامل بالكريستال والخرز اللامع، بقصة ضيقة وصدر بتفصيل متموج، ولوحة شبك متلألئة في المنتصف تمنحه بريقاً مع كل حركة.",
+    "en": "A sage evening gown embroidered all over with crystals and beads, with a fitted cut, a scalloped bodice and a shimmering mesh panel down the front that catches the light as you move."
+   },
+   "fabric": {
+    "ar": "تول مطرّز بالكريستال والخرز. تنظيف جاف فقط.",
+    "en": "Tulle with crystal and bead embroidery. Dry clean only."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "sage"
+   ],
+   "sizes": [],
+   "styles": [
+    "embellished"
+   ],
+   "silhouette": "fitted",
+   "occasions": [
+    "evening"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  },
+  {
+   "id": 6,
+   "ref": "AV-006",
+   "name": {
+    "ar": "فستان «لؤلؤة»",
+    "en": "Loulwa Lace Gown"
+   },
+   "collections": [
+    "engagement"
+   ],
+   "images": [
+    "d6"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان من الدانتيل بلون أزرق مائي هادئ، بصدر كورسيه شفاف بأضلاع ظاهرة وثنية ناعمة عند الخصر، وقصة حورية تنتهي بذيل خفيف. رقيق ومميز للخطوبة.",
+    "en": "A calm aqua lace gown with a sheer boned corset bodice, a soft drape at the hip and a mermaid cut ending in a light train. Delicate and special for an engagement."
+   },
+   "fabric": {
+    "ar": "دانتيل وتول مع بطانة. تنظيف جاف.",
+    "en": "Lace and tulle, lined. Dry clean."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "aqua"
+   ],
+   "sizes": [],
+   "styles": [
+    "lace"
+   ],
+   "silhouette": "mermaid",
+   "occasions": [
+    "engagement"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  },
+  {
+   "id": 7,
+   "ref": "AV-007",
+   "name": {
+    "ar": "فستان «جوري»",
+    "en": "Jouri Puff-Sleeve Gown"
+   },
+   "collections": [
+    "evening"
+   ],
+   "images": [
+    "d7"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان أحمر جريء مطرّز بالترتر بخطوط طولية لامعة، بأكمام منفوخة من الساتان تسقط عن الكتفين وصدر على شكل قلب، وقصة ضيقة تنتهي بذيل خفيف.",
+    "en": "A bold red gown beaded in shimmering vertical lines, with satin puff sleeves worn off the shoulder, a sweetheart neckline and a fitted cut with a light train."
+   },
+   "fabric": {
+    "ar": "تول مطرّز بالترتر، أكمام ساتان. تنظيف جاف فقط.",
+    "en": "Sequin-beaded tulle with satin sleeves. Dry clean only."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "red"
+   ],
+   "sizes": [],
+   "styles": [
+    "embellished"
+   ],
+   "silhouette": "fitted",
+   "occasions": [
+    "evening"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  },
+  {
+   "id": 8,
+   "ref": "AV-008",
+   "name": {
+    "ar": "فستان «سماء» بالكاب",
+    "en": "Samaa Cape Gown"
+   },
+   "collections": [
+    "evening"
+   ],
+   "images": [
+    "d8",
+    "d11",
+    "d12"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان أزرق فاتح مطرّز بالكامل بالكريستال واللؤلؤ، بصدر كورسيه شفاف وفتحة أنيقة عند الصدر، مع كاب من الشيفون ينسدل من الكتف حتى الأرض. قطعة سهرة لا تُنسى.",
+    "en": "A light blue gown embroidered all over with crystals and pearls, with a sheer corset bodice, an elegant keyhole at the neckline and a chiffon cape falling from the shoulder to the floor. An unforgettable evening piece."
+   },
+   "fabric": {
+    "ar": "تول مطرّز بالكريستال واللؤلؤ، كاب شيفون. تنظيف جاف فقط.",
+    "en": "Crystal and pearl embroidered tulle, chiffon cape. Dry clean only."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "sky"
+   ],
+   "sizes": [],
+   "styles": [
+    "embellished"
+   ],
+   "silhouette": "fitted",
+   "occasions": [
+    "evening"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  },
+  {
+   "id": 9,
+   "ref": "AV-009",
+   "name": {
+    "ar": "فستان «ذهب»",
+    "en": "Dhahab Gown"
+   },
+   "collections": [
+    "engagement"
+   ],
+   "images": [
+    "d9"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان عاجي مطرّز بأوراق ذهبية لامعة، بأكمام منسدلة عن الكتفين وقصة ضيقة، مع ذيل من الساتان العاجي ينفتح من الجانب. فخم ودافئ لكتب الكتاب والخطوبة.",
+    "en": "An ivory gown embroidered with shimmering gold leaves, with off-shoulder sleeves, a fitted cut and an ivory satin overskirt opening at the side. Luxurious and warm for katb kitab and engagements."
+   },
+   "fabric": {
+    "ar": "تطريز ذهبي على تول، ذيل ساتان. تنظيف جاف فقط.",
+    "en": "Gold embroidery on tulle with a satin overskirt. Dry clean only."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "gold"
+   ],
+   "sizes": [],
+   "styles": [
+    "embellished"
+   ],
+   "silhouette": "fitted",
+   "occasions": [
+    "engagement",
+    "katb"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  },
+  {
+   "id": 10,
+   "ref": "AV-010",
+   "name": {
+    "ar": "فستان «ثلج»",
+    "en": "Thalj Tulle Gown"
+   },
+   "collections": [
+    "engagement"
+   ],
+   "images": [
+    "d10"
+   ],
+   "video": "",
+   "spin": "",
+   "text": {
+    "ar": "فستان من التول الفضي بطبقات منفوشة ناعمة، بصدر على شكل قلب مطرّز بالكريستال والخرز يتلألأ نزولاً على التنورة. إطلالة حالمة للخطوبة وكتب الكتاب.",
+    "en": "A silver tulle gown with soft layered volume and a sweetheart bodice embroidered with crystals and beads that sparkle down into the skirt. A dreamy look for engagements and katb kitab."
+   },
+   "fabric": {
+    "ar": "طبقات تول، تطريز كريستال. تنظيف جاف فقط.",
+    "en": "Layered tulle with crystal embroidery. Dry clean only."
+   },
+   "fabricConfirmed": false,
+   "custom": {
+    "ar": "",
+    "en": ""
+   },
+   "colors": [
+    "silver"
+   ],
+   "sizes": [],
+   "styles": [
+    "embellished"
+   ],
+   "silhouette": "ball",
+   "occasions": [
+    "engagement",
+    "katb"
+   ],
+   "availability": "ask",
+   "isNew": true,
+   "published": true,
+   "review": true
+  }
+ ],
  "featured": [
   8,
   2,
@@ -6,298 +658,499 @@
   9,
   5
  ],
- "dresses": [
-  {
-   "id": 1,
-   "cat": "evening",
-   "img": [
-    "d1.jpg"
-   ],
-   "ar": "فستان «ياقوت»",
-   "en": "Yaqout Gown",
-   "cols": [
-    "red"
-   ],
-   "n": 1,
-   "d": [
-    "فستان سهرة من الساتان الأحمر الفاخر، بصدر كورسيه من الدانتيل المطرّز بالترتر وقصة ضيقة تنساب حتى الأرض، مع ذيل جانبي طويل يضيف حضوراً ملكياً في كل خطوة.",
-    "An evening gown in rich red satin, with a sequin-embroidered lace corset bodice and a fitted line to the floor, finished with a long side overskirt that moves with every step."
-   ],
-   "fab": [
-    "ساتان، دانتيل مطرّز بالترتر. تنظيف جاف فقط.",
-    "Satin and sequin-embroidered lace. Dry clean only."
+ "colors": {
+  "red": {
+   "hex": "#c8102e",
+   "ar": "أحمر",
+   "en": "Red"
+  },
+  "wine": {
+   "hex": "#9b2f45",
+   "ar": "نبيذي",
+   "en": "Wine"
+  },
+  "blush": {
+   "hex": "#e6b8b3",
+   "ar": "وردي",
+   "en": "Blush"
+  },
+  "gold": {
+   "hex": "#c9a24a",
+   "ar": "ذهبي",
+   "en": "Gold"
+  },
+  "ivory": {
+   "hex": "#f1ece2",
+   "ar": "عاجي",
+   "en": "Ivory"
+  },
+  "white": {
+   "hex": "#ffffff",
+   "ar": "أبيض",
+   "en": "White"
+  },
+  "silver": {
+   "hex": "#c9ccd3",
+   "ar": "فضي",
+   "en": "Silver"
+  },
+  "mint": {
+   "hex": "#a8dcc8",
+   "ar": "نعناعي",
+   "en": "Mint"
+  },
+  "aqua": {
+   "hex": "#a9d6dc",
+   "ar": "أزرق مائي",
+   "en": "Aqua"
+  },
+  "sky": {
+   "hex": "#7fa3d9",
+   "ar": "أزرق سماوي",
+   "en": "Sky blue"
+  },
+  "sage": {
+   "hex": "#6f9a8b",
+   "ar": "أخضر هادئ",
+   "en": "Sage"
+  },
+  "emerald": {
+   "hex": "#1d6b52",
+   "ar": "زمردي",
+   "en": "Emerald"
+  },
+  "navy": {
+   "hex": "#2f3f6b",
+   "ar": "كحلي",
+   "en": "Navy"
+  },
+  "purple": {
+   "hex": "#6b4a86",
+   "ar": "بنفسجي",
+   "en": "Purple"
+  },
+  "black": {
+   "hex": "#1c1c1f",
+   "ar": "أسود",
+   "en": "Black"
+  }
+ },
+ "media": {
+  "d1": {
+   "type": "image",
+   "src": "d1.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d1-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d1-497.webp"
+    ]
    ]
   },
-  {
-   "id": 2,
-   "cat": "evening",
-   "img": [
-    "d2.jpg"
-   ],
-   "ar": "فستان «زمرّد»",
-   "en": "Zumurrud Ball Gown",
-   "cols": [
-    "emerald"
-   ],
-   "n": 1,
-   "d": [
-    "فستان منفوش من الساتان الزمردي اللامع، بصدر كورسيه مطرّز بالخرز وكسرات ناعمة عند الخصر، وتنورة واسعة بذيل طويل لإطلالة أميرية في الأعراس والحفلات.",
-    "A full ball gown in glossy emerald satin, with a beaded corset bodice, soft pleats at the waist and a wide skirt with a long train, made for weddings and galas."
-   ],
-   "fab": [
-    "ساتان ثقيل، صدر مطرّز بالخرز. تنظيف جاف فقط.",
-    "Heavy satin with a beaded bodice. Dry clean only."
+  "d2": {
+   "type": "image",
+   "src": "d2.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d2-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d2-497.webp"
+    ]
    ]
   },
-  {
-   "id": 3,
-   "cat": "engage",
-   "img": [
-    "d3.jpg"
-   ],
-   "ar": "فستان «نسمة»",
-   "en": "Nasma Halter Dress",
-   "cols": [
-    "mint"
-   ],
-   "n": 1,
-   "d": [
-    "فستان ناعم بلون النعناع، صدره من الدانتيل المطرّز بقصة هالتر عند الرقبة، وتنورة شيفون خفيفة تتدفق بثنيات جانبية. مثالي للخطوبة وكتب الكتاب والسهرات الصيفية.",
-    "A soft mint dress with an embroidered lace halter bodice and a light chiffon skirt gathered at the side. Lovely for engagements, katb kitab and summer evenings."
-   ],
-   "fab": [
-    "دانتيل وشيفون. تنظيف جاف.",
-    "Lace and chiffon. Dry clean."
+  "d3": {
+   "type": "image",
+   "src": "d3.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d3-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d3-497.webp"
+    ]
    ]
   },
-  {
-   "id": 4,
-   "cat": "engage",
-   "img": [
-    "d4.jpg"
-   ],
-   "ar": "فستان «وردة»",
-   "en": "Warda Satin Gown",
-   "cols": [
-    "blush"
-   ],
-   "n": 1,
-   "d": [
-    "فستان من الساتان الوردي اللامع بقصة حورية، بصدر على شكل قلب وثنيات ملفوفة تحدد الخصر وتنساب بنعومة حتى الذيل. أنثوي وراقٍ لحفلات الخطوبة والمناسبات.",
-    "A glossy blush satin mermaid gown with a sweetheart neckline and wrapped draping that shapes the waist and falls softly into the train. Feminine and refined for engagements and occasions."
-   ],
-   "fab": [
-    "ساتان لامع. تنظيف جاف فقط.",
-    "Glossy satin. Dry clean only."
+  "d4": {
+   "type": "image",
+   "src": "d4.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d4-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d4-497.webp"
+    ]
    ]
   },
-  {
-   "id": 5,
-   "cat": "evening",
-   "img": [
-    "d5.jpg"
-   ],
-   "ar": "فستان «زيتونة»",
-   "en": "Zaytouna Beaded Gown",
-   "cols": [
-    "sage"
-   ],
-   "n": 1,
-   "d": [
-    "فستان سهرة بلون أخضر زيتي، مطرّز بالكامل بالكريستال والخرز اللامع، بقصة ضيقة وصدر بتفصيل متموج، ولوحة شبك متلألئة في المنتصف تمنحه بريقاً مع كل حركة.",
-    "A sage evening gown embroidered all over with crystals and beads, with a fitted cut, a scalloped bodice and a shimmering mesh panel down the front that catches the light as you move."
-   ],
-   "fab": [
-    "تول مطرّز بالكريستال والخرز. تنظيف جاف فقط.",
-    "Tulle with crystal and bead embroidery. Dry clean only."
+  "d5": {
+   "type": "image",
+   "src": "d5.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d5-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d5-497.webp"
+    ]
    ]
   },
-  {
-   "id": 6,
-   "cat": "engage",
-   "img": [
-    "d6.jpg"
-   ],
-   "ar": "فستان «لؤلؤة»",
-   "en": "Loulwa Lace Gown",
-   "cols": [
-    "aqua"
-   ],
-   "n": 1,
-   "d": [
-    "فستان من الدانتيل بلون أزرق مائي هادئ، بصدر كورسيه شفاف بأضلاع ظاهرة وثنية ناعمة عند الخصر، وقصة حورية تنتهي بذيل خفيف. رقيق ومميز للخطوبة.",
-    "A calm aqua lace gown with a sheer boned corset bodice, a soft drape at the hip and a mermaid cut ending in a light train. Delicate and special for an engagement."
-   ],
-   "fab": [
-    "دانتيل وتول مع بطانة. تنظيف جاف.",
-    "Lace and tulle, lined. Dry clean."
+  "d6": {
+   "type": "image",
+   "src": "d6.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d6-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d6-497.webp"
+    ]
    ]
   },
-  {
-   "id": 7,
-   "cat": "evening",
-   "img": [
-    "d7.jpg"
-   ],
-   "ar": "فستان «جوري»",
-   "en": "Jouri Puff-Sleeve Gown",
-   "cols": [
-    "red"
-   ],
-   "n": 1,
-   "d": [
-    "فستان أحمر جريء مطرّز بالترتر بخطوط طولية لامعة، بأكمام منفوخة من الساتان تسقط عن الكتفين وصدر على شكل قلب، وقصة ضيقة تنتهي بذيل خفيف.",
-    "A bold red gown beaded in shimmering vertical lines, with satin puff sleeves worn off the shoulder, a sweetheart neckline and a fitted cut with a light train."
-   ],
-   "fab": [
-    "تول مطرّز بالترتر، أكمام ساتان. تنظيف جاف فقط.",
-    "Sequin-beaded tulle with satin sleeves. Dry clean only."
+  "d7": {
+   "type": "image",
+   "src": "d7.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d7-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d7-497.webp"
+    ]
    ]
   },
-  {
-   "id": 8,
-   "cat": "evening",
-   "img": [
-    "d8.jpg",
-    "d11.jpg",
-    "d12.jpg"
-   ],
-   "ar": "فستان «سماء» بالكاب",
-   "en": "Samaa Cape Gown",
-   "cols": [
-    "sky"
-   ],
-   "n": 1,
-   "d": [
-    "فستان أزرق فاتح مطرّز بالكامل بالكريستال واللؤلؤ، بصدر كورسيه شفاف وفتحة أنيقة عند الصدر، مع كاب من الشيفون ينسدل من الكتف حتى الأرض. قطعة سهرة لا تُنسى.",
-    "A light blue gown embroidered all over with crystals and pearls, with a sheer corset bodice, an elegant keyhole at the neckline and a chiffon cape falling from the shoulder to the floor. An unforgettable evening piece."
-   ],
-   "fab": [
-    "تول مطرّز بالكريستال واللؤلؤ، كاب شيفون. تنظيف جاف فقط.",
-    "Crystal and pearl embroidered tulle, chiffon cape. Dry clean only."
+  "d8": {
+   "type": "image",
+   "src": "d8.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d8-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d8-497.webp"
+    ]
    ]
   },
-  {
-   "id": 9,
-   "cat": "engage",
-   "img": [
-    "d9.jpg"
-   ],
-   "ar": "فستان «ذهب»",
-   "en": "Dhahab Gown",
-   "cols": [
-    "gold"
-   ],
-   "n": 1,
-   "d": [
-    "فستان عاجي مطرّز بأوراق ذهبية لامعة، بأكمام منسدلة عن الكتفين وقصة ضيقة، مع ذيل من الساتان العاجي ينفتح من الجانب. فخم ودافئ لكتب الكتاب والخطوبة.",
-    "An ivory gown embroidered with shimmering gold leaves, with off-shoulder sleeves, a fitted cut and an ivory satin overskirt opening at the side. Luxurious and warm for katb kitab and engagements."
-   ],
-   "fab": [
-    "تطريز ذهبي على تول، ذيل ساتان. تنظيف جاف فقط.",
-    "Gold embroidery on tulle with a satin overskirt. Dry clean only."
+  "d9": {
+   "type": "image",
+   "src": "d9.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d9-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d9-497.webp"
+    ]
    ]
   },
-  {
-   "id": 10,
-   "cat": "engage",
-   "img": [
-    "d10.jpg"
-   ],
-   "ar": "فستان «ثلج»",
-   "en": "Thalj Tulle Gown",
-   "cols": [
-    "silver"
-   ],
-   "n": 1,
-   "d": [
-    "فستان من التول الفضي بطبقات منفوشة ناعمة، بصدر على شكل قلب مطرّز بالكريستال والخرز يتلألأ نزولاً على التنورة. إطلالة حالمة للخطوبة وكتب الكتاب.",
-    "A silver tulle gown with soft layered volume and a sweetheart bodice embroidered with crystals and beads that sparkle down into the skirt. A dreamy look for engagements and katb kitab."
-   ],
-   "fab": [
-    "طبقات تول، تطريز كريستال. تنظيف جاف فقط.",
-    "Layered tulle with crystal embroidery. Dry clean only."
+  "d10": {
+   "type": "image",
+   "src": "d10.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d10-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d10-497.webp"
+    ]
    ]
+  },
+  "d11": {
+   "type": "image",
+   "src": "d11.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d11-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d11-497.webp"
+    ]
+   ]
+  },
+  "d12": {
+   "type": "image",
+   "src": "d12.jpg",
+   "w": 497,
+   "h": 879,
+   "set": [
+    [
+     300,
+     "assets/img/d12-300.webp"
+    ],
+    [
+     497,
+     "assets/img/d12-497.webp"
+    ]
+   ]
+  },
+  "cut1": {
+   "type": "image",
+   "cut": true,
+   "src": "assets/img/cut1.webp",
+   "w": 474,
+   "h": 811,
+   "set": [
+    [
+     284,
+     "assets/img/cut1-s.webp"
+    ],
+    [
+     474,
+     "assets/img/cut1.webp"
+    ]
+   ]
+  },
+  "cut4": {
+   "type": "image",
+   "cut": true,
+   "src": "assets/img/cut4.webp",
+   "w": 278,
+   "h": 827,
+   "set": [
+    [
+     166,
+     "assets/img/cut4-s.webp"
+    ],
+    [
+     278,
+     "assets/img/cut4.webp"
+    ]
+   ]
+  },
+  "cut6": {
+   "type": "image",
+   "cut": true,
+   "src": "assets/img/cut6.webp",
+   "w": 254,
+   "h": 796,
+   "set": [
+    [
+     152,
+     "assets/img/cut6-s.webp"
+    ],
+    [
+     254,
+     "assets/img/cut6.webp"
+    ]
+   ]
+  },
+  "cut7": {
+   "type": "image",
+   "cut": true,
+   "src": "assets/img/cut7.webp",
+   "w": 304,
+   "h": 829,
+   "set": [
+    [
+     182,
+     "assets/img/cut7-s.webp"
+    ],
+    [
+     304,
+     "assets/img/cut7.webp"
+    ]
+   ]
+  }
+ },
+ "faq": [
+  {
+   "id": "q1",
+   "topic": "sizing",
+   "q": {
+    "ar": "ما المقاسات المتوفرة؟",
+    "en": "What sizes do you have?"
+   },
+   "a": {
+    "ar": "المقاسات من XS إلى XL، ونفصّل حسب الطلب إذا احتجتِ مقاساً آخر. راسلينا على واتساب بمقاساتك.",
+    "en": "Sizes XS to XL, and we make to measure if you need another size. Send us your measurements on WhatsApp."
+   },
+   "published": false,
+   "review": true
+  },
+  {
+   "id": "q2",
+   "topic": "sizing",
+   "q": {
+    "ar": "هل تعدّلون الفستان على مقاسي؟",
+    "en": "Can you alter a dress to fit me?"
+   },
+   "a": {
+    "ar": "نعم، التعديلات البسيطة مجانية في المحل. تعالي جرّبي القطعة ونعدّلها لتناسبك تماماً.",
+    "en": "Yes. Small alterations are free in store. Come and try the piece on and we'll fit it to you."
+   },
+   "published": false,
+   "review": true
+  },
+  {
+   "id": "q3",
+   "topic": "ordering",
+   "q": {
+    "ar": "كيف أعرف السعر؟",
+    "en": "How do I find out the price?"
+   },
+   "a": {
+    "ar": "الأسعار عند الطلب. اضغطي «اطلبي عبر واتساب» على أي فستان فتصلنا رسالة بتفاصيله ونرد عليكِ بالسعر والتوفر.",
+    "en": "Prices are on request. Tap \"Order on WhatsApp\" on any dress and a message with its details reaches us; we reply with the price and availability."
+   },
+   "published": true,
+   "review": false
+  },
+  {
+   "id": "q4",
+   "topic": "delivery",
+   "q": {
+    "ar": "هل يوجد توصيل؟",
+    "en": "Do you deliver?"
+   },
+   "a": {
+    "ar": "نعم، نوصل داخل دمشق، ويمكنك الاستلام من المحل. للمحافظات الأخرى اسألينا على واتساب.",
+    "en": "Yes, within Damascus, or you can collect from the boutique. For other cities, ask us on WhatsApp."
+   },
+   "published": false,
+   "review": true
+  },
+  {
+   "id": "q5",
+   "topic": "appointments",
+   "q": {
+    "ar": "هل أحتاج موعداً للقياس؟",
+    "en": "Do I need an appointment for a fitting?"
+   },
+   "a": {
+    "ar": "لا، تستطيعين الحضور مباشرة من السبت إلى الخميس بين 11 صباحاً و8 مساءً، أو احجزي موعداً من النموذج أسفل الصفحة.",
+    "en": "No. Walk in Saturday to Thursday, 11 AM to 8 PM, or book a time with the form at the bottom of the page."
+   },
+   "published": true,
+   "review": false
+  },
+  {
+   "id": "q6",
+   "topic": "general",
+   "q": {
+    "ar": "هل يوجد عرض 360° للفساتين؟",
+    "en": "Can I see the dresses in 360°?"
+   },
+   "a": {
+    "ar": "قريباً نضيف فيديو 360° لكل فستان تديرينه بإصبعك. تابعينا على إنستغرام لتري الجديد.",
+    "en": "Soon: a 360° video you can turn with your finger is coming for each dress. Follow us on Instagram for new pieces."
+   },
+   "published": false,
+   "review": true
   }
  ],
- "faq": {
-  "ar": [
-   [
-    "ما المقاسات المتوفرة؟",
-    "المقاسات من XS إلى XL، ونفصّل حسب الطلب إذا احتجتِ مقاساً آخر. راسلينا على واتساب بمقاساتك."
-   ],
-   [
-    "هل تعدّلون الفستان على مقاسي؟",
-    "نعم، التعديلات البسيطة مجانية في المحل. تعالي جرّبي القطعة ونعدّلها لتناسبك تماماً."
-   ],
-   [
-    "كيف أعرف السعر؟",
-    "الأسعار عند الطلب. اضغطي «اطلبي عبر واتساب» على أي فستان فتصلنا رسالة بتفاصيله ونرد عليكِ بالسعر والتوفر."
-   ],
-   [
-    "هل يوجد توصيل؟",
-    "نعم، نوصل داخل دمشق، ويمكنك الاستلام من المحل. للمحافظات الأخرى اسألينا على واتساب."
-   ],
-   [
-    "هل أحتاج موعداً للقياس؟",
-    "لا، تستطيعين الحضور مباشرة من السبت إلى الخميس بين 11 صباحاً و8 مساءً، أو احجزي موعداً من النموذج أسفل الصفحة."
-   ],
-   [
-    "هل يوجد عرض 360° للفساتين؟",
-    "قريباً نضيف فيديو 360° لكل فستان تديرينه بإصبعك. تابعينا على إنستغرام لتري الجديد."
-   ]
-  ],
-  "en": [
-   [
-    "What sizes do you have?",
-    "Sizes XS to XL, and we make to measure if you need another size. Send us your measurements on WhatsApp."
-   ],
-   [
-    "Can you alter a dress to fit me?",
-    "Yes. Small alterations are free in store. Come and try the piece on and we'll fit it to you."
-   ],
-   [
-    "How do I find out the price?",
-    "Prices are on request. Tap \"Order on WhatsApp\" on any dress and a message with its details reaches us; we reply with the price and availability."
-   ],
-   [
-    "Do you deliver?",
-    "Yes, within Damascus, or you can collect from the boutique. For other cities, ask us on WhatsApp."
-   ],
-   [
-    "Do I need an appointment for a fitting?",
-    "No. Walk in Saturday to Thursday, 11 AM to 8 PM, or book a time with the form at the bottom of the page."
-   ],
-   [
-    "Can I see the dresses in 360°?",
-    "Soon: a 360° video you can turn with your finger is coming for each dress. Follow us on Instagram for new pieces."
-   ]
-  ]
+ "journal": [],
+ "testimonials": [],
+ "story": {
+  "title": {
+   "ar": "على اسم حجر يحمل ضوءه في داخله",
+   "en": "Named after a stone that carries its own light"
+  },
+  "lead": {
+   "ar": "الأفنتورين حجر أخضر تلمع في داخله ذرّات صغيرة كلما تحرّك. منه أخذ البوتيك اسمه وألوانه.",
+   "en": "Aventurine is a green stone with tiny flecks inside that shine whenever it moves. The boutique takes its name and its colours from it."
+  },
+  "body": {
+   "ar": "أفنتورين بوتيك في دمشق متخصص بالفساتين العصرية، للسهرات والخطوبة.\n\nصوّرنا كل فستان على هذا الموقع في البوتيك نفسه، وليس من كتالوج. ما ترينه هنا هو القطعة التي ستجرّبينها.",
+   "en": "Aventurine is a boutique in Damascus that specialises in modern dresses, for evenings and engagements.\n\nEvery dress on this site was photographed at the boutique, not taken from a catalogue. What you see here is the piece you will try on."
+  },
+  "image": "d12",
+  "image2": "d7"
  },
- "info": {
-  "addr": [
-   "دمشق، سوريا",
-   "Damascus, Syria"
-  ],
-  "days": {
-   "ar": [
-    "السبت – الخميس",
-    "الجمعة"
-   ],
-   "en": [
-    "Saturday – Thursday",
-    "Friday"
+ "lookbook": [
+  {
+   "id": "evening-light",
+   "published": true,
+   "video": "",
+   "title": {
+    "ar": "ضوء السهرة",
+    "en": "Evening light"
+   },
+   "text": {
+    "ar": "أحمر وزمردي، لليالي الطويلة.",
+    "en": "Red and emerald, for long nights."
+   },
+   "looks": [
+    {
+     "media": "cut7",
+     "dress": 7
+    },
+    {
+     "media": "d2",
+     "dress": 2
+    },
+    {
+     "media": "cut1",
+     "dress": 1
+    }
    ]
   },
-  "hrs": {
-   "ar": [
-    "11 صباحاً – 8 مساءً",
-    "مغلق"
-   ],
-   "en": [
-    "11:00 AM – 8:00 PM",
-    "Closed"
+  {
+   "id": "soft-yes",
+   "published": true,
+   "video": "",
+   "title": {
+    "ar": "نعم، بهدوء",
+    "en": "A quiet yes"
+   },
+   "text": {
+    "ar": "وردي وأزرق مائي، للخطوبة.",
+    "en": "Blush and aqua, for engagements."
+   },
+   "looks": [
+    {
+     "media": "cut4",
+     "dress": 4
+    },
+    {
+     "media": "cut6",
+     "dress": 6
+    }
    ]
   }
- }
+ ]
 }
