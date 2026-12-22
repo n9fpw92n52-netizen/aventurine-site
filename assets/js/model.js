@@ -58,7 +58,7 @@ export function blank() {
       words: { ar: ['للسهرة', 'للخطوبة', 'للأعراس'], en: ['for evenings', 'for engagements', 'for weddings'] },
       intro: bi('بوتيك في دمشق لفساتين السهرة والخطوبة العصرية. شاهديها هنا، ثم تعالي وجرّبيها.', 'A Damascus boutique for modern evening and engagement dresses. See them here, then come and try them on.'),
       heroImage: 'cut1', heroDress: 1, gem: true, banner: { on: false, text: bi(), link: '' }, featured: ['evening', 'engagement'],
-      sections: { collections: true, signature: true, story: true, lookbook: true, arrivals: true, appointment: true, testimonials: true, visit: true }
+      sections: { collections: true, signature: true, story: true, lookbook: true, arrivals: true, appointment: true, testimonials: true, visit: true, order: true, faq: true }
     },
     collections: [
       { id: 'evening', name: bi('سهرة', 'Evening'), text: bi('فساتين طويلة للحفلات والأعراس', 'Long gowns for weddings and galas'), cover: 'cut7', visible: true },
