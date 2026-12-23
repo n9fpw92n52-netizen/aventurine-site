@@ -16,8 +16,7 @@ const ICON = {
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.200"/><path d="m16 16 4.200 4.200"/></svg>',
   arrow: '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 };
-const MONO = '<svg class="mono" viewBox="0 0 30 38" aria-hidden="true"><path d="M2 37V15a13 13 0 0 1 26 0v22Z" fill="#a8d8bd" stroke="#fff" stroke-width="1.6"/><text x="15" y="30" text-anchor="middle" font-family="Gilda Display,serif" font-size="13" fill="#14362b">AV</text></svg>';
-const WORDMARK = '<span class="wm" dir="ltr"><b>Av<em>en</em>turine</b><i>Couture</i></span>';
+const LOGO = d => `<img class="lockup" src="${d.asset('assets/img/logo-wide-dark.svg')}" width="2116" height="522" alt="">`;
 
 const clock = (hhmm, lang) => {
   let [h, m] = hhmm.split(':').map(Number); const pm = h >= 12; h = h % 12 || 12; const mm = String(m).padStart(2, '0');
@@ -73,7 +72,7 @@ class Page {
     return `<a class="skip" href="#main">${esc(t.skip)}</a>${bn && bn.on && this.b(bn.text) ? `<p class="banner">${/^https:\/\//.test(bn.link) ? `<a href="${esc(bn.link)}">${esc(this.b(bn.text))}</a>` : esc(this.b(bn.text))}</p>` : ''}
 <header class="top${this.path === '' ? ' over' : ''}"><div class="bar">
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b>${esc(t.menu)}</b></button>
-<a class="logo" href="${this.link('') || './'}" aria-label="${esc(t.brand)}">${MONO}${WORDMARK}</a>
+<a class="logo" href="${this.link('') || './'}" aria-label="${esc(t.brand)}">${LOGO(this)}</a>
 <div class="tools">${lang}<a class="ico" href="${this.link('collections/')}#search" aria-label="${esc(t.search)}">${ICON.search}</a><a class="ico" href="${this.link('wishlist/')}" aria-label="${esc(t.wishlist)}">${ICON.heart}<span class="n" data-wish-count hidden></span></a></div>
 </div><nav class="main" aria-label="${esc(t.menu)}"><ul>${li}<li><a href="${this.link('appointment/')}"${on('appointment/')}>${esc(t.appointment)}</a></li></ul></nav></header>
 <dialog class="menu" id="menu" aria-label="${esc(t.menu)}"><button class="x" type="button" data-close aria-label="${esc(t.close)}">×</button><ul>${li}<li><a href="${this.link('faq/')}">${esc(t.faq)}</a></li></ul><a class="btn mint" href="${this.link('appointment/')}">${esc(t.appointment)}</a></dialog>`;
@@ -81,7 +80,7 @@ class Page {
 
   footer() {
     const t = this.t, s = this.d.site, L = (p, l) => `<li><a href="${this.link(p)}">${esc(l)}</a></li>`;
-    return `<footer><div class="wrap foot"><div class="fbrand">${MONO}${WORDMARK}<p>${esc(this.b(s.address))}</p></div>
+    return `<footer><div class="wrap foot"><div class="fbrand">${LOGO(this)}<p>${esc(this.b(s.address))}</p></div>
 <div><h2>${esc(t.explore)}</h2><ul>${publicCollections(this.d).map(c => L(`collections/${c.id}/`, this.b(c.name))).join('')}${this.hasLook() ? L('lookbook/', t.lookbook) : ''}${L('finder/', t.finder)}</ul></div>
 <div><h2>${esc(t.help)}</h2><ul>${L('appointment/', t.appointment)}${L('faq/', t.faq)}${L('contact/', t.contact)}${L('story/', t.story)}</ul></div>
 <div><h2>${esc(t.follow)}</h2><ul>${s.instagram ? `<li><a href="${esc(safeUrl(s.instagram))}" rel="noopener" target="_blank">Instagram</a></li>` : ''}${s.facebook ? `<li><a href="${esc(safeUrl(s.facebook))}" rel="noopener" target="_blank">Facebook</a></li>` : ''}<li><a href="${esc(this.wa(t.waHello))}" rel="noopener" target="_blank" data-track="whatsapp">${esc(t.whatsapp)} <bdi dir="ltr">${esc(s.phoneText)}</bdi></a></li></ul></div></div></footer>`;
